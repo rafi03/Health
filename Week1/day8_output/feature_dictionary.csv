@@ -1,0 +1,26 @@
+Feature,Type,Range,Description
+dv_12months,Binary,0-1,DV in past 12 months
+dv_6months,Binary,0-1,DV in past 6 months
+dv_3months,Binary,0-1,DV in past 3 months
+dv_recency_score,Ordinal,0-6,Recency score: 3×(3m) + 2×(6m) + 1×(12m)
+dv_physical,Binary,0-1,Physical violence reported
+dv_emotional,Binary,0-1,Emotional violence reported
+dv_sexual,Binary,0-1,Sexual violence reported
+dv_economic,Binary,0-1,Economic violence reported
+dv_type_count,Count,0-4,Number of DV types experienced
+dv_frequency,Ordinal,0-4,"Frequency: 0=None, 1=Rarely, 2=Sometimes, 3=Often, 4=Very often"
+perp_intimate_partner,Binary,0-1,Perpetrator: Intimate partner/husband
+perp_parent,Binary,0-1,Perpetrator: Parent (mother/father)
+perp_inlaw,Binary,0-1,Perpetrator: In-law
+perp_other_family,Binary,0-1,Perpetrator: Other family member
+perp_other,Binary,0-1,Perpetrator: Non-family
+sought_help,Binary,0-1,Sought help for DV
+help_barrier_stigma,Binary,0-1,Barrier: Shame/stigma
+help_barrier_fear,Binary,0-1,Barrier: Fear of retaliation
+help_barrier_no_access,Binary,0-1,Barrier: Lack of knowledge/access
+dv_severity_score,Continuous,0-∞,Composite: type_count × frequency × (1+recency/10)
+high_risk_dv,Binary,0-1,High risk: Sexual violence OR severity > 75th percentile
+sexual_violence_x_frequency,Interaction,0-4,Sexual violence × Frequency
+physical_violence_x_parent,Interaction,0-1,Physical violence × Parent perpetrator
+multiple_types_x_recent,Interaction,0-1,Multiple types (≥2) × Recent (3 months)
+high_risk_x_no_help,Interaction,0-1,High risk × No help seeking
