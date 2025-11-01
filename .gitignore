@@ -1,1 +1,24 @@
-/.DS_Store
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# Data
+data/*.csv
+data/*.json
+!data/sample.csv
+
+# OS
+.DS_Store

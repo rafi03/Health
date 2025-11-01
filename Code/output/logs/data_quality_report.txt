@@ -1,0 +1,67 @@
+================================================================================
+DATA QUALITY REPORT - WEEK 1
+Rohingya Refugee Mental Health Prediction Study
+================================================================================
+
+Generated: 2025-11-01 11:37:58
+
+
+1. DATA LOADING
+--------------------------------------------------------------------------------
+Women dataset: 300 rows, 100 columns
+Children dataset: 309 rows, 100 columns
+Total participants: 609
+
+
+2. MENTAL HEALTH SCORES
+--------------------------------------------------------------------------------
+
+WOMEN:
+  PHQ-9: Mean=10.67 ± 4.61
+  GAD-7: Mean=9.18 ± 4.00
+  PCL-5: Mean=33.49 ± 14.69
+
+CHILDREN:
+  PHQ-9: Mean=8.93 ± 4.96
+  GAD-7: Mean=7.96 ± 4.31
+  PCL-5: Mean=28.34 ± 14.54
+
+
+3. BINARY PREVALENCE
+--------------------------------------------------------------------------------
+
+WOMEN (n=300):
+  Depression: 170 (56.7%)
+  Anxiety:    139 (46.3%)
+  PTSD:       167 (55.7%)
+  Any MH:     231 (77.0%)
+
+CHILDREN (n=309):
+  Depression: 136 (44.0%)
+  Anxiety:    128 (41.4%)
+  PTSD:       127 (41.1%)
+  Any MH:     185 (59.9%)
+
+
+4. OUTPUT FILES GENERATED
+--------------------------------------------------------------------------------
+✓ output/women_cleaned_scored.csv
+✓ output/children_cleaned_scored.csv
+✓ output/women_key_variables.csv
+✓ output/children_key_variables.csv
+✓ output/tables/table1_characteristics.csv
+✓ output/figures/figure1_prevalence.png (300 DPI)
+✓ output/figures/figure2_severity_heatmap.png (300 DPI)
+✓ output/logs/edits_log.csv
+
+
+5. NEXT STEPS (WEEK 2)
+--------------------------------------------------------------------------------
+□ Parse multi-select DV columns
+□ Create composite DV features
+□ Bivariate analysis (identify significant predictors)
+□ Prepare ML-ready datasets
+
+================================================================================
+END OF REPORT
+================================================================================

@@ -1,0 +1,8 @@
+# Before
+conda activate health_env
+
+# After
+# Export environment (more reproducible than pip freeze)
+conda env export > environment.yml
+# Update requirements.txt
+pip freeze > requirements.txt

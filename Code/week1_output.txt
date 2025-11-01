@@ -1,0 +1,163 @@
+================================================================================
+ROHINGYA REFUGEE MENTAL HEALTH PREDICTION - WEEK 1
+================================================================================
+Processing started: 2025-11-01 11:37:56
+
+
+[STEP 1] Loading datasets...
+✓ Women dataset loaded: 300 rows, 54 columns
+✓ Children dataset loaded: 309 rows, 54 columns
+✓ Total participants: 609
+
+[STEP 2] Data Quality Audit...
+
+  → Cleaning column names...
+    ✓ Column names standardized
+
+  → Cleaning text data (Bengali removal, typo fixes)...
+    ✓ Text data cleaned
+
+  → Validating ages...
+    Women: 18-395 years (expected: 18-60)
+    Children: 10-17 years (expected: 10-17)
+    ✓ Fixed Age outlier: 395 → 39 (row 177)
+    ✓ Household Size = 37 found (possible extended family, kept)
+
+  ✓ Data quality audit complete
+
+[STEP 3] Setting up clinical scoring...
+✓ PHQ-9: 9 items (0-27 scale)
+✓ GAD-7: 7 items (0-21 scale)
+✓ PCL-5: 20 items (0-80 scale)
+
+[STEP 4] Converting Likert scale text to numeric scores...
+✓ PHQ-9 items converted
+✓ GAD-7 items converted
+✓ PCL-5 items converted
+
+[STEP 5] Calculating total mental health scores...
+✓ PHQ-9 totals calculated (0-27)
+✓ GAD-7 totals calculated (0-21)
+✓ PCL-5 totals calculated (0-80)
+
+[STEP 6] Creating binary mental health outcomes...
+✓ Binary outcomes created:
+  - depression (PHQ-9 ≥ 10)
+  - anxiety (GAD-7 ≥ 10)
+  - ptsd (PCL-5 ≥ 33)
+  - any_mh_condition (primary outcome)
+
+[STEP 7] Creating severity categories...
+✓ Severity categories created:
+  - phq9_severity (0-4: Minimal to Severe)
+  - gad7_severity (0-3: Minimal to Severe)
+  - pcl5_severity (0-4: None/Minimal to Very Severe)
+
+[STEP 8] Validating scores and severity distributions...
+
+WOMEN - Mental Health Summary:
+----------------------------------------------------------------------
+
+Continuous Scores:
+  PHQ-9: 10.67 ± 4.61
+  GAD-7: 9.18 ± 4.00
+  PCL-5: 33.49 ± 14.69
+
+Binary Prevalence (n=300):
+  Depression: 170 (56.7%)
+  Anxiety:    139 (46.3%)
+  PTSD:       167 (55.7%)
+  Any MH:     231 (77.0%)
+
+PHQ-9 Severity Distribution:
+  Minimal       :  31 ( 10.3%)
+  Mild          :  99 ( 33.0%)
+  Moderate      : 112 ( 37.3%)
+  Mod.Severe    :  50 ( 16.7%)
+  Severe        :   8 (  2.7%)
+
+GAD-7 Severity Distribution:
+  Minimal       :  36 ( 12.0%)
+  Mild          : 125 ( 41.7%)
+  Moderate      : 118 ( 39.3%)
+  Severe        :  21 (  7.0%)
+
+PCL-5 Severity Distribution:
+  None/Minimal  :  30 ( 10.0%)
+  Mild          :  18 (  6.0%)
+  Moderate      : 163 ( 54.3%)
+  Severe        :  78 ( 26.0%)
+  Very Severe   :  11 (  3.7%)
+
+CHILDREN - Mental Health Summary:
+----------------------------------------------------------------------
+
+Continuous Scores:
+  PHQ-9: 8.93 ± 4.96
+  GAD-7: 7.96 ± 4.31
+  PCL-5: 28.34 ± 14.54
+
+Binary Prevalence (n=309):
+  Depression: 136 (44.0%)
+  Anxiety:    128 (41.4%)
+  PTSD:       127 (41.1%)
+  Any MH:     185 (59.9%)
+
+PHQ-9 Severity Distribution:
+  Minimal       :  64 ( 20.7%)
+  Mild          : 109 ( 35.3%)
+  Moderate      :  99 ( 32.0%)
+  Mod.Severe    :  33 ( 10.7%)
+  Severe        :   4 (  1.3%)
+
+GAD-7 Severity Distribution:
+  Minimal       :  66 ( 21.4%)
+  Mild          : 115 ( 37.2%)
+  Moderate      : 113 ( 36.6%)
+  Severe        :  15 (  4.9%)
+
+PCL-5 Severity Distribution:
+  None/Minimal  :  40 ( 12.9%)
+  Mild          :  50 ( 16.2%)
+  Moderate      : 154 ( 49.8%)
+  Severe        :  62 ( 20.1%)
+  Very Severe   :   3 (  1.0%)
+
+[STEP 9] Creating Table 1 (Sample Characteristics)...
+✓ Table 1 created and saved
+
+[STEP 10] Creating Figure 1 (Binary Prevalence)...
+✓ Figure 1 created and saved (300 DPI)
+
+[STEP 11] Creating Figure 2 (Severity Distribution Heatmap)...
+✓ Figure 2 created and saved (300 DPI)
+
+[STEP 12] Saving cleaned and scored datasets...
+✓ Full datasets saved:
+  - output/women_cleaned_scored.csv (300 rows, 100 columns)
+  - output/children_cleaned_scored.csv (309 rows, 100 columns)
+✓ Compact versions saved (key variables only)
+
+[STEP 13] Saving edits log...
+✓ Edits log saved: 1 changes documented
+
+[STEP 14] Generating comprehensive data quality report...
+✓ Data quality report saved: output/logs/data_quality_report.txt
+
+================================================================================
+KEY FINDINGS - WEEK 1 SUMMARY
+================================================================================
+
+✓ Total participants: 609 (300 women, 309 children)
+✓ Women: 77.0% have any mental health condition
+✓ Children: 59.9% have any mental health condition
+✓ All data cleaned, scored, and validated
+✓ Binary outcomes AND severity categories created
+✓ Table 1 with severity distributions
+✓ Figure 1 (Binary Prevalence) and Figure 2 (Severity Heatmap) created
+
+✓ WEEK 1 COMPLETE! Ready for Week 2 (Feature Engineering)
+
+================================================================================
+Processing completed: 2025-11-01 11:37:58
+================================================================================
