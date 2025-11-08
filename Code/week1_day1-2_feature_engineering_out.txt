@@ -1,0 +1,237 @@
+================================================================================
+ROHINGYA REFUGEE MENTAL HEALTH PREDICTION - WEEK 1, DAY 1-2
+Enhanced Feature Engineering
+================================================================================
+Processing started: 2025-11-08 12:37:54
+
+
+[STEP 1] Loading cleaned datasets...
+✓ Women dataset loaded: 300 rows, 100 columns
+✓ Children dataset loaded: 309 rows, 100 columns
+
+First few rows of women dataset:
+  Unique Household Number  Age  Gender Marital Status Highest education Level Employment Status Household Income (per month):  Household Size  Duration of Stay in the Rohingya Camp Have you experienced any form of domestic violence in the past 12 months? Have you experienced any form of domestic violence in the past 6 months? Have you experienced any form of domestic violence in the past 3 months? If yes, what types of domestic violence have you experienced? (Select all that apply) From whom do you experience domestic violence? (Select all that apply) How often have you experienced domestic violence in the past 12 months? Have you sought help or support for the domestic violence you experienced?         Where did you seek help? (Select all that apply) Why didn't you seek help? (Select all that apply) Little interest or pleasure in doing things Feeling down, depressed, or hopeless Trouble falling or staying asleep, or sleeping too much Feeling tired or having little energy Poor appetite or overeating Feeling bad about yourself or that you are a failure or have let yourself or your family down Trouble concentrating on things, such as reading the newspaper or watching television Moving or speaking so slowly that other people could have noticed. Or the opposite being so fidgety or restless that you have been moving around a lot more than usual Thoughts that you would be better off dead, or of hurting yourself Feeling nervous, anxious, or on edge Not being able to stop or control worrying Worrying too much about different things         Trouble relaxing Being so restless that it is hard to sit still Becoming easily annoyed or irritable Feeling afraid, as if something awful might happen Repeated, disturbing, and unwanted memories of the stressful experience? ? Repeated, disturbing dreams of the stressful experience? Suddenly feeling or acting as if the stressful experience were actually happening again (as if you were actually back there reliving it)? Feeling very upset when something reminded you of the stressful experience? Having strong physical reactions when something reminded you of the stressful experience (for example, heart pounding, trouble breathing, sweating)? Avoiding memories, thoughts, or feelings related to the stressful experience? Avoiding external reminders of the stressful experience (for example, people, places, conversations, activities, objects, or situations)? Trouble remembering important parts of the stressful experience? Having strong negative beliefs about yourself, other people, or the world (for example, having thoughts such as: I am bad, there is something seriously wrong with me, no one can be trusted, the world is completely dangerous)? Blaming yourself or someone else for the stressful experience or what happened after it? Having strong negative feelings such as fear, horror, anger, guilt, or shame? Loss of interest in activities that you used to enjoy? Feeling distant or cut off from other people? Trouble experiencing positive feelings (for example, being unable to feel happiness or have loving feelings for people close to you)? Irritable behavior, angry outbursts, or acting aggressively? Taking too many risks or doing things that could cause you harm? Being superalert or watchful or on guard? Feeling jumpy or easily startled? Having difficulty concentrating? Trouble falling or staying asleep?  Little interest or pleasure in doing things_numeric  Feeling down, depressed, or hopeless_numeric  Trouble falling or staying asleep, or sleeping too much_numeric  Feeling tired or having little energy_numeric  Poor appetite or overeating_numeric  Feeling bad about yourself or that you are a failure or have let yourself or your family down_numeric  Trouble concentrating on things, such as reading the newspaper or watching television_numeric  Moving or speaking so slowly that other people could have noticed. Or the opposite being so fidgety or restless that you have been moving around a lot more than usual_numeric  Thoughts that you would be better off dead, or of hurting yourself_numeric  Feeling nervous, anxious, or on edge_numeric  Not being able to stop or control worrying_numeric  Worrying too much about different things_numeric  Trouble relaxing_numeric  Being so restless that it is hard to sit still_numeric  Becoming easily annoyed or irritable_numeric  Feeling afraid, as if something awful might happen_numeric  Repeated, disturbing, and unwanted memories of the stressful experience? ?_numeric  Repeated, disturbing dreams of the stressful experience?_numeric  Suddenly feeling or acting as if the stressful experience were actually happening again (as if you were actually back there reliving it)?_numeric  Feeling very upset when something reminded you of the stressful experience?_numeric  Having strong physical reactions when something reminded you of the stressful experience (for example, heart pounding, trouble breathing, sweating)?_numeric  Avoiding memories, thoughts, or feelings related to the stressful experience?_numeric  Avoiding external reminders of the stressful experience (for example, people, places, conversations, activities, objects, or situations)?_numeric  Trouble remembering important parts of the stressful experience?_numeric  Having strong negative beliefs about yourself, other people, or the world (for example, having thoughts such as: I am bad, there is something seriously wrong with me, no one can be trusted, the world is completely dangerous)?_numeric  Blaming yourself or someone else for the stressful experience or what happened after it?_numeric  Having strong negative feelings such as fear, horror, anger, guilt, or shame?_numeric  Loss of interest in activities that you used to enjoy?_numeric  Feeling distant or cut off from other people?_numeric  Trouble experiencing positive feelings (for example, being unable to feel happiness or have loving feelings for people close to you)?_numeric  Irritable behavior, angry outbursts, or acting aggressively?_numeric  Taking too many risks or doing things that could cause you harm?_numeric  Being superalert or watchful or on guard?_numeric  Feeling jumpy or easily startled?_numeric  Having difficulty concentrating?_numeric  Trouble falling or staying asleep?_numeric  phq9_total  gad7_total  pcl5_total  depression  anxiety  ptsd  any_mh_condition  phq9_severity  gad7_severity  pcl5_severity
+0               S3B2 HH70   38  Female       Divorced            No education         Housewife              Below Tk. 12,500               9                                      7                                                                       Yes                                                                      Yes                                                                      Yes                                  Physical violence (e.g., hitting, slapping, pushing)                                                                 Father                                                      Often (6-10 times)                                                                        Yes                                        Family or friends                                               NaN                     More than half the days                         Several days                                            Several days                      Nearly every day     More than half the days                                                                                    Not at all                                                               More than half the days                                                                              More than half the days                                                                                                              More than half the days              More than half the days                           Nearly every day                  More than half the days  More than half the days                        More than half the days                           Not at all                                       Several days                                                                 Not at all                                               Not at all                                                                                         A little bit                                                                                                      Quite a bit                                                                                           Moderately                                                                                                                    Moderately                                                                                            Extremely                                                                                           Quite a bit                                                                                           Moderately                                                                                                                                                                                                          A little bit                                                                    Moderately                                             Moderately                                    Moderately                                                                                            Extremely                                                                                  A little bit                                                     A little bit                                Moderately                        Not at all                       Moderately                         Moderately                                                    2                                             1                                                                1                                              3                                    2                                                                                                    0                                                                                                2                                                                                                    2                                                                                                                                                      2                                             2                                                   3                                                 2                         2                                                       2                                             0                                                           1                                                                                   0                                                                 0                                                                                                    1                                                                                                                                  3                                                                                                    2                                                                                                                                               2                                                                                                    4                                                                                                                       3                                                                                                    2                                                                                                                                                                                                                                       1                                                                                      2                                                               2                                                      2                                                                                                    4                                                                                                               1                                                                         1                                                  2                                          0                                         2                                           2          15          12          36         1.0      1.0   1.0               1.0              3              2              2
+1             C20x-A01-10   33  Female        Married            No education         Housewife              Below Tk. 12,500               7                                      6                                                                       Yes                                                                      Yes                                                                      Yes                                  Physical violence (e.g., hitting, slapping, pushing)                                                                Husband                                                      Rarely (1-2 times)                                                                        Yes  NGOs or humanitarian organizations Healthcare providers                                               NaN                                Several days                         Several days                                            Several days                          Several days                Several days                                                                                  Several days                                                                      Nearly every day                                                                                     Nearly every day                                                                                                                         Several days                         Several days                               Several days                         Nearly every day             Several days                               Nearly every day                         Several days                                   Nearly every day                                                                Quite a bit                                               Moderately                                                                                           Moderately                                                                                                       Moderately                                                                                          Quite a bit                                                                                                                    Not at all                                                                                         A little bit                                                                                          A little bit                                                                                         A little bit                                                                                                                                                                                                            Moderately                                                                    Moderately                                           A little bit                                  A little bit                                                                                         A little bit                                                                                  A little bit                                                     A little bit                              A little bit                        Moderately                     A little bit                       A little bit                                                    1                                             1                                                                1                                              1                                    1                                                                                                    1                                                                                                3                                                                                                    3                                                                                                                                                      1                                             1                                                   1                                                 3                         1                                                       3                                             1                                                           3                                                                                   3                                                                 2                                                                                                    2                                                                                                                                  2                                                                                                    3                                                                                                                                               0                                                                                                    1                                                                                                                       1                                                                                                    1                                                                                                                                                                                                                                       2                                                                                      2                                                               1                                                      1                                                                                                    1                                                                                                               1                                                                         1                                                  1                                          2                                         1                                           1          13          13          29         1.0      1.0   0.0               1.0              2              2              2
+
+[STEP 2] Creating DV temporal features...
+✓ Temporal features created:
+  - dv_12months (binary)
+  - dv_6months (binary)
+  - dv_3months (binary)
+  - dv_recency_score (0-6 scale)
+
+Women DV temporal prevalence:
+  12 months: 208 (69.3%)
+  6 months:  156 (52.0%)
+  3 months:  123 (41.0%)
+  Recency score: Mean=2.96, Max=6
+
+Children DV temporal prevalence:
+  12 months: 183 (59.2%)
+  6 months:  123 (39.8%)
+  3 months:  98 (31.7%)
+  Recency score: Mean=2.34, Max=6
+
+[STEP 3] Parsing DV types from multi-select column...
+✓ DV type features created:
+  - dv_physical (binary)
+  - dv_emotional (binary)
+  - dv_sexual (binary)
+  - dv_economic (binary)
+  - dv_type_count (0-4)
+
+Women DV types:
+  Physical:  163 (54.3%)
+  Emotional: 158 (52.7%)
+  Sexual:    27 (9.0%)
+  Economic:  124 (41.3%)
+  Type count: Mean=1.57
+
+Children DV types:
+  Physical:  150 (48.5%)
+  Emotional: 109 (35.3%)
+  Sexual:    7 (2.3%)
+  Economic:  82 (26.5%)
+  Type count: Mean=1.13
+
+[STEP 4] Creating DV frequency feature...
+✓ DV frequency feature created:
+  - dv_frequency (ordinal 0-4)
+
+Women frequency distribution:
+  0: 92 (30.7%)
+  1: 84 (28.0%)
+  2: 83 (27.7%)
+  3: 29 (9.7%)
+  4: 12 (4.0%)
+
+Children frequency distribution:
+  0: 126 (40.8%)
+  1: 97 (31.4%)
+  2: 67 (21.7%)
+  3: 14 (4.5%)
+  4: 5 (1.6%)
+
+[STEP 5] Parsing perpetrator features...
+✓ Perpetrator features created:
+  - perp_intimate_partner (binary)
+  - perp_parent (binary)
+  - perp_inlaw (binary)
+  - perp_other_family (binary)
+  - perp_other (binary)
+
+Women perpetrator types:
+  Intimate partner: 145 (48.3%)
+  Parent:           18 (6.0%)
+  In-law:           68 (22.7%)
+  Other family:     70 (23.3%)
+  Other:            49 (16.3%)
+
+Children perpetrator types:
+  Intimate partner: 19 (6.1%)
+  Parent:           144 (46.6%)
+  In-law:           11 (3.6%)
+  Other family:     52 (16.8%)
+  Other:            39 (12.6%)
+
+[STEP 6] Creating help-seeking features...
+✓ Help-seeking features created:
+  - sought_help (binary)
+  - help_barrier_stigma (binary)
+  - help_barrier_fear (binary)
+  - help_barrier_no_access (binary)
+
+Women help-seeking:
+  Sought help: 162 (54.0%)
+  Barrier - Stigma:     29
+  Barrier - Fear:       17
+  Barrier - No access:  18
+
+Children help-seeking:
+  Sought help: 88 (28.5%)
+  Barrier - Stigma:     42
+  Barrier - Fear:       11
+  Barrier - No access:  27
+
+[STEP 7] Creating composite risk features...
+✓ Composite risk features created:
+  - dv_severity_score (continuous)
+  - high_risk_dv (binary, >75th percentile)
+
+Women severity score:
+  Mean:  7.45
+  Std:   6.28
+  Min:   0
+  Max:   25
+  75th:  12.00
+  High risk: 47 (15.7%)
+
+Children severity score:
+  Mean:  5.21
+  Std:   5.00
+  Min:   0
+  Max:   23
+  75th:  9.00
+  High risk: 63 (20.4%)
+
+[STEP 8] Creating theory-driven interaction terms...
+✓ Interaction features created:
+  - sexual_violence_x_frequency
+  - physical_violence_x_parent
+  - emotional_dv_x_chronic
+
+Women interaction terms:
+  Sexual × Frequency:      Mean=0.25, Non-zero=27
+  Physical × Parent:       16 (5.3%)
+  Emotional × Chronic:     33 (11.0%)
+
+Children interaction terms:
+  Sexual × Frequency:      Mean=0.06, Non-zero=7
+  Physical × Parent:       121 (39.2%)
+  Emotional × Chronic:     16 (5.2%)
+
+[STEP 9] Preparing demographic features...
+✓ Demographics prepared:
+  - Age
+  - Gender (children only)
+  - Household Size
+  - Duration of Stay (months)
+
+[STEP 10] Running validation checks...
+
+Checking for missing values in engineered features...
+✓ Women: No missing values in engineered features
+✓ Children: No missing values in engineered features
+
+Validating mental health outcomes:
+Women any_mh_condition: 77.0% (Expected: ~77%)
+Children any_mh_condition: 59.9% (Expected: ~59.9%)
+
+[STEP 11] Creating ML-ready feature sets...
+✓ Women ML-ready dataset: 300 rows, 29 features
+✓ Children ML-ready dataset: 309 rows, 28 features
+
+[STEP 12] Saving output files...
+✓ Output files saved:
+  - output/women_wave1_features.csv (full dataset with all features)
+  - output/children_wave1_features.csv (full dataset with all features)
+  - output/women_wave1_ml_ready.csv (ML-ready predictors + outcome)
+  - output/children_wave1_ml_ready.csv (ML-ready predictors + outcome)
+
+[STEP 13] Creating feature dictionary...
+✓ Feature dictionary saved: output/feature_dictionary.csv
+  Total features documented: 30
+
+[STEP 14] Creating visualizations...
+✓ Figure saved: output/figures/dv_types_prevalence.png
+✓ Figure saved: output/figures/dv_severity_distribution.png
+✓ Figure saved: output/figures/dv_recency_distribution.png
+
+================================================================================
+DAY 1-2 COMPLETE - ENHANCED FEATURE ENGINEERING SUMMARY
+================================================================================
+
+✓ Datasets processed:
+  - Women:   300 participants
+  - Children: 309 participants
+
+✓ Features engineered: 25
+  Categories:
+    • Temporal features (4): 12m, 6m, 3m windows + recency score
+    • Type features (5): Physical, emotional, sexual, economic + count
+    • Frequency feature (1): Ordinal 0-4 scale
+    • Perpetrator features (5): Partner, parent, in-law, other family, other
+    • Help-seeking features (4): Sought help + 3 barrier types
+    • Composite features (2): Severity score + high risk flag
+    • Interaction features (4): Theory-driven interactions
+
+✓ Files created:
+  1. output/women_wave1_features.csv
+  2. output/children_wave1_features.csv
+  3. output/women_wave1_ml_ready.csv
+  4. output/children_wave1_ml_ready.csv
+  5. output/feature_dictionary.csv
+  6. output/figures/dv_types_prevalence.png
+  7. output/figures/dv_severity_distribution.png
+  8. output/figures/dv_recency_distribution.png
+
+✓ Validation checks passed:
+  - No missing values in engineered features
+  - Women any_mh_condition: 77.0% (Expected: ~77%)
+  - Children any_mh_condition: 59.9% (Expected: ~59.9%)
+
+✓ Key findings from feature engineering:
+  - Women DV severity score: Mean=7.45, 75th=12.00
+  - Children DV severity score: Mean=5.21, 75th=9.00
+  - Sexual violence prevalence: Women=9.0%, Children=2.3%
+  - Help-seeking rate: Women=54.0%, Children=28.5%
+
+✓ Next steps:
+  → Day 3-4: Multicollinearity Assessment (Spearman correlations, VIF analysis)
+  → Expected high VIFs due to theory-driven feature redundancy
+  → Will use Elastic Net regression to handle multicollinearity
+
+================================================================================
+Processing completed: 2025-11-08 12:37:55
+================================================================================
