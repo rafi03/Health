@@ -1,0 +1,1282 @@
+================================================================================
+
+ROHINGYA REFUGEE MENTAL HEALTH PREDICTION - WEEK 1, DAY 8-10 (CORRECTED)
+
+SHAP Analysis + Elastic Net Coefficients
+
+================================================================================
+
+Processing started: 2025-11-09 19:14:54
+
+[STEP 1] Loading datasets and trained models...
+
+✓ Women dataset: (300, 21)
+
+✓ Children dataset: (309, 20)
+
+Loading trained models...
+
+✓ Models loaded successfully
+
+Model Performance (Full Dataset):
+
+  Women:    Random Forest AUC = 0.885, Elastic Net AUC = 0.829
+
+  Children: Random Forest AUC = 0.814, Elastic Net AUC = 0.780
+
+================================================================================
+
+ELASTIC NET COEFFICIENT ANALYSIS (Interpretable without SHAP)
+
+================================================================================
+
+[STEP 2.1] Analyzing Women Elastic Net coefficients...
+
+  Using best hyperparameters from CV: C=0.005994842503189409, l1_ratio=0.1
+
+  Computing bootstrap confidence intervals (1000 iterations)...
+
+✓ Top 10 Features by Absolute Coefficient:
+
+             Feature  Coefficient  Lower_CI  Upper_CI
+
+          dv_6months     0.112395  0.062278  0.198079
+
+        dv_frequency     0.107047  0.070998  0.150619
+
+         dv_physical     0.074950  0.007066  0.144533
+
+         dv_12months     0.058258  0.000670  0.114190
+
+         dv_economic     0.057244  0.000000  0.128321
+
+duration_stay_months     0.050654  0.027536  0.166622
+
+         sought_help     0.044120  0.000000  0.119442
+
+          dv_3months     0.043694  0.005712  0.142204
+
+      Household Size     0.036072  0.000000  0.088213
+
+          perp_other     0.013633  0.000000  0.066319
+
+✓ Forest plot saved: output/elastic_net/women_coefficients_forest_plot.png
+
+[STEP 2.2] Analyzing Children Elastic Net coefficients...
+
+  Using best hyperparameters from CV: C=0.3593813663804626, l1_ratio=0.3
+
+  Computing bootstrap confidence intervals (1000 iterations)...
+
+✓ Top 10 Features by Absolute Coefficient:
+
+               Feature  Coefficient  Lower_CI  Upper_CI
+
+             dv_sexual     0.505308  0.043783  0.709129
+
+           sought_help     0.501521  0.351973  1.194442
+
+           dv_economic     0.445766  0.030713  0.774675
+
+          dv_emotional     0.440562  0.098047  0.912360
+
+                   Age     0.357986  0.166914  0.761082
+
+   help_barrier_stigma     0.306733 -0.017130  0.613167
+
+     perp_other_family    -0.283166 -0.626726  0.029612
+
+help_barrier_no_access    -0.281546 -0.488260  0.088687
+
+            perp_other    -0.255989 -0.606483  0.202234
+
+     help_barrier_fear     0.212148 -0.099976  0.484890
+
+✓ Forest plot saved: output/elastic_net/children_coefficients_forest_plot.png
+
+================================================================================
+
+CALCULATING SHAP VALUES (TreeSHAP for Random Forest)
+
+================================================================================
+
+[STEP 3.1] Computing SHAP values for Women...
+
+Note: Using TreeExplainer for tree-based models (exact, no sampling needed)
+
+✓ Women SHAP values shape: (300, 20)
+
+  Expected base value: 0.500
+
+[STEP 3.2] Computing SHAP values for Children...
+
+✓ Children SHAP values shape: (309, 19)
+
+  Expected base value: 0.500
+
+✓ Raw SHAP values saved to .npy files
+
+[STEP 4] Creating SHAP summary plots...
+
+✓ Women SHAP summary plot saved
+
+✓ Children SHAP summary plot saved
+
+[STEP 5] Calculating mean absolute SHAP values...
+
+✓ Top 10 Features - Women (Mean Absolute SHAP):
+
+             Feature  Mean_Abs_SHAP
+
+          dv_6months       0.063145
+
+        dv_frequency       0.050867
+
+duration_stay_months       0.046133
+
+      Household Size       0.043659
+
+         dv_physical       0.029388
+
+         dv_economic       0.028032
+
+          dv_3months       0.025333
+
+         dv_12months       0.024212
+
+         sought_help       0.019835
+
+                 Age       0.019449
+
+✓ Top 10 Features - Children (Mean Absolute SHAP):
+
+            Feature  Mean_Abs_SHAP
+
+        sought_help       0.043721
+
+       dv_emotional       0.042938
+
+        dv_economic       0.040812
+
+                Age       0.039413
+
+        dv_12months       0.019866
+
+       dv_frequency       0.019614
+
+         dv_3months       0.018817
+
+         dv_6months       0.011825
+
+help_barrier_stigma       0.008754
+
+        perp_parent       0.007207
+
+✓ SHAP importance tables saved
+
+[STEP 6] Creating SHAP dependence plots for top features...
+
+✓ Women dependence plots saved: output/shap/figures/shap_dependence_women.png
+
+✓ Children dependence plots saved: output/shap/figures/shap_dependence_children.png
+
+================================================================================
+
+SUBGROUP SHAP ANALYSES
+
+================================================================================
+
+[STEP 7] Analyzing subgroups as per revised plan...
+
+--- WOMEN SUBGROUPS ---
+
+[Subgroup] Women - IPV Survivors with MH condition (n=125)
+
+  Top 5 features for IPV Survivors with MH condition:
+
+       Feature  Mean_Abs_SHAP
+
+    dv_6months       0.074193
+
+  dv_frequency       0.053528
+
+Household Size       0.036901
+
+   dv_economic       0.035088
+
+   dv_physical       0.033518
+
+[Subgroup] Women - Sexual Violence Survivors (n=27)
+
+  Top 5 features for Sexual Violence Survivors:
+
+             Feature  Mean_Abs_SHAP
+
+        dv_frequency       0.082341
+
+          dv_6months       0.068915
+
+duration_stay_months       0.034481
+
+      Household Size       0.033788
+
+          dv_3months       0.033154
+
+[Subgroup] Women - Sought Help (n=162)
+
+  Top 5 features for Sought Help:
+
+       Feature  Mean_Abs_SHAP
+
+    dv_6months       0.072857
+
+  dv_frequency       0.053192
+
+Household Size       0.035061
+
+   dv_economic       0.033973
+
+   dv_physical       0.033653
+
+[Subgroup] Women - Did Not Seek Help (with MH condition) (n=88)
+
+  Top 5 features for Did Not Seek Help (with MH condition):
+
+             Feature  Mean_Abs_SHAP
+
+duration_stay_months       0.059698
+
+      Household Size       0.059171
+
+          dv_6months       0.052420
+
+        dv_frequency       0.050707
+
+                 Age       0.025192
+
+--- CHILDREN SUBGROUPS ---
+
+[Subgroup] Children - Parental Violence with MH condition (n=101)
+
+  Top 5 features for Parental Violence with MH condition:
+
+     Feature  Mean_Abs_SHAP
+
+ dv_economic       0.060588
+
+ sought_help       0.057742
+
+dv_emotional       0.053754
+
+         Age       0.027821
+
+dv_frequency       0.022922
+
+[Subgroup] Children - Sought Help (n=88)
+
+  Top 5 features for Sought Help:
+
+     Feature  Mean_Abs_SHAP
+
+ sought_help       0.081490
+
+ dv_economic       0.056840
+
+dv_emotional       0.051217
+
+         Age       0.029830
+
+ dv_12months       0.023054
+
+[Subgroup] Children - Did Not Seek Help (with MH condition) (n=108)
+
+  Top 5 features for Did Not Seek Help (with MH condition):
+
+     Feature  Mean_Abs_SHAP
+
+dv_emotional       0.042555
+
+         Age       0.041303
+
+ dv_economic       0.036878
+
+ sought_help       0.027772
+
+dv_frequency       0.020345
+
+[Subgroup] Children - Older Children (14-17) (n=121)
+
+  Top 5 features for Older Children (14-17):
+
+     Feature  Mean_Abs_SHAP
+
+ sought_help       0.049739
+
+dv_emotional       0.048172
+
+ dv_economic       0.045805
+
+         Age       0.035807
+
+dv_frequency       0.023108
+
+[Subgroup] Children - Younger Children (10-13) (n=64)
+
+  Top 5 features for Younger Children (10-13):
+
+     Feature  Mean_Abs_SHAP
+
+ sought_help       0.050887
+
+ dv_economic       0.046205
+
+dv_emotional       0.042769
+
+         Age       0.036877
+
+ dv_12months       0.018720
+
+✓ Subgroup analyses complete
+
+[STEP 8] Comparing importance across all methods (Elastic Net + Permutation + SHAP)...
+
+✓ UPDATED FEATURE IMPORTANCE WITH SHAP - WOMEN (Top 10):
+
+             Feature  Elastic_Net_Coef  RF_Permutation  Mean_Abs_SHAP  Avg_Rank_with_SHAP
+
+          dv_6months          0.112395        0.032686       0.063145            1.333333
+
+        dv_frequency          0.107047        0.002122       0.050867            4.000000
+
+         dv_physical          0.074950        0.010041       0.029388            4.000000
+
+         dv_12months          0.058258        0.039234       0.024212            4.333333
+
+         dv_economic          0.057244        0.004762       0.028032            5.833333
+
+          dv_3months          0.043694        0.010197       0.025333            6.000000
+
+duration_stay_months          0.050654       -0.015890       0.046133            9.666667
+
+         sought_help          0.044120       -0.000259       0.019835           10.000000
+
+           dv_sexual          0.007802        0.004762       0.003122           10.166667
+
+      Household Size          0.036072       -0.002950       0.043659           10.666667
+
+✓ UPDATED FEATURE IMPORTANCE WITH SHAP - CHILDREN (Top 10):
+
+            Feature  Elastic_Net_Coef  RF_Permutation  Mean_Abs_SHAP  Avg_Rank_with_SHAP
+
+       dv_emotional          0.440562        0.012018       0.042938            3.666667
+
+        dv_economic          0.445766        0.002342       0.040812            4.333333
+
+        sought_help          0.501521        0.000000       0.043721            5.666667
+
+        dv_12months          0.065811        0.071910       0.019866            7.333333
+
+         dv_3months          0.098358        0.035045       0.018817            7.333333
+
+          dv_sexual          0.505308        0.004739       0.000000            8.333333
+
+                Age          0.357986       -0.003622       0.039413            9.000000
+
+       dv_frequency          0.084948        0.001477       0.019614            9.000000
+
+         dv_6months          0.000000        0.068252       0.011825            9.666667
+
+help_barrier_stigma          0.306733        0.000000       0.008754            9.666667
+
+✓ Updated importance tables saved
+
+📊 Top-5 Consistency (Women): 40%
+
+   Consensus features: {'dv_6months', 'dv_physical'}
+
+📊 Top-5 Consistency (Children): 20%
+
+   Consensus features: {'dv_emotional'}
+
+[STEP 9] Identifying high-risk cases for qualitative interviews...
+
+Women Case Breakdown:
+
+  True Positives:  198
+
+  False Negatives: 33 ⚠️  (PRIORITY for interviews)
+
+  False Positives: 19
+
+  True Negatives:  50
+
+  → 33 false negatives saved
+
+  → 25 high-risk cases saved
+
+  → 10 false positives saved
+
+Children Case Breakdown:
+
+  True Positives:  132
+
+  False Negatives: 53 ⚠️  (PRIORITY for interviews)
+
+  False Positives: 31
+
+  True Negatives:  93
+
+  → 53 false negatives saved
+
+  → 25 high-risk cases saved
+
+  → 10 false positives saved
+
+================================================================================
+
+FEATURE CORRELATIONS AMONG TOP SHAP FEATURES
+
+Note: This explores correlations, not SHAP interaction values
+
+================================================================================
+
+[STEP 10] Women - Exploring correlations among top features...
+
+✓ Feature correlations computed
+
+[STEP 10] Children - Exploring correlations among top features...
+
+✓ Feature correlations computed
+
+✓ Feature Correlations - Women (Top 3 features):
+
+   Feature_1            Feature_2  Correlation
+
+  dv_6months         dv_frequency     0.583698
+
+  dv_6months duration_stay_months     0.125019
+
+dv_frequency duration_stay_months     0.086404
+
+✓ Feature Correlations - Children (Top 3 features):
+
+   Feature_1    Feature_2  Correlation
+
+ sought_help dv_emotional     0.449577
+
+dv_emotional  dv_economic     0.384629
+
+ sought_help  dv_economic     0.384045
+
+⚠️  Correlation matrices from Day 3-4 not found. Skipping high correlation check.
+
+[STEP 11] Creating interpretable field guide with warnings...
+
+✓ Enhanced field interview guides saved:
+
+  - output/shap/FIELD_GUIDE_WOMEN.txt
+
+  - output/shap/FIELD_GUIDE_CHILDREN.txt
+
+[STEP 12] Creating comprehensive importance comparison plot...
+
+✓ Women comprehensive comparison saved
+
+✓ Children comprehensive comparison saved
+
+================================================================================
+
+DAY 8-10 COMPLETE - COMPREHENSIVE SHAP + ELASTIC NET ANALYSIS
+
+================================================================================
+
+✅ Key Accomplishments:
+
+  1. ✓ Elastic Net coefficient analysis with bootstrap CIs (forest plots)
+
+  2. ✓ TreeSHAP calculated for Random Forest models
+
+  3. ✓ SHAP summary plots (global) and dependence plots
+
+  4. ✓ Subgroup SHAP analyses (IPV, parental violence, help-seeking, age groups)
+
+  5. ✓ Cross-method importance comparison (Elastic Net + Permutation + SHAP)
+
+  6. ✓ High-risk cases identified for qualitative follow-up
+
+  7. ✓ Correlated feature mapping and interpretation guidance
+
+  8. ✓ Enhanced, ethics-aware field interview guides for women and children
+
+  9. ✓ Comprehensive importance comparison plots created
+
+🎯 Top 3 Features by Consensus Rank (Elastic Net + Permutation + SHAP):
+
+  Women:
+
+    1. dv_6months (Avg rank with SHAP: 1.3)
+
+    2. dv_frequency (Avg rank with SHAP: 4.0)
+
+    3. dv_physical (Avg rank with SHAP: 4.0)
+
+  Children:
+
+    1. dv_emotional (Avg rank with SHAP: 3.7)
+
+    2. dv_economic (Avg rank with SHAP: 4.3)
+
+    3. sought_help (Avg rank with SHAP: 5.7)
+
+📊 Cross-Method Consistency (Top-5 Features):
+
+  Women:    40% agreement across Elastic Net, Permutation, and SHAP
+
+  Children: 20% agreement across Elastic Net, Permutation, and SHAP
+
+👥 Interview Priority Cases Identified:
+
+  Women:    33 false negatives, 25 high-risk true positives
+
+  Children: 53 false negatives, 25 high-risk true positives
+
+📁 Key Files Created:
+
+  Elastic Net (no SHAP):
+
+    - output/elastic_net/women_coefficients_table.csv:
+
+Feature,Coefficient,Lower_CI,Upper_CI,Abs_Coefficient
+
+dv_6months,0.11239535060850711,0.06227752671459935,0.19807891443370862,0.11239535060850711
+
+dv_frequency,0.10704699942089853,0.07099818818466211,0.150619245878842,0.10704699942089853
+
+dv_physical,0.07495027156009346,0.007065704932696432,0.14453309805449738,0.07495027156009346
+
+dv_12months,0.05825816281533641,0.0006699368689412158,0.11419039885376099,0.05825816281533641
+
+dv_economic,0.05724371873855732,0.0,0.12832083621118212,0.05724371873855732
+
+duration_stay_months,0.050654406311884725,0.02753629379588794,0.1666224798597838,0.050654406311884725
+
+sought_help,0.04411974297108107,0.0,0.11944237892080081,0.04411974297108107
+
+dv_3months,0.04369405113905299,0.005711566338598978,0.1422036119980237,0.04369405113905299
+
+Household Size,0.03607225983355567,0.0,0.08821281136580927,0.03607225983355567
+
+perp_other,0.013632599213931836,0.0,0.06631923677561566,0.013632599213931836
+
+dv_sexual,0.007801651662830802,0.0,0.06543915732077803,0.007801651662830802
+
+dv_emotional,0.0,0.0,0.07195188235462989,0.0
+
+perp_intimate_partner,0.0,0.0,0.0627131254355342,0.0
+
+perp_parent,0.0,0.0,0.0471545143381532,0.0
+
+perp_other_family,0.0,0.0,0.0508076833692835,0.0
+
+help_barrier_stigma,0.0,0.0,0.0383032475133034,0.0
+
+help_barrier_fear,0.0,0.0,0.02017749567409264,0.0
+
+help_barrier_no_access,0.0,0.0,0.03552508381195433,0.0
+
+Age,0.0,0.0,0.033436891555246664,0.0
+
+perp_inlaw,0.0,0.0,0.05617717221242489,0.0
+
+    - output/elastic_net/women_coefficients_forest_plot.png
+
+    - output/elastic_net/children_coefficients_table.csv:
+
+Feature,Coefficient,Lower_CI,Upper_CI,Abs_Coefficient
+
+dv_sexual,0.5053079871667961,0.043782759216723005,0.7091286407563084,0.5053079871667961
+
+sought_help,0.501521297284718,0.3519728791362322,1.1944421788125184,0.501521297284718
+
+dv_economic,0.4457663144159982,0.030713011564657628,0.7746753985910504,0.4457663144159982
+
+dv_emotional,0.4405621191620893,0.0980468216807104,0.9123603296102865,0.4405621191620893
+
+Age,0.3579859599766309,0.16691364088269253,0.7610816581713694,0.3579859599766309
+
+help_barrier_stigma,0.3067329479259391,-0.017130007272451522,0.6131670846700817,0.3067329479259391
+
+perp_other_family,-0.2831660269451509,-0.6267256631078727,0.02961156139600974,0.2831660269451509
+
+help_barrier_no_access,-0.28154629726630065,-0.48826000973352496,0.08868682654140457,0.28154629726630065
+
+perp_other,-0.2559892999166162,-0.6064827749647651,0.20223414620650454,0.2559892999166162
+
+help_barrier_fear,0.2121479907864649,-0.09997614327003713,0.48489018486173324,0.2121479907864649
+
+perp_inlaw,-0.20592353169423913,-0.554796122325425,0.4958976071964938,0.20592353169423913
+
+dv_3months,0.09835826099015296,-0.3275945676549833,0.3309402695182574,0.09835826099015296
+
+dv_frequency,0.08494761691659926,-0.005416125011071874,0.7824440943180859,0.08494761691659926
+
+gender_numeric,-0.07496494604521377,-0.34559176331887864,0.15032147218536346,0.07496494604521377
+
+perp_intimate_partner,0.06762285406026734,-0.21788255105412144,0.6323114408580957,0.06762285406026734
+
+dv_12months,-0.06581148363982373,-0.6192425548210254,0.21719414020397915,0.06581148363982373
+
+perp_parent,0.03623906082503704,-0.345730238159354,0.5241253300559566,0.03623906082503704
+
+dv_physical,-0.003963409393996291,-0.4959320445663184,0.30674000094501436,0.003963409393996291
+
+dv_6months,0.0,-0.36145228794074263,0.30625465465935536,0.0
+
+
+
+    - output/elastic_net/children_coefficients_forest_plot.png
+
+  SHAP Figures (Random Forest):
+
+    - output/shap/figures/shap_summary_women.png
+
+    - output/shap/figures/shap_summary_children.png
+
+    - output/shap/figures/shap_dependence_women.png
+
+    - output/shap/figures/shap_dependence_children.png
+
+    - output/shap/subgroups/*_shap.png
+
+    - output/shap/figures/importance_comparison_all_methods_women.png
+
+    - output/shap/figures/importance_comparison_all_methods_children.png
+
+  SHAP Tables and Comparison:
+
+    - output/shap/tables/shap_importance_women.csv:
+
+Feature,Mean_Abs_SHAP
+
+dv_6months,0.06314457773049965
+
+dv_frequency,0.05086743229313819
+
+duration_stay_months,0.04613282615520273
+
+Household Size,0.04365949781870729
+
+dv_physical,0.029387628434516547
+
+dv_economic,0.028031852589953412
+
+dv_3months,0.025332670887682603
+
+dv_12months,0.024212370590570645
+
+sought_help,0.019834764139056847
+
+Age,0.01944892757760178
+
+perp_intimate_partner,0.007317599830336716
+
+perp_other,0.005777519492732585
+
+dv_sexual,0.0031220352940398545
+
+dv_emotional,0.0029904829896669136
+
+perp_inlaw,0.002261417880010533
+
+perp_other_family,0.001186712365797793
+
+help_barrier_stigma,0.001044531537353198
+
+perp_parent,0.00016310675099965804
+
+help_barrier_no_access,7.52682281815023e-05
+
+help_barrier_fear,0.0
+
+    - output/shap/tables/shap_importance_children.csv:
+
+Feature,Mean_Abs_SHAP
+
+sought_help,0.04372144437998111
+
+dv_emotional,0.04293762472174577
+
+dv_economic,0.04081229563964657
+
+Age,0.03941263238965942
+
+dv_12months,0.019865615721168323
+
+dv_frequency,0.019614159613486594
+
+dv_3months,0.018816687302812055
+
+dv_6months,0.01182499675067896
+
+help_barrier_stigma,0.008753531018292212
+
+perp_parent,0.0072067146015310606
+
+gender_numeric,0.0068218715286846605
+
+help_barrier_no_access,0.0034023320797730823
+
+dv_physical,0.002749856946179383
+
+perp_other_family,0.002056628984837837
+
+perp_other,0.0012120793514138082
+
+perp_intimate_partner,0.0006127674258388278
+
+perp_inlaw,0.0
+
+dv_sexual,0.0
+
+help_barrier_fear,0.0
+
+
+
+    - output/shap/tables/feature_importance_with_shap_women.csv:
+
+Feature,Elastic_Net_Coef,RF_Gini,RF_Permutation,XGBoost_Gain,Elastic_Net_Coef_Rank,RF_Gini_Rank,RF_Permutation_Rank,XGBoost_Gain_Rank,Avg_Rank,Mean_Abs_SHAP,Rank_Elastic,Rank_Permutation,Rank_SHAP,Avg_Rank_with_SHAP
+
+dv_6months,0.1123953506085071,0.1441846582250949,0.0326863354037267,0.21315841,1.0,1.0,2.0,1.0,1.25,0.06314457773049965,1.0,2.0,1.0,1.3333333333333333
+
+dv_frequency,0.1070469994208985,0.141447451576048,0.0021221532091097,0.1643264,2.0,2.0,8.0,2.0,3.5,0.05086743229313819,2.0,8.0,2.0,4.0
+
+dv_physical,0.0749502715600934,0.0634158545623754,0.0100414078674948,0.05848606,3.0,6.0,4.0,5.0,4.5,0.029387628434516547,3.0,4.0,5.0,4.0
+
+dv_12months,0.0582581628153364,0.0583640844587106,0.0392339544513458,0.09161169,4.0,8.0,1.0,3.0,4.0,0.024212370590570645,4.0,1.0,8.0,4.333333333333333
+
+dv_economic,0.0572437187385573,0.0616885907477605,0.0047619047619048,0.048741754,5.0,7.0,6.5,9.0,6.875,0.028031852589953412,5.0,6.5,6.0,5.833333333333333
+
+dv_3months,0.0436940511390529,0.0563620127033478,0.0101966873706004,0.051224202,8.0,9.0,3.0,7.0,6.75,0.025332670887682603,8.0,3.0,7.0,6.0
+
+duration_stay_months,0.0506544063118847,0.1310980442861515,-0.0158902691511386,0.09152292,6.0,3.0,20.0,4.0,8.25,0.04613282615520273,6.0,20.0,3.0,9.666666666666666
+
+sought_help,0.044119742971081,0.045869700888844,-0.0002587991718426,0.028689003,7.0,10.0,14.0,13.0,11.0,0.019834764139056847,7.0,14.0,9.0,10.0
+
+dv_sexual,0.0078016516628308,0.0075631010709282,0.0047619047619048,0.0,11.0,16.0,6.5,18.0,12.875,0.0031220352940398545,11.0,6.5,13.0,10.166666666666666
+
+Household Size,0.0360722598335556,0.1178106508021541,-0.0029503105590061,0.057296947,9.0,4.0,19.0,6.0,9.5,0.04365949781870729,9.0,19.0,4.0,10.666666666666666
+
+perp_other,0.0136325992139318,0.0117661994845388,0.0,0.032364063,10.0,13.0,12.5,11.0,11.625,0.005777519492732585,10.0,12.5,12.0,11.5
+
+dv_emotional,0.0,0.017681910183693,0.0067028985507246,0.029740062,16.0,12.0,5.0,12.0,11.25,0.0029904829896669136,16.0,5.0,14.0,11.666666666666666
+
+perp_intimate_partner,0.0,0.0186096795853905,0.0007763975155279,0.020570997,16.0,11.0,9.0,14.0,12.5,0.007317599830336716,16.0,9.0,11.0,12.0
+
+perp_inlaw,0.0,0.0101586455923356,0.000103519668737,0.04573775,16.0,14.0,11.0,10.0,12.75,0.002261417880010533,16.0,11.0,15.0,14.0
+
+perp_parent,0.0,0.0003237432776525,0.0002587991718426,0.0,16.0,18.0,10.0,18.0,15.5,0.00016310675099965804,16.0,10.0,18.0,14.666666666666666
+
+Age,0.0,0.101665026931724,-0.0015010351966873,0.049685862,16.0,5.0,18.0,8.0,11.75,0.01944892757760178,16.0,18.0,10.0,14.666666666666666
+
+perp_other_family,0.0,0.0087855343458674,0.0,0.016843896,16.0,15.0,12.5,15.0,14.625,0.001186712365797793,16.0,12.5,16.0,14.833333333333334
+
+help_barrier_stigma,0.0,0.0029630326365154,-0.0003623188405796,0.0,16.0,17.0,15.0,18.0,16.5,0.001044531537353198,16.0,15.0,17.0,16.0
+
+help_barrier_fear,0.0,0.0,-0.0009316770186335,0.0,16.0,20.0,16.0,18.0,17.5,0.0,16.0,16.0,20.0,17.333333333333332
+
+help_barrier_no_access,0.0,0.0002420786408671,-0.0011904761904761,0.0,16.0,19.0,17.0,18.0,17.5,7.52682281815023e-05,16.0,17.0,19.0,17.333333333333332
+
+
+
+    - output/shap/tables/feature_importance_with_shap_children.csv:
+
+Feature,Elastic_Net_Coef,RF_Gini,RF_Permutation,XGBoost_Gain,Elastic_Net_Coef_Rank,RF_Gini_Rank,RF_Permutation_Rank,XGBoost_Gain_Rank,Avg_Rank,Mean_Abs_SHAP,Rank_Elastic,Rank_Permutation,Rank_SHAP,Avg_Rank_with_SHAP
+
+dv_emotional,0.4405621191620893,0.1379961704272818,0.0120180180180181,0.09596534,4.0,2.0,5.0,3.0,3.5,0.04293762472174577,4.0,5.0,2.0,3.6666666666666665
+
+dv_economic,0.4457663144159982,0.130157604860633,0.0023423423423423,0.15517943,3.0,4.0,7.0,1.0,3.75,0.04081229563964657,3.0,7.0,3.0,4.333333333333333
+
+sought_help,0.501521297284718,0.1362423437917317,0.0,0.13058726,2.0,3.0,14.0,2.0,5.25,0.04372144437998111,2.0,14.0,1.0,5.666666666666667
+
+dv_12months,0.0658114836398237,0.0529217413505773,0.0719099099099099,0.02507744,16.0,7.0,1.0,15.0,9.75,0.019865615721168323,16.0,1.0,5.0,7.333333333333333
+
+dv_3months,0.0983582609901529,0.0569358162295418,0.0350450450450451,0.023439545,12.0,6.0,3.0,16.0,9.25,0.018816687302812055,12.0,3.0,7.0,7.333333333333333
+
+dv_sexual,0.5053079871667961,0.0,0.0047387387387388,0.0,1.0,18.0,6.0,18.0,10.75,0.0,1.0,6.0,18.0,8.333333333333334
+
+Age,0.3579859599766309,0.2305999403330389,-0.0036216216216215,0.053131413,5.0,1.0,18.0,7.0,7.75,0.03941263238965942,5.0,18.0,4.0,9.0
+
+dv_frequency,0.0849476169165992,0.0849293874787423,0.0014774774774775,0.081365116,13.0,5.0,8.0,5.0,7.75,0.019614159613486594,13.0,8.0,6.0,9.0
+
+dv_6months,0.0,0.0381760867706837,0.0682522522522523,0.032258134,19.0,8.0,2.0,13.0,10.5,0.01182499675067896,19.0,2.0,8.0,9.666666666666666
+
+help_barrier_stigma,0.3067329479259391,0.0321218490269001,0.0,0.0932033,6.0,9.0,14.0,4.0,8.25,0.008753531018292212,6.0,14.0,9.0,9.666666666666666
+
+perp_other_family,0.2831660269451509,0.0114266367393294,0.0001981981981982,0.03986188,7.0,13.0,12.0,12.0,11.0,0.002056628984837837,7.0,12.0,14.0,11.0
+
+dv_physical,0.0039634093939962,0.0137508786560574,0.0128468468468469,0.026043769,18.0,12.0,4.0,14.0,12.0,0.002749856946179383,18.0,4.0,13.0,11.666666666666666
+
+perp_parent,0.036239060825037,0.0264207096186569,0.0002702702702703,0.04598952,17.0,10.0,10.0,9.0,11.5,0.0072067146015310606,17.0,10.0,10.0,12.333333333333334
+
+help_barrier_no_access,0.2815462972663006,0.011402743245577,-0.0009549549549548,0.052711055,8.0,14.0,17.0,8.0,11.75,0.0034023320797730823,8.0,17.0,12.0,12.333333333333334
+
+perp_other,0.2559892999166162,0.0109337005915393,0.0,0.06221034,9.0,15.0,14.0,6.0,11.0,0.0012120793514138082,9.0,14.0,15.0,12.666666666666666
+
+perp_inlaw,0.2059235316942391,0.0,0.0002342342342343,0.0,11.0,18.0,11.0,18.0,14.5,0.0,11.0,11.0,18.0,13.333333333333334
+
+perp_intimate_partner,0.0676228540602673,0.0023855916968564,0.0005585585585586,0.04209689,15.0,16.0,9.0,10.0,12.5,0.0006127674258388278,15.0,9.0,16.0,13.333333333333334
+
+gender_numeric,0.0749649460452137,0.0235987991828524,-0.0036576576576575,0.040879495,14.0,11.0,19.0,11.0,13.75,0.0068218715286846605,14.0,19.0,11.0,14.666666666666666
+
+help_barrier_fear,0.2121479907864649,0.0,-0.0003783783783783,0.0,10.0,18.0,16.0,18.0,15.5,0.0,10.0,16.0,18.0,14.666666666666666
+
+
+
+    - output/shap/tables/feature_correlations_women.csv:
+
+Feature_1,Feature_2,Correlation
+
+dv_6months,dv_frequency,0.5836984813324273
+
+dv_6months,duration_stay_months,0.125018784281419
+
+dv_frequency,duration_stay_months,0.0864039385457462
+
+
+
+    - output/shap/tables/feature_correlations_children.csv:
+
+Feature_1,Feature_2,Correlation
+
+sought_help,dv_emotional,0.44957747519211205
+
+dv_emotional,dv_economic,0.38462854360699045
+
+sought_help,dv_economic,0.38404470320274275
+
+    - children_Did_Not_Seek_Help_(with_MH_condition)_importance.csv:
+
+Feature,Mean_Abs_SHAP
+
+dv_emotional,0.04255546284854472
+
+Age,0.041303396163359374
+
+dv_economic,0.03687842399603522
+
+sought_help,0.027771735234150125
+
+dv_frequency,0.02034548046535611
+
+dv_3months,0.019052447069819504
+
+dv_12months,0.018352557631572484
+
+help_barrier_stigma,0.012488256551408656
+
+dv_6months,0.01076505918110906
+
+gender_numeric,0.008149565052158506
+
+perp_parent,0.0065416759656246335
+
+help_barrier_no_access,0.003939810788602075
+
+perp_other_family,0.0019905692746145665
+
+dv_physical,0.0017328264989541066
+
+perp_other,0.0008183110117266512
+
+perp_intimate_partner,0.0007754412035891072
+
+perp_inlaw,0.0
+
+dv_sexual,0.0
+
+help_barrier_fear,0.0
+
+
+
+children_Older_Children_(14-17)_importance.csv:
+
+Feature,Mean_Abs_SHAP
+
+sought_help,0.04973915813666427
+
+dv_emotional,0.04817160271714359
+
+dv_economic,0.045805281849907335
+
+Age,0.03580716500616065
+
+dv_frequency,0.023107903868895545
+
+dv_12months,0.021231170907684713
+
+dv_3months,0.021230436330163704
+
+dv_6months,0.01285100579287932
+
+perp_parent,0.009023432495407102
+
+help_barrier_stigma,0.008824352295322585
+
+gender_numeric,0.008267976764760066
+
+help_barrier_no_access,0.0038749528535309474
+
+perp_other_family,0.0031732945920431087
+
+dv_physical,0.003167166591644774
+
+perp_other,0.0018713340413202013
+
+perp_intimate_partner,0.0007346317872723943
+
+perp_inlaw,0.0
+
+dv_sexual,0.0
+
+help_barrier_fear,0.0
+
+
+
+children_Parental_Violence_with_MH_condition_importance.csv:
+
+Feature,Mean_Abs_SHAP
+
+dv_economic,0.0605875027055532
+
+sought_help,0.05774201067271913
+
+dv_emotional,0.053754398708947534
+
+Age,0.0278214458065854
+
+dv_frequency,0.022921787010642857
+
+dv_3months,0.022866518346823725
+
+dv_12months,0.022158140699513905
+
+dv_6months,0.014373607472360595
+
+help_barrier_stigma,0.011339793816203368
+
+perp_parent,0.009751033525199923
+
+help_barrier_no_access,0.0048777505364845635
+
+gender_numeric,0.004019148314059143
+
+perp_other_family,0.003788997841623965
+
+dv_physical,0.0036411533808605586
+
+perp_other,0.001961429700066779
+
+perp_intimate_partner,0.0006467209473465266
+
+perp_inlaw,0.0
+
+dv_sexual,0.0
+
+help_barrier_fear,0.0
+
+
+
+children_Sought_Help_importance.csv:
+
+Feature,Mean_Abs_SHAP
+
+sought_help,0.08149047826897683
+
+dv_economic,0.056839969049183384
+
+dv_emotional,0.05121726177301588
+
+Age,0.029830444330045894
+
+dv_12months,0.023053628359618716
+
+dv_frequency,0.021620990604799398
+
+dv_3months,0.02070936362291786
+
+dv_6months,0.014876183224577715
+
+perp_parent,0.01063517678466709
+
+dv_physical,0.004709786856603062
+
+gender_numeric,0.004572466545164123
+
+help_barrier_stigma,0.0038439344827192056
+
+perp_other_family,0.003581944844241416
+
+help_barrier_no_access,0.003126254496464753
+
+perp_other,0.0026514838178442724
+
+perp_intimate_partner,0.0005599434610064425
+
+perp_inlaw,0.0
+
+dv_sexual,0.0
+
+help_barrier_fear,0.0
+
+
+
+children_Younger_Children_(10-13)_importance.csv:
+
+Feature,Mean_Abs_SHAP
+
+sought_help,0.050887078659118255
+
+dv_economic,0.046205497996978546
+
+dv_emotional,0.042769362000541246
+
+Age,0.03687672748999156
+
+dv_12months,0.018719831467878704
+
+dv_frequency,0.018099008150450787
+
+dv_3months,0.01726971854284294
+
+dv_6months,0.011952764602766187
+
+help_barrier_stigma,0.008937477150072553
+
+perp_parent,0.0068613750792308175
+
+gender_numeric,0.0035749362449954336
+
+help_barrier_no_access,0.0031439181093882874
+
+dv_physical,0.002671948706302775
+
+perp_other_family,0.0017913056554177186
+
+perp_other,0.001053799696010049
+
+perp_intimate_partner,0.0005741446085794101
+
+perp_inlaw,0.0
+
+dv_sexual,0.0
+
+help_barrier_fear,0.0
+
+
+
+women_Did_Not_Seek_Help_(with_MH_condition)_importance.csv:
+
+Feature,Mean_Abs_SHAP
+
+duration_stay_months,0.059697792547679734
+
+Household Size,0.0591714455258151
+
+dv_6months,0.05242035978430259
+
+dv_frequency,0.05070657845060486
+
+Age,0.025191816931385457
+
+dv_physical,0.024028511594906654
+
+dv_economic,0.02109465259294873
+
+dv_12months,0.020785428472532116
+
+dv_3months,0.019537970156100048
+
+sought_help,0.013624577575671298
+
+perp_intimate_partner,0.006121955596445391
+
+perp_other,0.0047846603090006485
+
+dv_sexual,0.0025040352200929854
+
+dv_emotional,0.002480691761647107
+
+help_barrier_stigma,0.0021998577050998686
+
+perp_inlaw,0.0021582570940798986
+
+perp_other_family,0.0005902139360057977
+
+help_barrier_no_access,0.0001611839400943084
+
+perp_parent,0.00011996658593083541
+
+help_barrier_fear,0.0
+
+
+
+women_IPV_Survivors_with_MH_condition_importance.csv:
+
+Feature,Mean_Abs_SHAP
+
+dv_6months,0.07419313895604349
+
+dv_frequency,0.05352813552771223
+
+Household Size,0.03690145618703354
+
+dv_economic,0.03508802871567106
+
+dv_physical,0.03351820003980578
+
+duration_stay_months,0.03208832180917906
+
+dv_3months,0.028504881333283626
+
+dv_12months,0.025630674403403504
+
+sought_help,0.02327345093752592
+
+Age,0.015162584904215206
+
+perp_intimate_partner,0.009483199145339533
+
+perp_other,0.005650096435723674
+
+dv_emotional,0.003480176063741667
+
+dv_sexual,0.003334377234248045
+
+perp_inlaw,0.0028041585997824136
+
+perp_other_family,0.0013124081452206946
+
+help_barrier_stigma,0.0013064426524179251
+
+perp_parent,0.00016245268773435373
+
+help_barrier_no_access,8.237710642222048e-05
+
+help_barrier_fear,0.0
+
+
+
+women_Sexual_Violence_Survivors_importance.csv
+
+Feature,Mean_Abs_SHAP
+
+dv_frequency,0.08234147168267177
+
+dv_6months,0.06891508783591671
+
+duration_stay_months,0.03448144353955258
+
+Household Size,0.03378835984226408
+
+dv_3months,0.03315390264683228
+
+dv_physical,0.03137841072271727
+
+dv_economic,0.03129545199064986
+
+dv_12months,0.02667596387717421
+
+sought_help,0.022642642877889595
+
+dv_sexual,0.016613214266017237
+
+perp_other,0.013128247553286135
+
+Age,0.011969009242418817
+
+perp_intimate_partner,0.006886332052862382
+
+perp_inlaw,0.0029305875614557947
+
+dv_emotional,0.0027864282732207486
+
+perp_other_family,0.0020958361393945153
+
+help_barrier_stigma,0.0003227472263209261
+
+perp_parent,0.00021786498084863242
+
+help_barrier_no_access,7.976368273524021e-05
+
+help_barrier_fear,0.0
+
+
+
+women_Sought_Help_importance.csv:
+
+Feature,Mean_Abs_SHAP
+
+dv_6months,0.07285702886198651
+
+dv_frequency,0.05319157584367528
+
+Household Size,0.035061171270616684
+
+dv_economic,0.033972846702112994
+
+dv_physical,0.033652507646369186
+
+duration_stay_months,0.03310577690872485
+
+dv_3months,0.030635205891528933
+
+dv_12months,0.025067040664492196
+
+sought_help,0.02399192936926105
+
+Age,0.016127865471388284
+
+perp_intimate_partner,0.008422638068191596
+
+perp_other,0.007187651418220323
+
+dv_sexual,0.0038930122657744193
+
+dv_emotional,0.0032947126450999127
+
+perp_inlaw,0.0024293655207005467
+
+perp_other_family,0.0017105409119245246
+
+help_barrier_stigma,0.0003963654295344801
+
+perp_parent,0.0002108628441346757
+
+help_barrier_no_access,2.978427155499571e-05
+
+help_barrier_fear,0.0
+
+
+
+
+
+  High-Risk Cases (for sampling qualitative interviews):
+
+    - output/shap/high_risk_cases/women_false_negatives.csv
+
+    - output/shap/high_risk_cases/women_high_risk_cases.csv
+
+    - output/shap/high_risk_cases/women_false_positives.csv
+
+    - output/shap/high_risk_cases/children_false_negatives.csv
+
+    - output/shap/high_risk_cases/children_high_risk_cases.csv
+
+    - output/shap/high_risk_cases/children_false_positives.csv
+
+  Field Guides:
+
+    - output/shap/FIELD_GUIDE_WOMEN.txt
+
+    - output/shap/FIELD_GUIDE_CHILDREN.txt
+

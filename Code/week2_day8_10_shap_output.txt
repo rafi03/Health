@@ -1,0 +1,367 @@
+================================================================================
+ROHINGYA REFUGEE MENTAL HEALTH PREDICTION - WEEK 1, DAY 8-10 (CORRECTED)
+SHAP Analysis + Elastic Net Coefficients
+================================================================================
+Processing started: 2025-11-09 19:14:54
+
+
+[STEP 1] Loading datasets and trained models...
+✓ Women dataset: (300, 21)
+✓ Children dataset: (309, 20)
+
+Loading trained models...
+✓ Models loaded successfully
+
+Model Performance (Full Dataset):
+  Women:    Random Forest AUC = 0.885, Elastic Net AUC = 0.829
+  Children: Random Forest AUC = 0.814, Elastic Net AUC = 0.780
+
+================================================================================
+ELASTIC NET COEFFICIENT ANALYSIS (Interpretable without SHAP)
+================================================================================
+
+[STEP 2.1] Analyzing Women Elastic Net coefficients...
+  Using best hyperparameters from CV: C=0.005994842503189409, l1_ratio=0.1
+  Computing bootstrap confidence intervals (1000 iterations)...
+
+✓ Top 10 Features by Absolute Coefficient:
+             Feature  Coefficient  Lower_CI  Upper_CI
+          dv_6months     0.112395  0.062278  0.198079
+        dv_frequency     0.107047  0.070998  0.150619
+         dv_physical     0.074950  0.007066  0.144533
+         dv_12months     0.058258  0.000670  0.114190
+         dv_economic     0.057244  0.000000  0.128321
+duration_stay_months     0.050654  0.027536  0.166622
+         sought_help     0.044120  0.000000  0.119442
+          dv_3months     0.043694  0.005712  0.142204
+      Household Size     0.036072  0.000000  0.088213
+          perp_other     0.013633  0.000000  0.066319
+✓ Forest plot saved: output/elastic_net/women_coefficients_forest_plot.png
+
+[STEP 2.2] Analyzing Children Elastic Net coefficients...
+  Using best hyperparameters from CV: C=0.3593813663804626, l1_ratio=0.3
+  Computing bootstrap confidence intervals (1000 iterations)...
+
+✓ Top 10 Features by Absolute Coefficient:
+               Feature  Coefficient  Lower_CI  Upper_CI
+             dv_sexual     0.505308  0.043783  0.709129
+           sought_help     0.501521  0.351973  1.194442
+           dv_economic     0.445766  0.030713  0.774675
+          dv_emotional     0.440562  0.098047  0.912360
+                   Age     0.357986  0.166914  0.761082
+   help_barrier_stigma     0.306733 -0.017130  0.613167
+     perp_other_family    -0.283166 -0.626726  0.029612
+help_barrier_no_access    -0.281546 -0.488260  0.088687
+            perp_other    -0.255989 -0.606483  0.202234
+     help_barrier_fear     0.212148 -0.099976  0.484890
+✓ Forest plot saved: output/elastic_net/children_coefficients_forest_plot.png
+
+================================================================================
+CALCULATING SHAP VALUES (TreeSHAP for Random Forest)
+================================================================================
+
+[STEP 3.1] Computing SHAP values for Women...
+Note: Using TreeExplainer for tree-based models (exact, no sampling needed)
+✓ Women SHAP values shape: (300, 20)
+  Expected base value: 0.500
+
+[STEP 3.2] Computing SHAP values for Children...
+✓ Children SHAP values shape: (309, 19)
+  Expected base value: 0.500
+
+✓ Raw SHAP values saved to .npy files
+
+[STEP 4] Creating SHAP summary plots...
+✓ Women SHAP summary plot saved
+✓ Children SHAP summary plot saved
+
+[STEP 5] Calculating mean absolute SHAP values...
+
+✓ Top 10 Features - Women (Mean Absolute SHAP):
+             Feature  Mean_Abs_SHAP
+          dv_6months       0.063145
+        dv_frequency       0.050867
+duration_stay_months       0.046133
+      Household Size       0.043659
+         dv_physical       0.029388
+         dv_economic       0.028032
+          dv_3months       0.025333
+         dv_12months       0.024212
+         sought_help       0.019835
+                 Age       0.019449
+
+✓ Top 10 Features - Children (Mean Absolute SHAP):
+            Feature  Mean_Abs_SHAP
+        sought_help       0.043721
+       dv_emotional       0.042938
+        dv_economic       0.040812
+                Age       0.039413
+        dv_12months       0.019866
+       dv_frequency       0.019614
+         dv_3months       0.018817
+         dv_6months       0.011825
+help_barrier_stigma       0.008754
+        perp_parent       0.007207
+
+✓ SHAP importance tables saved
+
+[STEP 6] Creating SHAP dependence plots for top features...
+✓ Women dependence plots saved: output/shap/figures/shap_dependence_women.png
+✓ Children dependence plots saved: output/shap/figures/shap_dependence_children.png
+
+================================================================================
+SUBGROUP SHAP ANALYSES
+================================================================================
+
+[STEP 7] Analyzing subgroups as per revised plan...
+
+--- WOMEN SUBGROUPS ---
+
+[Subgroup] Women - IPV Survivors with MH condition (n=125)
+  Top 5 features for IPV Survivors with MH condition:
+       Feature  Mean_Abs_SHAP
+    dv_6months       0.074193
+  dv_frequency       0.053528
+Household Size       0.036901
+   dv_economic       0.035088
+   dv_physical       0.033518
+
+[Subgroup] Women - Sexual Violence Survivors (n=27)
+  Top 5 features for Sexual Violence Survivors:
+             Feature  Mean_Abs_SHAP
+        dv_frequency       0.082341
+          dv_6months       0.068915
+duration_stay_months       0.034481
+      Household Size       0.033788
+          dv_3months       0.033154
+
+[Subgroup] Women - Sought Help (n=162)
+  Top 5 features for Sought Help:
+       Feature  Mean_Abs_SHAP
+    dv_6months       0.072857
+  dv_frequency       0.053192
+Household Size       0.035061
+   dv_economic       0.033973
+   dv_physical       0.033653
+
+[Subgroup] Women - Did Not Seek Help (with MH condition) (n=88)
+  Top 5 features for Did Not Seek Help (with MH condition):
+             Feature  Mean_Abs_SHAP
+duration_stay_months       0.059698
+      Household Size       0.059171
+          dv_6months       0.052420
+        dv_frequency       0.050707
+                 Age       0.025192
+
+--- CHILDREN SUBGROUPS ---
+
+[Subgroup] Children - Parental Violence with MH condition (n=101)
+  Top 5 features for Parental Violence with MH condition:
+     Feature  Mean_Abs_SHAP
+ dv_economic       0.060588
+ sought_help       0.057742
+dv_emotional       0.053754
+         Age       0.027821
+dv_frequency       0.022922
+
+[Subgroup] Children - Sought Help (n=88)
+  Top 5 features for Sought Help:
+     Feature  Mean_Abs_SHAP
+ sought_help       0.081490
+ dv_economic       0.056840
+dv_emotional       0.051217
+         Age       0.029830
+ dv_12months       0.023054
+
+[Subgroup] Children - Did Not Seek Help (with MH condition) (n=108)
+  Top 5 features for Did Not Seek Help (with MH condition):
+     Feature  Mean_Abs_SHAP
+dv_emotional       0.042555
+         Age       0.041303
+ dv_economic       0.036878
+ sought_help       0.027772
+dv_frequency       0.020345
+
+[Subgroup] Children - Older Children (14-17) (n=121)
+  Top 5 features for Older Children (14-17):
+     Feature  Mean_Abs_SHAP
+ sought_help       0.049739
+dv_emotional       0.048172
+ dv_economic       0.045805
+         Age       0.035807
+dv_frequency       0.023108
+
+[Subgroup] Children - Younger Children (10-13) (n=64)
+  Top 5 features for Younger Children (10-13):
+     Feature  Mean_Abs_SHAP
+ sought_help       0.050887
+ dv_economic       0.046205
+dv_emotional       0.042769
+         Age       0.036877
+ dv_12months       0.018720
+
+✓ Subgroup analyses complete
+
+[STEP 8] Comparing importance across all methods (Elastic Net + Permutation + SHAP)...
+
+✓ UPDATED FEATURE IMPORTANCE WITH SHAP - WOMEN (Top 10):
+             Feature  Elastic_Net_Coef  RF_Permutation  Mean_Abs_SHAP  Avg_Rank_with_SHAP
+          dv_6months          0.112395        0.032686       0.063145            1.333333
+        dv_frequency          0.107047        0.002122       0.050867            4.000000
+         dv_physical          0.074950        0.010041       0.029388            4.000000
+         dv_12months          0.058258        0.039234       0.024212            4.333333
+         dv_economic          0.057244        0.004762       0.028032            5.833333
+          dv_3months          0.043694        0.010197       0.025333            6.000000
+duration_stay_months          0.050654       -0.015890       0.046133            9.666667
+         sought_help          0.044120       -0.000259       0.019835           10.000000
+           dv_sexual          0.007802        0.004762       0.003122           10.166667
+      Household Size          0.036072       -0.002950       0.043659           10.666667
+
+✓ UPDATED FEATURE IMPORTANCE WITH SHAP - CHILDREN (Top 10):
+            Feature  Elastic_Net_Coef  RF_Permutation  Mean_Abs_SHAP  Avg_Rank_with_SHAP
+       dv_emotional          0.440562        0.012018       0.042938            3.666667
+        dv_economic          0.445766        0.002342       0.040812            4.333333
+        sought_help          0.501521        0.000000       0.043721            5.666667
+        dv_12months          0.065811        0.071910       0.019866            7.333333
+         dv_3months          0.098358        0.035045       0.018817            7.333333
+          dv_sexual          0.505308        0.004739       0.000000            8.333333
+                Age          0.357986       -0.003622       0.039413            9.000000
+       dv_frequency          0.084948        0.001477       0.019614            9.000000
+         dv_6months          0.000000        0.068252       0.011825            9.666667
+help_barrier_stigma          0.306733        0.000000       0.008754            9.666667
+
+✓ Updated importance tables saved
+
+📊 Top-5 Consistency (Women): 40%
+   Consensus features: {'dv_6months', 'dv_physical'}
+
+📊 Top-5 Consistency (Children): 20%
+   Consensus features: {'dv_emotional'}
+
+[STEP 9] Identifying high-risk cases for qualitative interviews...
+
+Women Case Breakdown:
+  True Positives:  198
+  False Negatives: 33 ⚠️  (PRIORITY for interviews)
+  False Positives: 19
+  True Negatives:  50
+  → 33 false negatives saved
+  → 25 high-risk cases saved
+  → 10 false positives saved
+
+Children Case Breakdown:
+  True Positives:  132
+  False Negatives: 53 ⚠️  (PRIORITY for interviews)
+  False Positives: 31
+  True Negatives:  93
+  → 53 false negatives saved
+  → 25 high-risk cases saved
+  → 10 false positives saved
+
+================================================================================
+FEATURE CORRELATIONS AMONG TOP SHAP FEATURES
+Note: This explores correlations, not SHAP interaction values
+================================================================================
+
+[STEP 10] Women - Exploring correlations among top features...
+✓ Feature correlations computed
+
+[STEP 10] Children - Exploring correlations among top features...
+✓ Feature correlations computed
+
+✓ Feature Correlations - Women (Top 3 features):
+   Feature_1            Feature_2  Correlation
+  dv_6months         dv_frequency     0.583698
+  dv_6months duration_stay_months     0.125019
+dv_frequency duration_stay_months     0.086404
+
+✓ Feature Correlations - Children (Top 3 features):
+   Feature_1    Feature_2  Correlation
+ sought_help dv_emotional     0.449577
+dv_emotional  dv_economic     0.384629
+ sought_help  dv_economic     0.384045
+
+⚠️  Correlation matrices from Day 3-4 not found. Skipping high correlation check.
+
+[STEP 11] Creating interpretable field guide with warnings...
+✓ Enhanced field interview guides saved:
+  - output/shap/FIELD_GUIDE_WOMEN.txt
+  - output/shap/FIELD_GUIDE_CHILDREN.txt
+
+[STEP 12] Creating comprehensive importance comparison plot...
+✓ Women comprehensive comparison saved
+✓ Children comprehensive comparison saved
+
+================================================================================
+DAY 8-10 COMPLETE - COMPREHENSIVE SHAP + ELASTIC NET ANALYSIS
+================================================================================
+
+✅ Key Accomplishments:
+  1. ✓ Elastic Net coefficient analysis with bootstrap CIs (forest plots)
+  2. ✓ TreeSHAP calculated for Random Forest models
+  3. ✓ SHAP summary plots (global) and dependence plots
+  4. ✓ Subgroup SHAP analyses (IPV, parental violence, help-seeking, age groups)
+  5. ✓ Cross-method importance comparison (Elastic Net + Permutation + SHAP)
+  6. ✓ High-risk cases identified for qualitative follow-up
+  7. ✓ Correlated feature mapping and interpretation guidance
+  8. ✓ Enhanced, ethics-aware field interview guides for women and children
+  9. ✓ Comprehensive importance comparison plots created
+
+🎯 Top 3 Features by Consensus Rank (Elastic Net + Permutation + SHAP):
+
+  Women:
+    1. dv_6months (Avg rank with SHAP: 1.3)
+    2. dv_frequency (Avg rank with SHAP: 4.0)
+    3. dv_physical (Avg rank with SHAP: 4.0)
+
+  Children:
+    1. dv_emotional (Avg rank with SHAP: 3.7)
+    2. dv_economic (Avg rank with SHAP: 4.3)
+    3. sought_help (Avg rank with SHAP: 5.7)
+
+📊 Cross-Method Consistency (Top-5 Features):
+  Women:    40% agreement across Elastic Net, Permutation, and SHAP
+  Children: 20% agreement across Elastic Net, Permutation, and SHAP
+
+👥 Interview Priority Cases Identified:
+  Women:    33 false negatives, 25 high-risk true positives
+  Children: 53 false negatives, 25 high-risk true positives
+
+📁 Key Files Created:
+  Elastic Net (no SHAP):
+    - output/elastic_net/women_coefficients_table.csv
+    - output/elastic_net/women_coefficients_forest_plot.png
+    - output/elastic_net/children_coefficients_table.csv
+    - output/elastic_net/children_coefficients_forest_plot.png
+
+  SHAP Figures (Random Forest):
+    - output/shap/figures/shap_summary_women.png
+    - output/shap/figures/shap_summary_children.png
+    - output/shap/figures/shap_dependence_women.png
+    - output/shap/figures/shap_dependence_children.png
+    - output/shap/subgroups/*_shap.png
+    - output/shap/figures/importance_comparison_all_methods_women.png
+    - output/shap/figures/importance_comparison_all_methods_children.png
+
+  SHAP Tables and Comparison:
+    - output/shap/tables/shap_importance_women.csv
+    - output/shap/tables/shap_importance_children.csv
+    - output/shap/tables/feature_importance_with_shap_women.csv
+    - output/shap/tables/feature_importance_with_shap_children.csv
+    - output/shap/tables/feature_correlations_women.csv
+    - output/shap/tables/feature_correlations_children.csv
+    - output/shap/tables/high_correlations_women.csv (if available)
+    - output/shap/tables/high_correlations_children.csv (if available)
+    - output/shap/subgroups/*_importance.csv
+
+  High-Risk Cases (for sampling qualitative interviews):
+    - output/shap/high_risk_cases/women_false_negatives.csv
+    - output/shap/high_risk_cases/women_high_risk_cases.csv
+    - output/shap/high_risk_cases/women_false_positives.csv
+    - output/shap/high_risk_cases/children_false_negatives.csv
+    - output/shap/high_risk_cases/children_high_risk_cases.csv
+    - output/shap/high_risk_cases/children_false_positives.csv
+
+  Field Guides:
+    - output/shap/FIELD_GUIDE_WOMEN.txt
+    - output/shap/FIELD_GUIDE_CHILDREN.txt

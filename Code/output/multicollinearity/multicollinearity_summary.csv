@@ -1,0 +1,3 @@
+Population,N_Predictors_Original,N_Predictors_Base,N_Composites_Dropped,Mean_VIF,Median_VIF,Max_VIF,Max_VIF_Feature,N_VIF_Severe,N_VIF_Concerning,N_HighCorr_Pairs,Max_Correlation
+Women,28,20,8,2.6450196406892785,1.7684157582160975,9.357009012057011,dv_12months,0,2,11,0.998640681954791
+Children,27,19,8,2.8841533221476348,1.9582417732214017,12.017157107288648,dv_12months,1,1,16,0.9999219350912055

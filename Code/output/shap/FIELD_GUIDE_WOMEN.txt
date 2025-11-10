@@ -1,0 +1,62 @@
+
+================================================================================
+FIELD INTERVIEW GUIDE - WOMEN
+Top Predictors of Mental Health Risk
+================================================================================
+
+⚠️  IMPORTANT INTERPRETATION NOTES:
+
+1. CROSS-METHOD CONSISTENCY: 40%
+   Multiple statistical methods show moderate agreement on top predictors.
+   Focus on consensus features in interviews.
+
+3. SHAP VS ELASTIC NET:
+   SHAP (from Random Forest) captures non-linear patterns.
+   Elastic Net coefficients show linear effects.
+   Both perspectives are valuable - they may highlight different factors.
+
+================================================================================
+
+PRIORITY FEATURES TO EXPLORE IN INTERVIEWS:
+
+1. dv_6months
+   SHAP importance: 0.0631, Elastic Net β=0.112
+   → Probe: 'How does dv_6months affect your mental health?'
+
+2. dv_frequency
+   SHAP importance: 0.0509, Elastic Net β=0.107
+   → Probe: 'How often does violence occur? Has the pattern changed?
+             Do repeated incidents feel different from the first time?'
+
+3. duration_stay_months
+   SHAP importance: 0.0461, Elastic Net β=0.051
+   → Probe: 'How does duration_stay_months affect your mental health?'
+
+4. Household Size
+   SHAP importance: 0.0437, Elastic Net β=0.036
+   → Probe: 'How does Household Size affect your mental health?'
+
+5. dv_physical
+   SHAP importance: 0.0294, Elastic Net β=0.075
+   → Probe: 'Describe physical violence. How has it affected your body and mind?'
+
+
+INTERVIEW PRIORITY TARGETS:
+1. ⚠️  FALSE NEGATIVES (HIGHEST PRIORITY)
+   See: women_false_negatives.csv
+   Goal: Understand what the model is MISSING
+   - What factors caused their mental health problems that we didn't measure?
+   - Pre-displacement trauma? Economic stress? Other unmeasured factors?
+
+2. HIGH-RISK CASES
+   See: women_high_risk_cases.csv
+   Goal: Validate model predictions and understand mechanisms
+   - Why did these specific factors lead to their problems?
+
+3. FALSE POSITIVES (RESILIENCE)
+   See: women_false_positives.csv
+   Goal: Understand protective factors
+   - What protected them despite high risk?
+   - Social support? Coping strategies? Faith?
+
+================================================================================

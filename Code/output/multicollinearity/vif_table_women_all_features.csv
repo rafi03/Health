@@ -1,0 +1,29 @@
+Feature,VIF,Status
+dv_12months,inf,Perfect Collinearity
+dv_sexual,inf,Perfect Collinearity
+dv_6months,inf,Perfect Collinearity
+dv_frequency,inf,Perfect Collinearity
+dv_type_count,inf,Perfect Collinearity
+dv_economic,inf,Perfect Collinearity
+dv_severity_score,inf,Perfect Collinearity
+dv_emotional,inf,Perfect Collinearity
+dv_physical,inf,Perfect Collinearity
+dv_recency_score,inf,Perfect Collinearity
+dv_3months,inf,Perfect Collinearity
+sexual_violence_x_frequency,15.280525774413086,Severe
+chronic_dv,10.542323826407923,Severe
+physical_violence_x_parent,9.940428866510297,Concerning
+perp_parent,9.527109413821385,Concerning
+high_risk_dv,8.863421088365515,Concerning
+sought_help,7.592639469566672,Concerning
+emotional_dv_x_chronic,6.842394490519249,Concerning
+help_barrier_stigma,3.0421451372656994,Acceptable
+perp_intimate_partner,2.937781412298596,Acceptable
+perp_other,1.9678818215318028,Acceptable
+help_barrier_no_access,1.8183050064284298,Acceptable
+help_barrier_fear,1.8134691916545678,Acceptable
+perp_other_family,1.6441695457695786,Acceptable
+perp_inlaw,1.4726326658887001,Acceptable
+duration_stay_months,1.4077984662053018,Acceptable
+Household Size,1.3160262344588025,Acceptable
+Age,1.257981840589599,Acceptable

@@ -1,0 +1,33 @@
+
+================================================================================
+FIELD INTERVIEW GUIDE - CHILDREN
+Top Predictors of Mental Health Risk (SHAP Analysis)
+================================================================================
+
+PRIORITY FEATURES TO EXPLORE IN INTERVIEWS:
+
+1. sought_help
+   SHAP importance: 0.0437
+   → Interview probe: 'Tell me about your experience seeking help. What motivated you?'
+
+2. dv_emotional
+   SHAP importance: 0.0429
+   → Interview probe: 'How does emotional abuse affect your feelings and thoughts?'
+
+3. dv_economic
+   SHAP importance: 0.0408
+   → Interview probe: 'How does this factor affect your mental health?'
+
+4. Age
+   SHAP importance: 0.0394
+   → Interview probe: 'How do you think your age affects your experience?'
+
+5. dv_12months
+   SHAP importance: 0.0199
+   → Interview probe: 'How does this factor affect your mental health?'
+
+
+PRIORITY INTERVIEW TARGETS:
+1. False Negatives (see: children_false_negatives.csv)
+2. High-Risk Cases (see: children_high_risk_cases.csv)
+3. False Positives (see: children_false_positives.csv)

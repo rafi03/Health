@@ -1,0 +1,4 @@
+Feature_1,Feature_2,Correlation
+dv_6months,dv_frequency,0.5836984813324273
+dv_6months,duration_stay_months,0.125018784281419
+dv_frequency,duration_stay_months,0.0864039385457462

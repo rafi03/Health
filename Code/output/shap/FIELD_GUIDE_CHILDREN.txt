@@ -1,0 +1,70 @@
+
+================================================================================
+FIELD INTERVIEW GUIDE - CHILDREN
+Top Predictors of Mental Health Risk
+================================================================================
+
+⚠️  IMPORTANT INTERPRETATION NOTES:
+
+1. CROSS-METHOD CONSISTENCY IS LOW (20%):
+   Different statistical methods (Elastic Net, Permutation, SHAP) only
+   agree on about 20% of the top 5 predictors for children.
+   This suggests:
+   - Feature importance may be method-dependent
+   - Sample size (n=309) may be too small for stable estimates
+   - Qualitative interviews are ESSENTIAL to validate which factors
+     are truly important in practice
+
+3. SHAP VS ELASTIC NET:
+   SHAP (from Random Forest) captures non-linear patterns.
+   Elastic Net coefficients show linear effects.
+   Both perspectives are valuable - they may highlight different factors.
+
+================================================================================
+
+PRIORITY FEATURES TO EXPLORE IN INTERVIEWS:
+
+1. sought_help
+   SHAP importance: 0.0437, Elastic Net β=0.502
+   → PARADOX: Help-seeking predicts WORSE outcomes (not better).
+   → Probe: 'When did you seek help? What made you decide to seek help at that time?
+             Did things get better or worse after seeking help?'
+
+2. dv_emotional
+   SHAP importance: 0.0429, Elastic Net β=0.441
+   → Probe: 'Describe daily emotional or verbal abuse. How does it affect you?
+             Is it worse, better, or different than physical violence? Why?'
+
+3. dv_economic
+   SHAP importance: 0.0408, Elastic Net β=0.446
+   → Probe: 'How does dv_economic affect your mental health?'
+
+4. Age
+   SHAP importance: 0.0394, Elastic Net β=0.358
+   → Probe: 'How do you think your age affects your experience?
+             Do older/younger people experience violence differently?'
+
+5. dv_12months
+   SHAP importance: 0.0199, Elastic Net β=-0.066
+   → Probe: 'How does dv_12months affect your mental health?'
+
+
+INTERVIEW PRIORITY TARGETS:
+1. ⚠️  FALSE NEGATIVES (HIGHEST PRIORITY)
+   See: children_false_negatives.csv
+   Goal: Understand what the model is MISSING
+   - What factors caused their mental health problems that we didn't measure?
+   - Pre-displacement trauma? Economic stress? Other unmeasured factors?
+
+2. HIGH-RISK CASES
+   See: children_high_risk_cases.csv
+   Goal: Validate model predictions and understand mechanisms
+   - Why did these specific factors lead to their problems?
+
+3. FALSE POSITIVES (RESILIENCE)
+   See: children_false_positives.csv
+   Goal: Understand protective factors
+   - What protected them despite high risk?
+   - Social support? Coping strategies? Faith?
+
+================================================================================
