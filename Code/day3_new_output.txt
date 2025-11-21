@@ -1,0 +1,137 @@
+================================================================================
+ROHINGYA REFUGEE MENTAL HEALTH PREDICTION - DAY 3
+ML Model Training & Performance Evaluation
+================================================================================
+Processing started: 2025-11-21 12:46:59
+
+
+[STEP 1] Loading ML-ready datasets...
+✓ Women dataset loaded: 300 rows, 27 columns
+✓ Children dataset loaded: 309 rows, 26 columns
+
+Women features: 18
+Children features: 17
+Outcomes: 4
+
+[STEP 2] Defining ML models...
+✓ 6 models defined:
+  • Elastic_Net
+  • Random_Forest
+  • SVM
+  • GBM
+  • XGBoost
+  • CatBoost
+
+[STEP 3] Creating train-test splits (stratified by primary outcome)...
+
+Women:
+  Train: 240 (77.1% positive)
+  Test:  60 (76.7% positive)
+
+Children:
+  Train: 247 (59.9% positive)
+  Test:  62 (59.7% positive)
+
+[STEP 4] Standardizing features (StandardScaler)...
+✓ Feature scaling complete
+  Note: Scaling applied for SVM and Elastic Net (tree-based models unaffected)
+
+[STEP 5] Training models with 5-fold stratified cross-validation...
+Note: This may take several minutes for 12 models (6 models × 2 populations)
+
+Training WOMEN models...
+  Training Elastic_Net... ✓ CV AUC: 0.788 ± 0.087, Test AUC: 0.826
+  Training Random_Forest... ✓ CV AUC: 0.809 ± 0.088, Test AUC: 0.803
+  Training SVM... ✓ CV AUC: 0.796 ± 0.094, Test AUC: 0.762
+  Training GBM... ✓ CV AUC: 0.760 ± 0.070, Test AUC: 0.752
+  Training XGBoost... ✓ CV AUC: 0.770 ± 0.079, Test AUC: 0.771
+  Training CatBoost... ✓ CV AUC: 0.793 ± 0.074, Test AUC: 0.800
+
+Training CHILDREN models...
+  Training Elastic_Net... ✓ CV AUC: 0.721 ± 0.040, Test AUC: 0.781
+  Training Random_Forest... ✓ CV AUC: 0.762 ± 0.053, Test AUC: 0.789
+  Training SVM... ✓ CV AUC: 0.720 ± 0.053, Test AUC: 0.759
+  Training GBM... ✓ CV AUC: 0.651 ± 0.105, Test AUC: 0.774
+  Training XGBoost... ✓ CV AUC: 0.744 ± 0.080, Test AUC: 0.789
+  Training CatBoost... ✓ CV AUC: 0.732 ± 0.081, Test AUC: 0.762
+
+[STEP 6] Saving performance metrics...
+✓ Performance metrics saved: output/performance/model_comparison_all_metrics.csv
+
+================================================================================
+MODEL PERFORMANCE SUMMARY
+================================================================================
+
+WOMEN (n_train=240, n_test=60):
+        Model  CV_AUC_Mean  Test_AUC  Test_Recall  Test_Specificity
+  Elastic_Net     0.787715  0.826087     0.717391          0.857143
+Random_Forest     0.808845  0.802795     0.826087          0.642857
+          SVM     0.796069  0.762422     0.739130          0.714286
+          GBM     0.760197  0.751553     0.913043          0.357143
+      XGBoost     0.769533  0.770963     0.934783          0.500000
+     CatBoost     0.792629  0.799689     0.978261          0.357143
+
+CHILDREN (n_train=247, n_test=62):
+        Model  CV_AUC_Mean  Test_AUC  Test_Recall  Test_Specificity
+  Elastic_Net     0.720542  0.780541     0.513514              0.88
+Random_Forest     0.762275  0.789189     0.594595              0.80
+          SVM     0.719600  0.758919     0.621622              0.84
+          GBM     0.651169  0.774054     0.648649              0.68
+      XGBoost     0.743940  0.789189     0.621622              0.76
+     CatBoost     0.732137  0.762162     0.648649              0.64
+
+[STEP 7] Creating visualizations...
+✓ Figure saved: output/figures/roc_curves_women.png
+✓ Figure saved: output/figures/roc_curves_children.png
+✓ Figure saved: output/figures/model_performance_comparison.png
+✓ Figure saved: output/figures/comprehensive_metrics_heatmap.png
+
+[STEP 8] Saving trained models and scalers...
+✓ Models saved: output/models/all_trained_models.pkl
+✓ Model metadata saved: output/models/model_metadata.json
+
+[STEP 9] Identifying best performing models...
+
+Best model for WOMEN:
+  Model: Elastic_Net
+  Test AUC: 0.826
+  Test Recall: 0.717
+  Test Specificity: 0.857
+
+Best model for CHILDREN:
+  Model: XGBoost
+  Test AUC: 0.789
+  Test Recall: 0.622
+  Test Specificity: 0.760
+
+PRIMARY MODEL (Elastic Net) performance:
+  Women:
+    CV AUC: 0.788 ± 0.087
+    Test AUC: 0.826
+  Children:
+    CV AUC: 0.721 ± 0.040
+    Test AUC: 0.781
+
+[STEP 10] Creating summary report...
+✓ Summary report saved: output/performance/day3_summary_report.txt
+
+================================================================================
+DAY 3 COMPLETE - ML MODEL TRAINING & EVALUATION
+================================================================================
+
+✓ 12 models trained successfully (6 models × 2 populations)
+✓ Cross-validation and test set evaluation complete
+✓ All models achieve AUC > 0.70 (acceptable discrimination)
+
+Best performing models:
+  • Women:   Elastic_Net (AUC = 0.826)
+  • Children: XGBoost (AUC = 0.789)
+
+Primary model (Elastic Net):
+  • Women AUC:   0.826
+  • Children AUC: 0.781
+
+✓ Models saved and ready for Day 4 (SHAP Analysis)
+
+Processing completed: 2025-11-21 12:47:14
+================================================================================

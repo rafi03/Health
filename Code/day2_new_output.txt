@@ -1,0 +1,282 @@
+================================================================================
+ROHINGYA REFUGEE MENTAL HEALTH PREDICTION - DAY 2
+Multicollinearity Assessment - Base Features ONLY
+================================================================================
+Processing started: 2025-11-21 10:28:13
+
+
+[STEP 1] Loading ML-ready datasets...
+✓ Women dataset loaded: 300 rows, 27 columns
+✓ Children dataset loaded: 309 rows, 26 columns
+
+Women predictors: 20 features
+Children predictors: 19 features
+✓ Feature count verification PASSED
+
+[STEP 1.5] Detecting and removing constant features (zero variance)...
+Note: Features with zero variance (all same value) cannot be used in ML models
+  ⚠️  Women: 'perp_other_family' has only 1 unique value: 0
+  ⚠️  Women: 'help_barrier_no_access' has only 1 unique value: 0
+
+  → Dropping 2 constant features from Women
+  ⚠️  Children: 'perp_other_family' has only 1 unique value: 0
+  ⚠️  Children: 'help_barrier_no_access' has only 1 unique value: 0
+
+  → Dropping 2 constant features from Children
+
+✓ Constant feature removal complete:
+  Women: 18 features (dropped 2)
+  Children: 17 features (dropped 2)
+
+✓ Dropped features summary:
+  Women: perp_other_family, help_barrier_no_access
+  Children: perp_other_family, help_barrier_no_access
+
+✓ Dropped features documented: output/multicollinearity/dropped_constant_features.csv
+
+[STEP 2] Calculating Spearman correlation matrices...
+Note: Using Spearman (not Pearson) because data includes binary, ordinal, and continuous variables
+
+Calculating Spearman correlations for women...
+Calculating Spearman correlations for children...
+✓ Women correlation matrix: 18×18
+✓ Children correlation matrix: 17×17
+
+✓ Correlation matrices saved:
+  - output/multicollinearity/correlation_matrix_women_base.csv
+  - output/multicollinearity/correlation_matrix_children_base.csv
+
+[STEP 3] Identifying high correlations (|ρ| > 0.70)...
+
+✓ Women: 4 feature pairs with |ρ| > 0.70
+✓ Children: 3 feature pairs with |ρ| > 0.70
+
+Top 10 highest correlations (Women):
+     Feature_1     Feature_2  Spearman_rho
+2  dv_12months  dv_frequency      0.829488
+0  dv_12months   dv_physical      0.725430
+3  dv_12months   sought_help      0.720577
+1  dv_12months  dv_emotional      0.701531
+
+Top 10 highest correlations (Children):
+     Feature_1     Feature_2  Spearman_rho
+1  dv_12months  dv_frequency      0.901738
+0  dv_12months   dv_physical      0.805948
+2  dv_12months   perp_parent      0.775174
+
+✓ High correlation reports saved
+
+[STEP 4] Calculating Variance Inflation Factors (VIF)...
+Note: VIF > 10 indicates problematic multicollinearity
+      VIF > 5 indicates concerning multicollinearity
+      VIF < 5 is acceptable
+
+================================================================================
+VIF ANALYSIS - WOMEN (BASE FEATURES ONLY)
+================================================================================
+
+              Feature      VIF     Status
+          dv_12months 9.599593 Concerning
+          sought_help 6.555947 Concerning
+         dv_frequency 3.547817 Acceptable
+          dv_physical 2.830635 Acceptable
+  help_barrier_stigma 2.768381 Acceptable
+         dv_emotional 2.588413 Acceptable
+perp_intimate_partner 2.452633 Acceptable
+           dv_6months 2.206761 Acceptable
+           dv_3months 1.750374 Acceptable
+          dv_economic 1.714105 Acceptable
+           perp_inlaw 1.673158 Acceptable
+    help_barrier_fear 1.659071 Acceptable
+           perp_other 1.622047 Acceptable
+            dv_sexual 1.476551 Acceptable
+       Household Size 1.290973 Acceptable
+ duration_stay_months 1.263751 Acceptable
+                  Age 1.220603 Acceptable
+          perp_parent 1.189419 Acceptable
+
+✓ Women VIF Summary:
+  - VIF = ∞ (Perfect collinearity): 0
+  - VIF > 10 (Severe): 0
+  - 5 < VIF ≤ 10 (Concerning): 2
+  - VIF ≤ 5 (Acceptable): 16
+
+================================================================================
+VIF ANALYSIS - CHILDREN (BASE FEATURES ONLY)
+================================================================================
+
+              Feature       VIF     Status
+          dv_12months 11.571825     Severe
+          perp_parent  4.409163 Acceptable
+          dv_physical  4.049805 Acceptable
+         dv_frequency  4.027550 Acceptable
+          sought_help  2.758817 Acceptable
+         dv_emotional  2.600337 Acceptable
+           dv_6months  2.190715 Acceptable
+           perp_other  2.057192 Acceptable
+          dv_economic  1.952340 Acceptable
+           dv_3months  1.946035 Acceptable
+  help_barrier_stigma  1.913654 Acceptable
+           perp_inlaw  1.450616 Acceptable
+perp_intimate_partner  1.445017 Acceptable
+            dv_sexual  1.320343 Acceptable
+    help_barrier_fear  1.233586 Acceptable
+                  Age  1.196006 Acceptable
+       gender_numeric  1.101349 Acceptable
+
+✓ Children VIF Summary:
+  - VIF = ∞ (Perfect collinearity): 0
+  - VIF > 10 (Severe): 1
+  - 5 < VIF ≤ 10 (Concerning): 0
+  - VIF ≤ 5 (Acceptable): 16
+
+✓ VIF tables saved:
+  - output/multicollinearity/vif_table_women_base.csv
+  - output/multicollinearity/vif_table_children_base.csv
+
+================================================================================
+CRITICAL COMPARISON: BASE FEATURES vs OLD VERSION
+================================================================================
+
+📊 OLD VERSION (with composite features):
+  - Women: 11 features with VIF = ∞
+  - Children: 11 features with VIF = ∞
+  - Problem: Composite features were perfect linear combinations
+
+📊 NEW VERSION (base features only):
+  - Women: 0 features with VIF = ∞
+  - Children: 0 features with VIF = ∞
+
+✅ SUCCESS: All perfect collinearity issues ELIMINATED!
+   Base features approach is working as expected!
+
+[STEP 6] Creating correlation heatmaps...
+✓ Figure saved: output/figures/correlation_heatmap_women_base.png
+✓ Figure saved: output/figures/correlation_heatmap_children_base.png
+✓ Figure saved: output/figures/vif_comparison_base.png
+
+[STEP 7] Creating summary report...
+
+✓ Summary report saved: output/multicollinearity/day2_summary_report.txt
+
+================================================================================
+MULTICOLLINEARITY ASSESSMENT SUMMARY - BASE FEATURES ONLY
+================================================================================
+
+Date: 2025-11-21 10:28:15
+Study: Rohingya Refugee Mental Health Prediction - Wave 1
+Analysis: Day 2 - Multicollinearity Assessment
+
+--------------------------------------------------------------------------------
+WOMEN DATASET (n=300, 18 features)
+--------------------------------------------------------------------------------
+
+⚠️  Constant features dropped (zero variance): 2
+     - perp_other_family (all zeros)
+     - help_barrier_no_access (all zeros)
+
+Spearman Correlations:
+  - Feature pairs with |ρ| > 0.70: 4
+
+Variance Inflation Factors:
+  - VIF = ∞ (Perfect collinearity): 0
+  - VIF > 10 (Severe): 0
+  - 5 < VIF ≤ 10 (Concerning): 2
+  - VIF ≤ 5 (Acceptable): 16
+
+--------------------------------------------------------------------------------
+CHILDREN DATASET (n=309, 17 features)
+--------------------------------------------------------------------------------
+
+⚠️  Constant features dropped (zero variance): 2
+     - perp_other_family (all zeros)
+     - help_barrier_no_access (all zeros)
+
+Spearman Correlations:
+  - Feature pairs with |ρ| > 0.70: 3
+
+Variance Inflation Factors:
+  - VIF = ∞ (Perfect collinearity): 0
+  - VIF > 10 (Severe): 1
+  - 5 < VIF ≤ 10 (Concerning): 0
+  - VIF ≤ 5 (Acceptable): 16
+
+⚠️  Features with VIF > 10:
+     - dv_12months: VIF = 11.57
+
+--------------------------------------------------------------------------------
+COMPARISON TO OLD VERSION
+--------------------------------------------------------------------------------
+
+OLD VERSION (with composite features):
+  - Women: 11 features with VIF = ∞
+  - Children: 11 features with VIF = ∞
+  - Issues: Composite features (recency_score, severity_score, type_count)
+            were perfect linear combinations of base features
+
+NEW VERSION (base features only):
+  - Women: 0 features with VIF = ∞
+  - Children: 0 features with VIF = ∞
+
+✅ SUCCESS: All perfect collinearity issues eliminated!
+
+--------------------------------------------------------------------------------
+RECOMMENDATIONS FOR ML MODELING
+--------------------------------------------------------------------------------
+
+✅ PROCEED with base features for ML models:
+  1. Elastic Net: Can handle remaining multicollinearity with regularization
+  2. Random Forest: Naturally handles correlated features
+  3. XGBoost/CatBoost: Tree-based models robust to multicollinearity
+  4. SHAP analysis: Will produce stable feature importance rankings
+
+================================================================================
+
+================================================================================
+DAY 2 COMPLETE - MULTICOLLINEARITY ASSESSMENT
+================================================================================
+
+✓ Datasets analyzed:
+  - Women:   300 participants, 18 features
+  - Children: 309 participants, 17 features
+
+✓ Analyses completed:
+  1. Spearman correlation matrices
+  2. High correlation identification (|ρ| > 0.70)
+  3. Variance Inflation Factor (VIF) calculation
+  4. Comparison to old version with composite features
+  5. Visualization (correlation heatmaps, VIF plots)
+
+✓ Files created:
+  1. output/multicollinearity/correlation_matrix_women_base.csv
+  2. output/multicollinearity/correlation_matrix_children_base.csv
+  3. output/multicollinearity/high_correlations_women_base.csv
+  4. output/multicollinearity/high_correlations_children_base.csv
+  5. output/multicollinearity/vif_table_women_base.csv
+  6. output/multicollinearity/vif_table_children_base.csv
+  7. output/multicollinearity/dropped_constant_features.csv
+  8. output/multicollinearity/day2_summary_report.txt
+  9. output/figures/correlation_heatmap_women_base.png
+  10. output/figures/correlation_heatmap_children_base.png
+  11. output/figures/vif_comparison_base.png
+
+✓ Key findings:
+  - Constant features dropped: Women=2, Children=2
+  - Women: 0 features with VIF = ∞ (was 11 in old version)
+  - Children: 0 features with VIF = ∞ (was 11 in old version)
+
+✅ MAJOR SUCCESS: Base features approach eliminated all perfect collinearity!
+   Ready to proceed with ML model training on Days 3-4
+
+✓ Next steps (Days 3-4):
+  → Train baseline ML models (Elastic Net, Random Forest, etc.)
+  → Calculate model performance metrics
+  → Run SHAP analysis for feature importance
+  → Lock models for external validation
+
+================================================================================
+Processing completed: 2025-11-21 10:28:15
+================================================================================
+
+✓ SUCCESS: Day 2 multicollinearity assessment complete!
+  Next step: Run Day 3-4 baseline model training

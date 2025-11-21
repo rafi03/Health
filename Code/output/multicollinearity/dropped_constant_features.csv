@@ -1,0 +1,5 @@
+Dataset,Feature,Reason
+Women,perp_other_family,Zero variance (all values identical)
+Women,help_barrier_no_access,Zero variance (all values identical)
+Children,perp_other_family,Zero variance (all values identical)
+Children,help_barrier_no_access,Zero variance (all values identical)

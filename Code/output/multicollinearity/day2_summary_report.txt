@@ -1,0 +1,72 @@
+================================================================================
+MULTICOLLINEARITY ASSESSMENT SUMMARY - BASE FEATURES ONLY
+================================================================================
+
+Date: 2025-11-21 10:28:15
+Study: Rohingya Refugee Mental Health Prediction - Wave 1
+Analysis: Day 2 - Multicollinearity Assessment
+
+--------------------------------------------------------------------------------
+WOMEN DATASET (n=300, 18 features)
+--------------------------------------------------------------------------------
+
+⚠️  Constant features dropped (zero variance): 2
+     - perp_other_family (all zeros)
+     - help_barrier_no_access (all zeros)
+
+Spearman Correlations:
+  - Feature pairs with |ρ| > 0.70: 4
+
+Variance Inflation Factors:
+  - VIF = ∞ (Perfect collinearity): 0
+  - VIF > 10 (Severe): 0
+  - 5 < VIF ≤ 10 (Concerning): 2
+  - VIF ≤ 5 (Acceptable): 16
+
+--------------------------------------------------------------------------------
+CHILDREN DATASET (n=309, 17 features)
+--------------------------------------------------------------------------------
+
+⚠️  Constant features dropped (zero variance): 2
+     - perp_other_family (all zeros)
+     - help_barrier_no_access (all zeros)
+
+Spearman Correlations:
+  - Feature pairs with |ρ| > 0.70: 3
+
+Variance Inflation Factors:
+  - VIF = ∞ (Perfect collinearity): 0
+  - VIF > 10 (Severe): 1
+  - 5 < VIF ≤ 10 (Concerning): 0
+  - VIF ≤ 5 (Acceptable): 16
+
+⚠️  Features with VIF > 10:
+     - dv_12months: VIF = 11.57
+
+--------------------------------------------------------------------------------
+COMPARISON TO OLD VERSION
+--------------------------------------------------------------------------------
+
+OLD VERSION (with composite features):
+  - Women: 11 features with VIF = ∞
+  - Children: 11 features with VIF = ∞
+  - Issues: Composite features (recency_score, severity_score, type_count)
+            were perfect linear combinations of base features
+
+NEW VERSION (base features only):
+  - Women: 0 features with VIF = ∞
+  - Children: 0 features with VIF = ∞
+
+✅ SUCCESS: All perfect collinearity issues eliminated!
+
+--------------------------------------------------------------------------------
+RECOMMENDATIONS FOR ML MODELING
+--------------------------------------------------------------------------------
+
+✅ PROCEED with base features for ML models:
+  1. Elastic Net: Can handle remaining multicollinearity with regularization
+  2. Random Forest: Naturally handles correlated features
+  3. XGBoost/CatBoost: Tree-based models robust to multicollinearity
+  4. SHAP analysis: Will produce stable feature importance rankings
+
+================================================================================

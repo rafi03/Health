@@ -86,6 +86,76 @@ assert len(base_features_children) == 19, f"Expected 19 children features, got {
 print("✓ Feature count verification PASSED")
 
 # ============================================================================
+# PART 1.5: DROP CONSTANT FEATURES (ZERO VARIANCE)
+# ============================================================================
+
+print("\n[STEP 1.5] Detecting and removing constant features (zero variance)...")
+print("Note: Features with zero variance (all same value) cannot be used in ML models")
+
+def drop_constant_columns(df, features_list, dataset_name):
+    """
+    Identifies and removes features that have zero variance (only 1 unique value).
+    These features provide no information and cause errors in correlation/VIF calculations.
+    
+    Returns:
+        - Updated feature list without constant columns
+        - List of dropped columns
+    """
+    # Check only the features in our list
+    df_subset = df[features_list]
+    
+    # Find columns with 0 variance (only 1 unique value)
+    constant_cols = []
+    for col in df_subset.columns:
+        n_unique = df_subset[col].nunique()
+        if n_unique <= 1:
+            constant_cols.append(col)
+            unique_val = df_subset[col].unique()[0] if n_unique == 1 else None
+            print(f"  ⚠️  {dataset_name}: '{col}' has only 1 unique value: {unique_val}")
+    
+    if constant_cols:
+        print(f"\n  → Dropping {len(constant_cols)} constant features from {dataset_name}")
+        # Return updated feature list without constant columns
+        updated_features = [f for f in features_list if f not in constant_cols]
+        return updated_features, constant_cols
+    else:
+        print(f"  ✓ {dataset_name}: No constant features found")
+        return features_list, []
+
+# Update feature lists by removing constant columns
+base_features_women_updated, women_dropped = drop_constant_columns(
+    women_ml, base_features_women, "Women"
+)
+
+base_features_children_updated, children_dropped = drop_constant_columns(
+    children_ml, base_features_children, "Children"
+)
+
+# Update the feature lists
+base_features_women = base_features_women_updated
+base_features_children = base_features_children_updated
+
+print(f"\n✓ Constant feature removal complete:")
+print(f"  Women: {len(base_features_women)} features (dropped {len(women_dropped)})")
+print(f"  Children: {len(base_features_children)} features (dropped {len(children_dropped)})")
+
+if women_dropped or children_dropped:
+    print(f"\n✓ Dropped features summary:")
+    if women_dropped:
+        print(f"  Women: {', '.join(women_dropped)}")
+    if children_dropped:
+        print(f"  Children: {', '.join(children_dropped)}")
+    
+    # Save dropped features to file for documentation
+    dropped_features_df = pd.DataFrame({
+        'Dataset': ['Women'] * len(women_dropped) + ['Children'] * len(children_dropped),
+        'Feature': women_dropped + children_dropped,
+        'Reason': ['Zero variance (all values identical)'] * (len(women_dropped) + len(children_dropped))
+    })
+    dropped_features_df.to_csv('output/multicollinearity/dropped_constant_features.csv', index=False)
+    print(f"\n✓ Dropped features documented: output/multicollinearity/dropped_constant_features.csv")
+
+# ============================================================================
 # PART 2: SPEARMAN CORRELATION ANALYSIS
 # ============================================================================
 
@@ -399,6 +469,10 @@ summary_report.append(f"Analysis: Day 2 - Multicollinearity Assessment")
 summary_report.append("\n" + "-"*80)
 summary_report.append(f"WOMEN DATASET (n={len(women_ml)}, {len(base_features_women)} features)")
 summary_report.append("-"*80)
+if women_dropped:
+    summary_report.append(f"\n⚠️  Constant features dropped (zero variance): {len(women_dropped)}")
+    for feat in women_dropped:
+        summary_report.append(f"     - {feat} (all zeros)")
 summary_report.append(f"\nSpearman Correlations:")
 summary_report.append(f"  - Feature pairs with |ρ| > 0.70: {len(women_high_corr)}")
 summary_report.append(f"\nVariance Inflation Factors:")
@@ -418,6 +492,10 @@ if women_vif_severe > 0:
 summary_report.append("\n" + "-"*80)
 summary_report.append(f"CHILDREN DATASET (n={len(children_ml)}, {len(base_features_children)} features)")
 summary_report.append("-"*80)
+if children_dropped:
+    summary_report.append(f"\n⚠️  Constant features dropped (zero variance): {len(children_dropped)}")
+    for feat in children_dropped:
+        summary_report.append(f"     - {feat} (all zeros)")
 summary_report.append(f"\nSpearman Correlations:")
 summary_report.append(f"  - Feature pairs with |ρ| > 0.70: {len(children_high_corr)}")
 summary_report.append(f"\nVariance Inflation Factors:")
@@ -499,18 +577,33 @@ print(f"  4. Comparison to old version with composite features")
 print(f"  5. Visualization (correlation heatmaps, VIF plots)")
 
 print(f"\n✓ Files created:")
-print(f"  1. output/multicollinearity/correlation_matrix_women_base.csv")
-print(f"  2. output/multicollinearity/correlation_matrix_children_base.csv")
-print(f"  3. output/multicollinearity/high_correlations_women_base.csv")
-print(f"  4. output/multicollinearity/high_correlations_children_base.csv")
-print(f"  5. output/multicollinearity/vif_table_women_base.csv")
-print(f"  6. output/multicollinearity/vif_table_children_base.csv")
-print(f"  7. output/multicollinearity/day2_summary_report.txt")
-print(f"  8. output/figures/correlation_heatmap_women_base.png")
-print(f"  9. output/figures/correlation_heatmap_children_base.png")
-print(f"  10. output/figures/vif_comparison_base.png")
+file_num = 1
+print(f"  {file_num}. output/multicollinearity/correlation_matrix_women_base.csv")
+file_num += 1
+print(f"  {file_num}. output/multicollinearity/correlation_matrix_children_base.csv")
+file_num += 1
+print(f"  {file_num}. output/multicollinearity/high_correlations_women_base.csv")
+file_num += 1
+print(f"  {file_num}. output/multicollinearity/high_correlations_children_base.csv")
+file_num += 1
+print(f"  {file_num}. output/multicollinearity/vif_table_women_base.csv")
+file_num += 1
+print(f"  {file_num}. output/multicollinearity/vif_table_children_base.csv")
+file_num += 1
+if women_dropped or children_dropped:
+    print(f"  {file_num}. output/multicollinearity/dropped_constant_features.csv")
+    file_num += 1
+print(f"  {file_num}. output/multicollinearity/day2_summary_report.txt")
+file_num += 1
+print(f"  {file_num}. output/figures/correlation_heatmap_women_base.png")
+file_num += 1
+print(f"  {file_num}. output/figures/correlation_heatmap_children_base.png")
+file_num += 1
+print(f"  {file_num}. output/figures/vif_comparison_base.png")
 
 print(f"\n✓ Key findings:")
+if women_dropped or children_dropped:
+    print(f"  - Constant features dropped: Women={len(women_dropped)}, Children={len(children_dropped)}")
 print(f"  - Women: {women_vif_inf} features with VIF = ∞ (was 11 in old version)")
 print(f"  - Children: {children_vif_inf} features with VIF = ∞ (was 11 in old version)")
 
