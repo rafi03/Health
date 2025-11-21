@@ -1,16 +1,25 @@
 ================================================================================
-ROHINGYA REFUGEE MENTAL HEALTH PREDICTION - WEEK 1, DAY 8-10 (CORRECTED)
-SHAP Analysis + Elastic Net Coefficients
+ROHINGYA REFUGEE MENTAL HEALTH PREDICTION - WEEK 2, DAY 8-10
+SHAP Analysis + Household Tracking for Interviews
 ================================================================================
-Processing started: 2025-11-09 19:14:54
+Processing started: 2025-11-13 10:10:59
 
 
 [STEP 1] Loading datasets and trained models...
-✓ Women dataset: (300, 21)
-✓ Children dataset: (309, 20)
+✓ Women dataset: (300, 22)
+✓ Children dataset: (309, 21)
+  Women columns: ['dv_12months', 'dv_6months', 'dv_3months', 'dv_physical', 'dv_emotional', 'dv_sexual', 'dv_economic', 'dv_frequency', 'perp_intimate_partner', 'perp_parent', 'perp_inlaw', 'perp_other_family', 'perp_other', 'sought_help', 'help_barrier_stigma', 'help_barrier_fear', 'help_barrier_no_access', 'Age', 'Household Size', 'duration_stay_months', 'Unique Household Number', 'any_mh_condition']
+✓ Unique Household Number column found
+✓ Household identifiers preserved (n_women=300, n_children=309)
 
 Loading trained models...
 ✓ Models loaded successfully
+
+🔍 DEBUG - Checking feature compatibility:
+  X_women shape: (300, 20) (features: 20)
+  X_women columns: ['dv_12months', 'dv_6months', 'dv_3months', 'dv_physical', 'dv_emotional', 'dv_sexual', 'dv_economic', 'dv_frequency', 'perp_intimate_partner', 'perp_parent', 'perp_inlaw', 'perp_other_family', 'perp_other', 'sought_help', 'help_barrier_stigma', 'help_barrier_fear', 'help_barrier_no_access', 'Age', 'Household Size', 'duration_stay_months']
+  Random Forest expects: 20 features
+  ✓ Random Forest prediction successful
 
 Model Performance (Full Dataset):
   Women:    Random Forest AUC = 0.885, Elastic Net AUC = 0.829
@@ -62,12 +71,24 @@ CALCULATING SHAP VALUES (TreeSHAP for Random Forest)
 
 [STEP 3.1] Computing SHAP values for Women...
 Note: Using TreeExplainer for tree-based models (exact, no sampling needed)
-✓ Women SHAP values shape: (300, 20)
-  Expected base value: 0.500
+  Raw SHAP output type: <class 'numpy.ndarray'>
+  Raw SHAP shape: (300, 20, 2)
+  SHAP returned 3D array (newer SHAP version)
+  Extracting class 1 (positive class) from dimension 2
+  After extraction: (300, 20)
+✓ Women SHAP values final shape: (300, 20)
+  Expected: (300, 20)
+  Expected base value: 0.499
 
 [STEP 3.2] Computing SHAP values for Children...
-✓ Children SHAP values shape: (309, 19)
-  Expected base value: 0.500
+  Raw SHAP output type: <class 'numpy.ndarray'>
+  Raw SHAP shape: (309, 19, 2)
+  SHAP returned 3D array (newer SHAP version)
+  Extracting class 1 (positive class) from dimension 2
+  After extraction: (309, 19)
+✓ Children SHAP values final shape: (309, 19)
+  Expected: (309, 19)
+  Expected base value: 0.499
 
 ✓ Raw SHAP values saved to .npy files
 
@@ -77,31 +98,41 @@ Note: Using TreeExplainer for tree-based models (exact, no sampling needed)
 
 [STEP 5] Calculating mean absolute SHAP values...
 
+🔍 DEBUG - Women SHAP Processing:
+  X_women shape: (300, 20)
+  X_women columns: 20
+  SHAP values shape: (300, 20)
+  Columns in X_women: ['dv_12months', 'dv_6months', 'dv_3months', 'dv_physical', 'dv_emotional', 'dv_sexual', 'dv_economic', 'dv_frequency', 'perp_intimate_partner', 'perp_parent', 'perp_inlaw', 'perp_other_family', 'perp_other', 'sought_help', 'help_barrier_stigma', 'help_barrier_fear', 'help_barrier_no_access', 'Age', 'Household Size', 'duration_stay_months']
+  Mean abs SHAP shape before ravel: (20,)
+  Mean abs SHAP ndim: 1
+  Mean abs SHAP final shape: (20,)
+  Mean abs SHAP final length: 20
+
 ✓ Top 10 Features - Women (Mean Absolute SHAP):
              Feature  Mean_Abs_SHAP
-          dv_6months       0.063145
-        dv_frequency       0.050867
-duration_stay_months       0.046133
-      Household Size       0.043659
-         dv_physical       0.029388
-         dv_economic       0.028032
-          dv_3months       0.025333
-         dv_12months       0.024212
-         sought_help       0.019835
-                 Age       0.019449
+          dv_6months       0.063797
+        dv_frequency       0.051306
+duration_stay_months       0.046125
+      Household Size       0.043555
+         dv_physical       0.029690
+         dv_economic       0.027677
+          dv_3months       0.025097
+         dv_12months       0.023460
+                 Age       0.019195
+         sought_help       0.019014
 
 ✓ Top 10 Features - Children (Mean Absolute SHAP):
             Feature  Mean_Abs_SHAP
-        sought_help       0.043721
-       dv_emotional       0.042938
-        dv_economic       0.040812
-                Age       0.039413
-        dv_12months       0.019866
-       dv_frequency       0.019614
-         dv_3months       0.018817
-         dv_6months       0.011825
-help_barrier_stigma       0.008754
-        perp_parent       0.007207
+        sought_help       0.043677
+       dv_emotional       0.042351
+        dv_economic       0.040981
+                Age       0.039395
+        dv_12months       0.020147
+       dv_frequency       0.019639
+         dv_3months       0.018732
+         dv_6months       0.011461
+help_barrier_stigma       0.008535
+        perp_parent       0.007218
 
 ✓ SHAP importance tables saved
 
@@ -120,180 +151,294 @@ SUBGROUP SHAP ANALYSES
 [Subgroup] Women - IPV Survivors with MH condition (n=125)
   Top 5 features for IPV Survivors with MH condition:
        Feature  Mean_Abs_SHAP
-    dv_6months       0.074193
-  dv_frequency       0.053528
-Household Size       0.036901
-   dv_economic       0.035088
-   dv_physical       0.033518
+    dv_6months       0.074713
+  dv_frequency       0.053930
+Household Size       0.037256
+   dv_economic       0.034635
+   dv_physical       0.033927
 
 [Subgroup] Women - Sexual Violence Survivors (n=27)
   Top 5 features for Sexual Violence Survivors:
              Feature  Mean_Abs_SHAP
-        dv_frequency       0.082341
-          dv_6months       0.068915
-duration_stay_months       0.034481
-      Household Size       0.033788
-          dv_3months       0.033154
+        dv_frequency       0.083035
+          dv_6months       0.069593
+duration_stay_months       0.034480
+      Household Size       0.034076
+          dv_3months       0.032946
 
 [Subgroup] Women - Sought Help (n=162)
   Top 5 features for Sought Help:
        Feature  Mean_Abs_SHAP
-    dv_6months       0.072857
-  dv_frequency       0.053192
-Household Size       0.035061
-   dv_economic       0.033973
-   dv_physical       0.033653
+    dv_6months       0.073450
+  dv_frequency       0.053641
+Household Size       0.035337
+   dv_physical       0.034072
+   dv_economic       0.033493
 
 [Subgroup] Women - Did Not Seek Help (with MH condition) (n=88)
   Top 5 features for Did Not Seek Help (with MH condition):
              Feature  Mean_Abs_SHAP
-duration_stay_months       0.059698
-      Household Size       0.059171
-          dv_6months       0.052420
-        dv_frequency       0.050707
-                 Age       0.025192
+duration_stay_months       0.059322
+      Household Size       0.058561
+          dv_6months       0.053069
+        dv_frequency       0.051334
+                 Age       0.024935
 
 --- CHILDREN SUBGROUPS ---
 
 [Subgroup] Children - Parental Violence with MH condition (n=101)
   Top 5 features for Parental Violence with MH condition:
      Feature  Mean_Abs_SHAP
- dv_economic       0.060588
- sought_help       0.057742
-dv_emotional       0.053754
-         Age       0.027821
-dv_frequency       0.022922
+ dv_economic       0.060891
+ sought_help       0.057881
+dv_emotional       0.053074
+         Age       0.027970
+dv_frequency       0.022975
 
 [Subgroup] Children - Sought Help (n=88)
   Top 5 features for Sought Help:
      Feature  Mean_Abs_SHAP
- sought_help       0.081490
- dv_economic       0.056840
-dv_emotional       0.051217
-         Age       0.029830
- dv_12months       0.023054
+ sought_help       0.081701
+ dv_economic       0.057415
+dv_emotional       0.050562
+         Age       0.030208
+ dv_12months       0.023434
 
 [Subgroup] Children - Did Not Seek Help (with MH condition) (n=108)
   Top 5 features for Did Not Seek Help (with MH condition):
      Feature  Mean_Abs_SHAP
-dv_emotional       0.042555
-         Age       0.041303
- dv_economic       0.036878
- sought_help       0.027772
-dv_frequency       0.020345
+dv_emotional       0.041982
+         Age       0.041143
+ dv_economic       0.036881
+ sought_help       0.027675
+dv_frequency       0.020384
 
-[Subgroup] Children - Older Children (14-17) (n=121)
+[Subgroup] Children - Older Children (14-17) (n=182)
   Top 5 features for Older Children (14-17):
      Feature  Mean_Abs_SHAP
- sought_help       0.049739
-dv_emotional       0.048172
- dv_economic       0.045805
-         Age       0.035807
-dv_frequency       0.023108
+ sought_help       0.044328
+dv_emotional       0.044245
+ dv_economic       0.040935
+         Age       0.033145
+dv_frequency       0.021589
 
-[Subgroup] Children - Younger Children (10-13) (n=64)
+[Subgroup] Children - Younger Children (10-13) (n=127)
   Top 5 features for Younger Children (10-13):
      Feature  Mean_Abs_SHAP
- sought_help       0.050887
- dv_economic       0.046205
-dv_emotional       0.042769
-         Age       0.036877
- dv_12months       0.018720
+         Age       0.048352
+ sought_help       0.042744
+ dv_economic       0.041047
+dv_emotional       0.039637
+ dv_12months       0.018714
 
-✓ Subgroup analyses complete
+================================================================================
+HIGH-RISK CASE IDENTIFICATION (For Qualitative Interviews)
+================================================================================
 
-[STEP 8] Comparing importance across all methods (Elastic Net + Permutation + SHAP)...
+[STEP 8] Identifying priority interview cases with household tracking...
 
-✓ UPDATED FEATURE IMPORTANCE WITH SHAP - WOMEN (Top 10):
+✓ Women Interview Priority Cases:
+  1. False Negatives (model missed): 33 cases
+  2. High-Risk True Positives: 94 cases
+  3. False Positives (resilient): 19 cases
+
+  Interview Selection Guidance (Women):
+  - Target 8-12 false negatives (understand what model missed)
+  - Target 5-8 high-risk cases (validate predictions, understand mechanisms)
+  - Target 3-5 false positives (understand protective factors)
+  - Use Unique_Household_Number column to locate participants
+
+✓ Children Interview Priority Cases:
+  1. False Negatives (model missed): 53 cases
+  2. High-Risk True Positives: 35 cases
+  3. False Positives (resilient): 31 cases
+
+  Interview Selection Guidance (Children):
+  - Target 8-12 false negatives (understand what model missed)
+  - Target 5-8 high-risk cases (validate predictions, understand mechanisms)
+  - Target 3-5 false positives (understand protective factors)
+  - Use Unique_Household_Number column to locate participants
+
+✓ All interview tracking files saved with household numbers
+
+[STEP 9] Creating cross-method feature importance comparison...
+
+✓ IMPORTANCE COMPARISON WITH SHAP - Women (Top 10):
              Feature  Elastic_Net_Coef  RF_Permutation  Mean_Abs_SHAP  Avg_Rank_with_SHAP
-          dv_6months          0.112395        0.032686       0.063145            1.333333
-        dv_frequency          0.107047        0.002122       0.050867            4.000000
-         dv_physical          0.074950        0.010041       0.029388            4.000000
-         dv_12months          0.058258        0.039234       0.024212            4.333333
-         dv_economic          0.057244        0.004762       0.028032            5.833333
-          dv_3months          0.043694        0.010197       0.025333            6.000000
-duration_stay_months          0.050654       -0.015890       0.046133            9.666667
-         sought_help          0.044120       -0.000259       0.019835           10.000000
-           dv_sexual          0.007802        0.004762       0.003122           10.166667
-      Household Size          0.036072       -0.002950       0.043659           10.666667
+          dv_6months          0.112395        0.021667       0.063797            1.666667
+duration_stay_months          0.050654        0.023889       0.046125            3.666667
+      Household Size          0.036072        0.027778       0.043555            4.666667
+         dv_economic          0.057244        0.010556       0.027677            5.000000
+         dv_physical          0.074950        0.000000       0.029690            6.333333
+        dv_frequency          0.107047       -0.006111       0.051306            7.333333
+          dv_3months          0.043694        0.000000       0.025097            8.666667
+         dv_12months          0.058258       -0.007778       0.023460           10.333333
+          perp_other          0.013633        0.000000       0.005777           11.000000
+        dv_emotional          0.000000        0.007778       0.003175           11.333333
 
-✓ UPDATED FEATURE IMPORTANCE WITH SHAP - CHILDREN (Top 10):
-            Feature  Elastic_Net_Coef  RF_Permutation  Mean_Abs_SHAP  Avg_Rank_with_SHAP
-       dv_emotional          0.440562        0.012018       0.042938            3.666667
-        dv_economic          0.445766        0.002342       0.040812            4.333333
-        sought_help          0.501521        0.000000       0.043721            5.666667
-        dv_12months          0.065811        0.071910       0.019866            7.333333
-         dv_3months          0.098358        0.035045       0.018817            7.333333
-          dv_sexual          0.505308        0.004739       0.000000            8.333333
-                Age          0.357986       -0.003622       0.039413            9.000000
-       dv_frequency          0.084948        0.001477       0.019614            9.000000
-         dv_6months          0.000000        0.068252       0.011825            9.666667
-help_barrier_stigma          0.306733        0.000000       0.008754            9.666667
+✓ IMPORTANCE COMPARISON WITH SHAP - Children (Top 10):
+               Feature  Elastic_Net_Coef  RF_Permutation  Mean_Abs_SHAP  Avg_Rank_with_SHAP
+           sought_help          0.501521        0.067204       0.043677            1.333333
+          dv_emotional          0.440562        0.035484       0.042351            3.000000
+                   Age          0.357986        0.041935       0.039395            3.666667
+           dv_economic          0.445766        0.017204       0.040981            4.000000
+          dv_frequency          0.084948        0.025806       0.019639            8.000000
+   help_barrier_stigma          0.306733        0.001613       0.008535            8.166667
+           dv_12months          0.065811        0.027419       0.020147            8.333333
+help_barrier_no_access          0.281546        0.001613       0.003509            9.833333
+        gender_numeric          0.074965        0.008602       0.006717           11.000000
+             dv_sexual          0.505308        0.000000       0.000000           11.000000
 
-✓ Updated importance tables saved
+📊 Top-5 Consistency (3 methods):
+  Women: 20% (Elastic Net + Permutation + SHAP)
+  Children: 60% (Elastic Net + Permutation + SHAP)
 
-📊 Top-5 Consistency (Women): 40%
-   Consensus features: {'dv_6months', 'dv_physical'}
+[STEP 10] Analyzing feature correlations...
 
-📊 Top-5 Consistency (Children): 20%
-   Consensus features: {'dv_emotional'}
+⚠️  Women: 4 high correlations (|ρ|>0.7) detected
+   → See output/shap/tables/high_correlations_women.csv
+   → SHAP values may split importance between correlated features
 
-[STEP 9] Identifying high-risk cases for qualitative interviews...
+⚠️  Children: 3 high correlations (|ρ|>0.7) detected
+   → See output/shap/tables/high_correlations_children.csv
 
-Women Case Breakdown:
-  True Positives:  198
-  False Negatives: 33 ⚠️  (PRIORITY for interviews)
-  False Positives: 19
-  True Negatives:  50
-  → 33 false negatives saved
-  → 25 high-risk cases saved
-  → 10 false positives saved
-
-Children Case Breakdown:
-  True Positives:  132
-  False Negatives: 53 ⚠️  (PRIORITY for interviews)
-  False Positives: 31
-  True Negatives:  93
-  → 53 false negatives saved
-  → 25 high-risk cases saved
-  → 10 false positives saved
-
-================================================================================
-FEATURE CORRELATIONS AMONG TOP SHAP FEATURES
-Note: This explores correlations, not SHAP interaction values
-================================================================================
-
-[STEP 10] Women - Exploring correlations among top features...
-✓ Feature correlations computed
-
-[STEP 10] Children - Exploring correlations among top features...
-✓ Feature correlations computed
-
-✓ Feature Correlations - Women (Top 3 features):
-   Feature_1            Feature_2  Correlation
-  dv_6months         dv_frequency     0.583698
-  dv_6months duration_stay_months     0.125019
-dv_frequency duration_stay_months     0.086404
-
-✓ Feature Correlations - Children (Top 3 features):
-   Feature_1    Feature_2  Correlation
- sought_help dv_emotional     0.449577
-dv_emotional  dv_economic     0.384629
- sought_help  dv_economic     0.384045
-
-⚠️  Correlation matrices from Day 3-4 not found. Skipping high correlation check.
-
-[STEP 11] Creating interpretable field guide with warnings...
+[STEP 11] Creating enhanced field interview guides...
 ✓ Enhanced field interview guides saved:
   - output/shap/FIELD_GUIDE_WOMEN.txt
   - output/shap/FIELD_GUIDE_CHILDREN.txt
+  → These guides include household tracking information for participant selection
 
 [STEP 12] Creating comprehensive importance comparison plot...
 ✓ Women comprehensive comparison saved
 ✓ Children comprehensive comparison saved
 
 ================================================================================
-DAY 8-10 COMPLETE - COMPREHENSIVE SHAP + ELASTIC NET ANALYSIS
+SHAP-COLLINEARITY CROSS-CHECK
+================================================================================
+
+[STEP 11] Checking SHAP stability with respect to feature correlations...
+
+⚠️  WOMEN: 5 features with potentially unstable SHAP values:
+
+     Feature  SHAP_Importance  Max_Correlation  Rank
+dv_frequency         0.051306         0.829488     8
+ dv_physical         0.029690         0.725430     4
+ dv_12months         0.023460         0.829488     1
+ sought_help         0.019014         0.720577    14
+dv_emotional         0.003175         0.701531     5
+
+Full details saved to: output/shap/tables/shap_collinearity_warnings_women.csv
+
+⚠️  CHILDREN: 4 features with potentially unstable SHAP values:
+
+     Feature  SHAP_Importance  Max_Correlation  Rank
+ dv_12months         0.020147         0.901738     1
+dv_frequency         0.019639         0.901738     8
+ perp_parent         0.007218         0.775174    10
+ dv_physical         0.002929         0.805948     4
+
+Full details saved to: output/shap/tables/shap_collinearity_warnings_children.csv
+
+✓ SHAP-collinearity cross-check complete
+
+[STEP 12] Updating field guides with SHAP-collinearity warnings...
+✓ Women field guide updated with collinearity warnings
+✓ Children field guide updated with collinearity warnings
+
+✓ Field guides updated
+
+[STEP 13] Creating SHAP interpretation reference tables...
+
+✓ SHAP interpretation reference tables created:
+  - output/shap/tables/shap_interpretation_reference_women.csv
+  - Sample content:
+ Rank                Feature  Mean_Abs_SHAP  Has_High_Correlation  Max_Correlation                                                                          Correlated_With                                                                                    Interpretation                                                                                                      Interview_Guidance
+    1             dv_6months       0.063797                 False              NaN                                                                                      NaN                                                                                               NaN                                                                   ✓ Stable importance - interpret as independent effect
+    2           dv_frequency       0.051306                  True         0.829488                                                                     dv_12months (r=0.83) HIGH correlation - SHAP may favor one feature. Check if correlated features also present in case.                                                                     ⚠️  CHECK CORRELATED FEATURES: dv_12months (r=0.83)
+    3   duration_stay_months       0.046125                 False              NaN                                                                                      NaN                                                                                               NaN                                                                   ✓ Stable importance - interpret as independent effect
+    4         Household Size       0.043555                 False              NaN                                                                                      NaN                                                                                               NaN                                                                   ✓ Stable importance - interpret as independent effect
+    5            dv_physical       0.029690                  True         0.725430                                                                     dv_12months (r=0.73) HIGH correlation - SHAP may favor one feature. Check if correlated features also present in case.                                                                     ⚠️  CHECK CORRELATED FEATURES: dv_12months (r=0.73)
+    6            dv_economic       0.027677                 False              NaN                                                                                      NaN                                                                                               NaN                                                                   ✓ Stable importance - interpret as independent effect
+    7             dv_3months       0.025097                 False              NaN                                                                                      NaN                                                                                               NaN                                                                   ✓ Stable importance - interpret as independent effect
+    8            dv_12months       0.023460                  True         0.829488 dv_physical (r=0.73); dv_emotional (r=0.70); dv_frequency (r=0.83); sought_help (r=0.72) HIGH correlation - SHAP may favor one feature. Check if correlated features also present in case. ⚠️  CHECK CORRELATED FEATURES: dv_physical (r=0.73); dv_emotional (r=0.70); dv_frequency (r=0.83); sought_help (r=0.72)
+    9                    Age       0.019195                 False              NaN                                                                                      NaN                                                                                               NaN                                                                   ✓ Stable importance - interpret as independent effect
+   10            sought_help       0.019014                  True         0.720577                                                                     dv_12months (r=0.72) HIGH correlation - SHAP may favor one feature. Check if correlated features also present in case.                                                                     ⚠️  CHECK CORRELATED FEATURES: dv_12months (r=0.72)
+   11  perp_intimate_partner       0.006831                 False              NaN                                                                                      NaN                                                                                               NaN                                                                   ✓ Stable importance - interpret as independent effect
+   12             perp_other       0.005777                 False              NaN                                                                                      NaN                                                                                               NaN                                                                   ✓ Stable importance - interpret as independent effect
+   13           dv_emotional       0.003175                  True         0.701531                                                                     dv_12months (r=0.70) HIGH correlation - SHAP may favor one feature. Check if correlated features also present in case.                                                                     ⚠️  CHECK CORRELATED FEATURES: dv_12months (r=0.70)
+   14              dv_sexual       0.003007                 False              NaN                                                                                      NaN                                                                                               NaN                                                                   ✓ Stable importance - interpret as independent effect
+   15             perp_inlaw       0.002046                 False              NaN                                                                                      NaN                                                                                               NaN                                                                   ✓ Stable importance - interpret as independent effect
+   16    help_barrier_stigma       0.001040                 False              NaN                                                                                      NaN                                                                                               NaN                                                                   ✓ Stable importance - interpret as independent effect
+   17      perp_other_family       0.001013                 False              NaN                                                                                      NaN                                                                                               NaN                                                                   ✓ Stable importance - interpret as independent effect
+   18            perp_parent       0.000154                 False              NaN                                                                                      NaN                                                                                               NaN                                                                   ✓ Stable importance - interpret as independent effect
+   19 help_barrier_no_access       0.000067                 False              NaN                                                                                      NaN                                                                                               NaN                                                                   ✓ Stable importance - interpret as independent effect
+   20      help_barrier_fear       0.000000                 False              NaN                                                                                      NaN                                                                                               NaN                                                                   ✓ Stable importance - interpret as independent effect
+  - output/shap/tables/shap_interpretation_reference_children.csv
+  - Sample content:
+ Rank                Feature  Mean_Abs_SHAP  Has_High_Correlation  Max_Correlation                                                   Correlated_With                                                                                        Interpretation                                                                               Interview_Guidance
+    1            sought_help       0.043677                 False              NaN                                                               NaN                                                                                                   NaN                                            ✓ Stable importance - interpret as independent effect
+    2           dv_emotional       0.042351                 False              NaN                                                               NaN                                                                                                   NaN                                            ✓ Stable importance - interpret as independent effect
+    3            dv_economic       0.040981                 False              NaN                                                               NaN                                                                                                   NaN                                            ✓ Stable importance - interpret as independent effect
+    4                    Age       0.039395                 False              NaN                                                               NaN                                                                                                   NaN                                            ✓ Stable importance - interpret as independent effect
+    5            dv_12months       0.020147                  True         0.901738 dv_physical (r=0.81); dv_frequency (r=0.90); perp_parent (r=0.78) VERY HIGH correlation - SHAP importance likely distributed arbitrarily. Interpret as COMBINED effect. ⚠️  CHECK CORRELATED FEATURES: dv_physical (r=0.81); dv_frequency (r=0.90); perp_parent (r=0.78)
+    6           dv_frequency       0.019639                  True         0.901738                                              dv_12months (r=0.90) VERY HIGH correlation - SHAP importance likely distributed arbitrarily. Interpret as COMBINED effect.                                              ⚠️  CHECK CORRELATED FEATURES: dv_12months (r=0.90)
+    7             dv_3months       0.018732                 False              NaN                                                               NaN                                                                                                   NaN                                            ✓ Stable importance - interpret as independent effect
+    8             dv_6months       0.011461                 False              NaN                                                               NaN                                                                                                   NaN                                            ✓ Stable importance - interpret as independent effect
+    9    help_barrier_stigma       0.008535                 False              NaN                                                               NaN                                                                                                   NaN                                            ✓ Stable importance - interpret as independent effect
+   10            perp_parent       0.007218                  True         0.775174                                              dv_12months (r=0.78)     HIGH correlation - SHAP may favor one feature. Check if correlated features also present in case.                                              ⚠️  CHECK CORRELATED FEATURES: dv_12months (r=0.78)
+   11         gender_numeric       0.006717                 False              NaN                                                               NaN                                                                                                   NaN                                            ✓ Stable importance - interpret as independent effect
+   12 help_barrier_no_access       0.003509                 False              NaN                                                               NaN                                                                                                   NaN                                            ✓ Stable importance - interpret as independent effect
+   13            dv_physical       0.002929                  True         0.805948                                              dv_12months (r=0.81)     HIGH correlation - SHAP may favor one feature. Check if correlated features also present in case.                                              ⚠️  CHECK CORRELATED FEATURES: dv_12months (r=0.81)
+   14      perp_other_family       0.002026                 False              NaN                                                               NaN                                                                                                   NaN                                            ✓ Stable importance - interpret as independent effect
+   15             perp_other       0.001149                 False              NaN                                                               NaN                                                                                                   NaN                                            ✓ Stable importance - interpret as independent effect
+   16  perp_intimate_partner       0.000530                 False              NaN                                                               NaN                                                                                                   NaN                                            ✓ Stable importance - interpret as independent effect
+   17             perp_inlaw       0.000000                 False              NaN                                                               NaN                                                                                                   NaN                                            ✓ Stable importance - interpret as independent effect
+   18              dv_sexual       0.000000                 False              NaN                                                               NaN                                                                                                   NaN                                            ✓ Stable importance - interpret as independent effect
+   19      help_barrier_fear       0.000000                 False              NaN                                                               NaN                                                                                                   NaN                                            ✓ Stable importance - interpret as independent effect
+  → Use these tables during interview analysis to check for correlated features
+
+📋 Top 10 Features with Correlation Status (Women):
+ Rank              Feature  Mean_Abs_SHAP  Has_High_Correlation
+    1           dv_6months       0.063797                 False
+    2         dv_frequency       0.051306                  True
+    3 duration_stay_months       0.046125                 False
+    4       Household Size       0.043555                 False
+    5          dv_physical       0.029690                  True
+    6          dv_economic       0.027677                 False
+    7           dv_3months       0.025097                 False
+    8          dv_12months       0.023460                  True
+    9                  Age       0.019195                 False
+   10          sought_help       0.019014                  True
+
+📋 Top 10 Features with Correlation Status (Children):
+ Rank             Feature  Mean_Abs_SHAP  Has_High_Correlation
+    1         sought_help       0.043677                 False
+    2        dv_emotional       0.042351                 False
+    3         dv_economic       0.040981                 False
+    4                 Age       0.039395                 False
+    5         dv_12months       0.020147                  True
+    6        dv_frequency       0.019639                  True
+    7          dv_3months       0.018732                 False
+    8          dv_6months       0.011461                 False
+    9 help_barrier_stigma       0.008535                 False
+   10         perp_parent       0.007218                  True
+
+================================================================================
+SHAP-COLLINEARITY INTEGRATION COMPLETE
+================================================================================
+
+✅ Added outputs:
+  1. Collinearity warning tables (CSV)
+  2. Updated field guides with interpretation guidance
+  3. Comprehensive SHAP interpretation reference tables
+
+📌 Action for field team:
+  → Before each interview, check interpretation reference table
+  → If feature has 'Has_High_Correlation'=True, review correlated features
+  → Ask about ALL correlated features to understand combined effect
+
+================================================================================
+DAY 8-10 COMPLETE - COMPREHENSIVE SHAP + HOUSEHOLD TRACKING
 ================================================================================
 
 ✅ Key Accomplishments:
@@ -302,36 +447,81 @@ DAY 8-10 COMPLETE - COMPREHENSIVE SHAP + ELASTIC NET ANALYSIS
   3. ✓ SHAP summary plots (global) and dependence plots
   4. ✓ Subgroup SHAP analyses (IPV, parental violence, help-seeking, age groups)
   5. ✓ Cross-method importance comparison (Elastic Net + Permutation + SHAP)
-  6. ✓ High-risk cases identified for qualitative follow-up
+  6. ✓ High-risk cases identified WITH HOUSEHOLD NUMBERS for interview selection
   7. ✓ Correlated feature mapping and interpretation guidance
-  8. ✓ Enhanced, ethics-aware field interview guides for women and children
+  8. ✓ Enhanced, ethics-aware field interview guides
   9. ✓ Comprehensive importance comparison plots created
 
 🎯 Top 3 Features by Consensus Rank (Elastic Net + Permutation + SHAP):
 
   Women:
-    1. dv_6months (Avg rank with SHAP: 1.3)
-    2. dv_frequency (Avg rank with SHAP: 4.0)
-    3. dv_physical (Avg rank with SHAP: 4.0)
+    2. dv_6months (Avg rank with SHAP: 1.7)
+    20. duration_stay_months (Avg rank with SHAP: 3.7)
+    19. Household Size (Avg rank with SHAP: 4.7)
 
   Children:
-    1. dv_emotional (Avg rank with SHAP: 3.7)
-    2. dv_economic (Avg rank with SHAP: 4.3)
-    3. sought_help (Avg rank with SHAP: 5.7)
+    14. sought_help (Avg rank with SHAP: 1.3)
+    5. dv_emotional (Avg rank with SHAP: 3.0)
+    18. Age (Avg rank with SHAP: 3.7)
 
 📊 Cross-Method Consistency (Top-5 Features):
-  Women:    40% agreement across Elastic Net, Permutation, and SHAP
-  Children: 20% agreement across Elastic Net, Permutation, and SHAP
+  Women:    20% agreement across Elastic Net, Permutation, and SHAP
+  Children: 60% agreement across Elastic Net, Permutation, and SHAP
 
-👥 Interview Priority Cases Identified:
-  Women:    33 false negatives, 25 high-risk true positives
-  Children: 53 false negatives, 25 high-risk true positives
+👥 Interview Priority Cases Identified (WITH HOUSEHOLD NUMBERS):
+  Women:    33 false negatives, 94 high-risk true positives, 19 false positives
+  Children: 53 false negatives, 35 high-risk true positives, 31 false positives
+  → All files include Unique_Household_Number for participant re-contact
 
 📁 Key Files Created:
+
   Elastic Net (no SHAP):
     - output/elastic_net/women_coefficients_table.csv
+    - Sample content:
+               Feature  Coefficient  Lower_CI  Upper_CI  Abs_Coefficient
+            dv_6months     0.112395  0.062278  0.198079         0.112395
+          dv_frequency     0.107047  0.070998  0.150619         0.107047
+           dv_physical     0.074950  0.007066  0.144533         0.074950
+           dv_12months     0.058258  0.000670  0.114190         0.058258
+           dv_economic     0.057244  0.000000  0.128321         0.057244
+  duration_stay_months     0.050654  0.027536  0.166622         0.050654
+           sought_help     0.044120  0.000000  0.119442         0.044120
+            dv_3months     0.043694  0.005712  0.142204         0.043694
+        Household Size     0.036072  0.000000  0.088213         0.036072
+            perp_other     0.013633  0.000000  0.066319         0.013633
+             dv_sexual     0.007802  0.000000  0.065439         0.007802
+          dv_emotional     0.000000  0.000000  0.071952         0.000000
+ perp_intimate_partner     0.000000  0.000000  0.062713         0.000000
+           perp_parent     0.000000  0.000000  0.047155         0.000000
+     perp_other_family     0.000000  0.000000  0.050808         0.000000
+   help_barrier_stigma     0.000000  0.000000  0.038303         0.000000
+     help_barrier_fear     0.000000  0.000000  0.020177         0.000000
+help_barrier_no_access     0.000000  0.000000  0.035525         0.000000
+                   Age     0.000000  0.000000  0.033437         0.000000
+            perp_inlaw     0.000000  0.000000  0.056177         0.000000
     - output/elastic_net/women_coefficients_forest_plot.png
     - output/elastic_net/children_coefficients_table.csv
+    - Sample content:
+               Feature  Coefficient  Lower_CI  Upper_CI  Abs_Coefficient
+             dv_sexual     0.505308  0.043783  0.709129         0.505308
+           sought_help     0.501521  0.351973  1.194442         0.501521
+           dv_economic     0.445766  0.030713  0.774675         0.445766
+          dv_emotional     0.440562  0.098047  0.912360         0.440562
+                   Age     0.357986  0.166914  0.761082         0.357986
+   help_barrier_stigma     0.306733 -0.017130  0.613167         0.306733
+     perp_other_family    -0.283166 -0.626726  0.029612         0.283166
+help_barrier_no_access    -0.281546 -0.488260  0.088687         0.281546
+            perp_other    -0.255989 -0.606483  0.202234         0.255989
+     help_barrier_fear     0.212148 -0.099976  0.484890         0.212148
+            perp_inlaw    -0.205924 -0.554796  0.495898         0.205924
+            dv_3months     0.098358 -0.327595  0.330940         0.098358
+          dv_frequency     0.084948 -0.005416  0.782444         0.084948
+        gender_numeric    -0.074965 -0.345592  0.150321         0.074965
+ perp_intimate_partner     0.067623 -0.217883  0.632311         0.067623
+           dv_12months    -0.065811 -0.619243  0.217194         0.065811
+           perp_parent     0.036239 -0.345730  0.524125         0.036239
+           dv_physical    -0.003963 -0.495932  0.306740         0.003963
+            dv_6months     0.000000 -0.361452  0.306255         0.000000
     - output/elastic_net/children_coefficients_forest_plot.png
 
   SHAP Figures (Random Forest):
@@ -345,23 +535,295 @@ DAY 8-10 COMPLETE - COMPREHENSIVE SHAP + ELASTIC NET ANALYSIS
 
   SHAP Tables and Comparison:
     - output/shap/tables/shap_importance_women.csv
+    - Sample content:
+               Feature  Mean_Abs_SHAP
+            dv_6months       0.063797
+          dv_frequency       0.051306
+  duration_stay_months       0.046125
+        Household Size       0.043555
+           dv_physical       0.029690
+           dv_economic       0.027677
+            dv_3months       0.025097
+           dv_12months       0.023460
+                   Age       0.019195
+           sought_help       0.019014
+ perp_intimate_partner       0.006831
+            perp_other       0.005777
+          dv_emotional       0.003175
+             dv_sexual       0.003007
+            perp_inlaw       0.002046
+   help_barrier_stigma       0.001040
+     perp_other_family       0.001013
+           perp_parent       0.000154
+help_barrier_no_access       0.000067
+     help_barrier_fear       0.000000
     - output/shap/tables/shap_importance_children.csv
+    - Sample content:
+               Feature  Mean_Abs_SHAP
+           sought_help       0.043677
+          dv_emotional       0.042351
+           dv_economic       0.040981
+                   Age       0.039395
+           dv_12months       0.020147
+          dv_frequency       0.019639
+            dv_3months       0.018732
+            dv_6months       0.011461
+   help_barrier_stigma       0.008535
+           perp_parent       0.007218
+        gender_numeric       0.006717
+help_barrier_no_access       0.003509
+           dv_physical       0.002929
+     perp_other_family       0.002026
+            perp_other       0.001149
+ perp_intimate_partner       0.000530
+            perp_inlaw       0.000000
+             dv_sexual       0.000000
+     help_barrier_fear       0.000000
     - output/shap/tables/feature_importance_with_shap_women.csv
+    - Sample content:
+               Feature  Elastic_Net_Coef  RF_Permutation  Mean_Abs_SHAP  Elastic_Net_Coef_Rank  RF_Permutation_Rank  Mean_Abs_SHAP_Rank  Avg_Rank_with_SHAP
+            dv_6months          0.112395        0.021667       0.063797                    1.0                  3.0                 1.0            1.666667
+  duration_stay_months          0.050654        0.023889       0.046125                    6.0                  2.0                 3.0            3.666667
+        Household Size          0.036072        0.027778       0.043555                    9.0                  1.0                 4.0            4.666667
+           dv_economic          0.057244        0.010556       0.027677                    5.0                  4.0                 6.0            5.000000
+           dv_physical          0.074950        0.000000       0.029690                    3.0                 11.0                 5.0            6.333333
+          dv_frequency          0.107047       -0.006111       0.051306                    2.0                 18.0                 2.0            7.333333
+            dv_3months          0.043694        0.000000       0.025097                    8.0                 11.0                 7.0            8.666667
+           dv_12months          0.058258       -0.007778       0.023460                    4.0                 19.0                 8.0           10.333333
+            perp_other          0.013633        0.000000       0.005777                   10.0                 11.0                12.0           11.000000
+          dv_emotional          0.000000        0.007778       0.003175                   16.0                  5.0                13.0           11.333333
+             dv_sexual          0.007802        0.000000       0.003007                   11.0                 11.0                14.0           12.000000
+           sought_help          0.044120       -0.008889       0.019014                    7.0                 20.0                10.0           12.333333
+ perp_intimate_partner          0.000000        0.000000       0.006831                   16.0                 11.0                11.0           12.666667
+            perp_inlaw          0.000000        0.000000       0.002046                   16.0                 11.0                15.0           14.000000
+                   Age          0.000000       -0.005556       0.019195                   16.0                 17.0                 9.0           14.000000
+   help_barrier_stigma          0.000000        0.000000       0.001040                   16.0                 11.0                16.0           14.333333
+     perp_other_family          0.000000        0.000000       0.001013                   16.0                 11.0                17.0           14.666667
+           perp_parent          0.000000        0.000000       0.000154                   16.0                 11.0                18.0           15.000000
+help_barrier_no_access          0.000000        0.000000       0.000067                   16.0                 11.0                19.0           15.333333
+     help_barrier_fear          0.000000        0.000000       0.000000                   16.0                 11.0                20.0           15.666667
     - output/shap/tables/feature_importance_with_shap_children.csv
+    - Sample content:
+               Feature  Elastic_Net_Coef  RF_Permutation  Mean_Abs_SHAP  Elastic_Net_Coef_Rank  RF_Permutation_Rank  Mean_Abs_SHAP_Rank  Avg_Rank_with_SHAP
+           sought_help          0.501521        0.067204       0.043677                    2.0                  1.0                 1.0            1.333333
+          dv_emotional          0.440562        0.035484       0.042351                    4.0                  3.0                 2.0            3.000000
+                   Age          0.357986        0.041935       0.039395                    5.0                  2.0                 4.0            3.666667
+           dv_economic          0.445766        0.017204       0.040981                    3.0                  6.0                 3.0            4.000000
+          dv_frequency          0.084948        0.025806       0.019639                   13.0                  5.0                 6.0            8.000000
+   help_barrier_stigma          0.306733        0.001613       0.008535                    6.0                  9.5                 9.0            8.166667
+           dv_12months          0.065811        0.027419       0.020147                   16.0                  4.0                 5.0            8.333333
+help_barrier_no_access          0.281546        0.001613       0.003509                    8.0                  9.5                12.0            9.833333
+        gender_numeric          0.074965        0.008602       0.006717                   14.0                  8.0                11.0           11.000000
+             dv_sexual          0.505308        0.000000       0.000000                    1.0                 14.0                18.0           11.000000
+           perp_parent          0.036239        0.010753       0.007218                   17.0                  7.0                10.0           11.333333
+     perp_other_family          0.283166        0.000000       0.002026                    7.0                 14.0                14.0           11.666667
+            dv_3months          0.098358       -0.002688       0.018732                   12.0                 18.0                 7.0           12.333333
+            perp_other          0.255989       -0.002151       0.001149                    9.0                 17.0                15.0           13.666667
+           dv_physical          0.003963        0.000538       0.002929                   18.0                 11.0                13.0           14.000000
+     help_barrier_fear          0.212148        0.000000       0.000000                   10.0                 14.0                18.0           14.000000
+            perp_inlaw          0.205924        0.000000       0.000000                   11.0                 14.0                18.0           14.333333
+ perp_intimate_partner          0.067623        0.000000       0.000530                   15.0                 14.0                16.0           15.000000
+            dv_6months          0.000000       -0.005376       0.011461                   19.0                 19.0                 8.0           15.333333
     - output/shap/tables/feature_correlations_women.csv
+    - Sample content:
+            Unnamed: 0  dv_12months  dv_6months  dv_3months  dv_physical  dv_emotional  dv_sexual  dv_economic  dv_frequency  perp_intimate_partner  perp_parent  perp_inlaw  perp_other_family  perp_other  sought_help  help_barrier_stigma  help_barrier_fear  help_barrier_no_access       Age  Household Size  duration_stay_months
+           dv_12months     1.000000    0.692219    0.554406     0.725430      0.701531   0.209152     0.558235      0.829488               0.643251     0.168025    0.360058           0.366900    0.293848     0.720577             0.217559           0.163002                0.168025  0.009946        0.112294              0.176803
+            dv_6months     0.692219    1.000000    0.488904     0.565780      0.532383   0.138951     0.318675      0.630398               0.488662     0.074169    0.281111           0.214538    0.225968     0.545651             0.156243           0.091190                0.102263 -0.033208        0.014550              0.100987
+            dv_3months     0.554406    0.488904    1.000000     0.410491      0.478078   0.235163     0.428857      0.570128               0.319391     0.160383    0.309508           0.357334    0.236686     0.443033             0.140133           0.088819                0.131845 -0.026093        0.143020              0.195027
+           dv_physical     0.725430    0.565780    0.410491     1.000000      0.457749   0.194782     0.389019      0.599850               0.645676     0.175266    0.352487           0.141868    0.079227     0.536800             0.118738           0.051037                0.090732 -0.049980        0.033011              0.093088
+          dv_emotional     0.701531    0.532383    0.478078     0.457749      1.000000   0.041525     0.524587      0.593681               0.516132     0.127065    0.321895           0.365152    0.184090     0.611896             0.084195           0.116850                0.127065  0.056501        0.080194              0.341965
+             dv_sexual     0.209152    0.138951    0.235163     0.194782      0.041525   1.000000     0.185442      0.370516              -0.001165     0.116728    0.219223           0.267126    0.396688     0.173406            -0.102876           0.074056                0.018637 -0.092313        0.007607             -0.036868
+           dv_economic     0.558235    0.318675    0.428857     0.389019      0.524587   0.185442     1.000000      0.532011               0.366639     0.186981    0.289299           0.369170    0.288342     0.475906             0.091934           0.116330                0.129974  0.083740        0.073417              0.282651
+          dv_frequency     0.829488    0.630398    0.570128     0.599850      0.593681   0.370516     0.532011      1.000000               0.439855     0.217731    0.451959           0.471489    0.478674     0.574570             0.182018           0.184139                0.241044  0.037772        0.156191              0.069733
+ perp_intimate_partner     0.643251    0.488662    0.319391     0.645676      0.516132  -0.001165     0.366639      0.439855               1.000000    -0.075836    0.272970          -0.013142   -0.102551     0.437645             0.202780           0.080301                0.092688 -0.064781        0.054804              0.150201
+           perp_parent     0.168025    0.074169    0.160383     0.175266      0.127065   0.116728     0.186981      0.217731              -0.075836     1.000000    0.231989           0.159290    0.078215     0.176857             0.012350          -0.001214                0.054374  0.074566        0.129887              0.010201
+            perp_inlaw     0.360058    0.281111    0.309508     0.352487      0.321895   0.219223     0.289299      0.451959               0.272970     0.231989    1.000000           0.171925    0.083851     0.244090             0.092323           0.108357                0.164940 -0.102128        0.079061             -0.034096
+     perp_other_family     0.366900    0.214538    0.357334     0.141868      0.365152   0.267126     0.369170      0.471489              -0.013142     0.159290    0.171925           1.000000    0.310551     0.319420             0.032893           0.069311                0.059734  0.081141        0.094392              0.171689
+            perp_other     0.293848    0.225968    0.236686     0.079227      0.184090   0.396688     0.288342      0.478674              -0.102551     0.078215    0.083851           0.310551    1.000000     0.226875             0.008035           0.125711                0.116184  0.139332        0.089279              0.034554
+           sought_help     0.720577    0.545651    0.443033     0.536800      0.611896   0.173406     0.475906      0.574570               0.437645     0.176857    0.244090           0.319420    0.226875     1.000000            -0.354432          -0.265552               -0.273735  0.042877       -0.017237              0.200774
+   help_barrier_stigma     0.217559    0.156243    0.140133     0.118738      0.084195  -0.102876     0.091934      0.182018               0.202780     0.012350    0.092323           0.032893    0.008035    -0.354432             1.000000           0.505289                0.534829 -0.003326        0.150429              0.011450
+     help_barrier_fear     0.163002    0.091190    0.088819     0.051037      0.116850   0.074056     0.116330      0.184139               0.080301    -0.001214    0.108357           0.069311    0.125711    -0.265552             0.505289           1.000000                0.423739  0.018586        0.051534              0.094994
+help_barrier_no_access     0.168025    0.102263    0.131845     0.090732      0.127065   0.018637     0.129974      0.241044               0.092688     0.054374    0.164940           0.059734    0.116184    -0.273735             0.534829           0.423739                1.000000 -0.019798        0.146174              0.089531
+                   Age     0.009946   -0.033208   -0.026093    -0.049980      0.056501  -0.092313     0.083740      0.037772              -0.064781     0.074566   -0.102128           0.081141    0.139332     0.042877            -0.003326           0.018586               -0.019798  1.000000        0.319305              0.255032
+        Household Size     0.112294    0.014550    0.143020     0.033011      0.080194   0.007607     0.073417      0.156191               0.054804     0.129887    0.079061           0.094392    0.089279    -0.017237             0.150429           0.051534                0.146174  0.319305        1.000000              0.255870
+  duration_stay_months     0.176803    0.100987    0.195027     0.093088      0.341965  -0.036868     0.282651      0.069733               0.150201     0.010201   -0.034096           0.171689    0.034554     0.200774             0.011450           0.094994                0.089531  0.255032        0.255870              1.000000
     - output/shap/tables/feature_correlations_children.csv
-    - output/shap/tables/high_correlations_women.csv (if available)
-    - output/shap/tables/high_correlations_children.csv (if available)
+    - Sample content:
+            Unnamed: 0  dv_12months  dv_6months  dv_3months  dv_physical  dv_emotional  dv_sexual  dv_economic  dv_frequency  perp_intimate_partner  perp_parent  perp_inlaw  perp_other_family  perp_other  sought_help  help_barrier_stigma  help_barrier_fear  help_barrier_no_access       Age  gender_numeric
+           dv_12months     1.000000    0.674770    0.565499     0.805948      0.612573   0.126330     0.498716      0.901738               0.212392     0.775174    0.159422           0.373246    0.315363     0.523606             0.329101           0.159422                0.256754 -0.017809        0.047070
+            dv_6months     0.674770    1.000000    0.497099     0.599128      0.465062   0.053922     0.424643      0.633436               0.122110     0.592155   -0.049192           0.288068    0.089104     0.409749             0.217640           0.057853                0.122971 -0.064281        0.051492
+            dv_3months     0.565499    0.497099    1.000000     0.409457      0.457432   0.036451     0.362151      0.614784               0.288737     0.436760    0.206850           0.325443    0.222621     0.201710             0.399338           0.244382                0.084638  0.070058        0.112826
+           dv_physical     0.805948    0.599128    0.409457     1.000000      0.312868   0.069712     0.442810      0.690262               0.128756     0.663265    0.127913           0.220803    0.157313     0.506203             0.124923           0.127913                0.180993 -0.066334        0.022009
+          dv_emotional     0.612573    0.465062    0.457432     0.312868      1.000000   0.115193     0.384629      0.619709               0.177557     0.369350    0.187143           0.482584    0.331264     0.449577             0.280326           0.040930                0.203283  0.226580        0.091249
+             dv_sexual     0.126330    0.053922    0.036451     0.069712      0.115193   1.000000    -0.042245      0.199547               0.142106    -0.098628    0.205513           0.105922    0.269600     0.193077             0.003081          -0.029251                0.029910  0.098765       -0.148835
+           dv_economic     0.498716    0.424643    0.362151     0.442810      0.384629  -0.042245     1.000000      0.411801               0.090251     0.525816    0.161432           0.278214    0.058499     0.384045             0.189372           0.161432                0.203361  0.008269        0.072271
+          dv_frequency     0.901738    0.633436    0.614784     0.690262      0.619709   0.199547     0.411801      1.000000               0.252322     0.676004    0.217502           0.390764    0.427661     0.392058             0.414301           0.156100                0.282226  0.048139        0.038754
+ perp_intimate_partner     0.212392    0.122110    0.288737     0.128756      0.177557   0.142106     0.090251      0.252322               1.000000    -0.023073    0.387067           0.100919    0.146118     0.047432             0.173651           0.241652               -0.079202  0.136481       -0.088526
+           perp_parent     0.775174    0.592155    0.436760     0.663265      0.369350  -0.098628     0.525816      0.676004              -0.023073     1.000000   -0.109458           0.117344   -0.042485     0.229855             0.348830           0.135633                0.285274 -0.143255        0.047125
+            perp_inlaw     0.159422   -0.049192    0.206850     0.127913      0.187143   0.205513     0.161432      0.217502               0.387067    -0.109458    1.000000           0.053636    0.189953     0.149667             0.025730           0.057352                0.064253  0.063174       -0.152882
+     perp_other_family     0.373246    0.288068    0.325443     0.220803      0.482584   0.105922     0.278214      0.390764               0.100919     0.117344    0.053636           1.000000    0.193717     0.214496             0.351661           0.147008                0.197774  0.086753        0.131328
+            perp_other     0.315363    0.089104    0.222621     0.157313      0.331264   0.269600     0.058499      0.427661               0.146118    -0.042485    0.189953           0.193717    1.000000     0.256806             0.048313           0.137358                0.089456  0.204249        0.096340
+           sought_help     0.523606    0.409749    0.201710     0.506203      0.449577   0.193077     0.384045      0.392058               0.047432     0.229855    0.149667           0.214496    0.256806     1.000000            -0.250273          -0.121237               -0.195255  0.090208        0.042989
+   help_barrier_stigma     0.329101    0.217640    0.399338     0.124923      0.280326   0.003081     0.189372      0.414301               0.173651     0.348830    0.025730           0.351661    0.048313    -0.250273             1.000000           0.280556                0.245122  0.036404        0.046770
+     help_barrier_fear     0.159422    0.057853    0.244382     0.127913      0.040930  -0.029251     0.161432      0.156100               0.241652     0.135633    0.057352           0.147008    0.137358    -0.121237             0.280556           1.000000                0.187955  0.070997        0.021824
+help_barrier_no_access     0.256754    0.122971    0.084638     0.180993      0.203283   0.029910     0.203361      0.282226              -0.079202     0.285274    0.064253           0.197774    0.089456    -0.195255             0.245122           0.187955                1.000000 -0.039697        0.041401
+                   Age    -0.017809   -0.064281    0.070058    -0.066334      0.226580   0.098765     0.008269      0.048139               0.136481    -0.143255    0.063174           0.086753    0.204249     0.090208             0.036404           0.070997               -0.039697  1.000000        0.068929
+        gender_numeric     0.047070    0.051492    0.112826     0.022009      0.091249  -0.148835     0.072271      0.038754              -0.088526     0.047125   -0.152882           0.131328    0.096340     0.042989             0.046770           0.021824                0.041401  0.068929        1.000000
+    - output/shap/tables/high_correlations_women.csv
+    - output/shap/tables/high_correlations_children.csv
     - output/shap/subgroups/*_importance.csv
 
-  High-Risk Cases (for sampling qualitative interviews):
+  🔑 HIGH-PRIORITY: Interview Case Files (WITH HOUSEHOLD NUMBERS):
     - output/shap/high_risk_cases/women_false_negatives.csv
+    - Sample content:
+  Unique_Household_Number  Actual_MH_Condition  Predicted_Risk  Predicted_Binary  SHAP_Total_Contribution  dv_12months  dv_6months  dv_3months  dv_physical  dv_emotional  dv_sexual  dv_economic  dv_frequency  perp_intimate_partner  perp_parent  perp_inlaw  perp_other_family  perp_other  sought_help  help_barrier_stigma  help_barrier_fear  help_barrier_no_access  Age  Household Size  duration_stay_months      Case_Type  High_Risk_Flag
+             C20X-A03-41A                  1.0        0.176396                 0                -0.322652            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   40               5                     7 False Negative               0
+             C20X-A19-76A                  1.0        0.443079                 0                -0.055969            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   29               5                     8 False Negative               0
+             C20x-A03-59A                  1.0        0.472589                 0                -0.026459            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   40               7                     8 False Negative               0
+             C20X-A23-20A                  1.0        0.437903                 0                -0.061145            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   34               5                     8 False Negative               0
+             C20X-A23-20A                  1.0        0.424994                 0                -0.074054            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   35               5                     8 False Negative               0
+             C20X-A22-38A                  1.0        0.388899                 0                -0.110149            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   36               9                     7 False Negative               0
+             C20X-A22-97A                  1.0        0.437903                 0                -0.061145            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   34               5                     8 False Negative               0
+             C20X-A22-22A                  1.0        0.372399                 0                -0.126649            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   30               7                     7 False Negative               0
+             C20X-A22-88A                  1.0        0.371234                 0                -0.127814            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   36               8                     7 False Negative               0
+             C20X-A21-73A                  1.0        0.364243                 0                -0.134805            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   40               5                     9 False Negative               0
+             C20X-A21-65A                  1.0        0.456566                 0                -0.042482            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   38               7                     9 False Negative               0
+             C20X-A21-40A                  1.0        0.351161                 0                -0.147887            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   39               6                     9 False Negative               0
+             C20X-A22-72A                  1.0        0.398817                 0                -0.100231            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   32               8                     7 False Negative               0
+             C20X-A22-63A                  1.0        0.441358                 0                -0.057690            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   33               5                     8 False Negative               0
+C20X-A22-55A C20X-A22-55A                  1.0        0.274597                 0                -0.224451            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   31               6                     7 False Negative               0
+             C20X-A19-85A                  1.0        0.468864                 0                -0.030184            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   37               7                     8 False Negative               0
+             C20X-A19-68A                  1.0        0.426869                 0                -0.072179            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   30               3                     8 False Negative               0
+            CX20X-A01-A60                  1.0        0.412626                 0                -0.086422            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   36               5                     9 False Negative               0
+             C20X-A16-72A                  1.0        0.408407                 0                -0.090641            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   35               3                     8 False Negative               0
+             C20X-A16-22A                  1.0        0.458162                 0                -0.040886            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   57               5                     8 False Negative               0
     - output/shap/high_risk_cases/women_high_risk_cases.csv
+    - Sample content:
+Unique_Household_Number  Actual_MH_Condition  Predicted_Risk  Predicted_Binary  SHAP_Total_Contribution  dv_12months  dv_6months  dv_3months  dv_physical  dv_emotional  dv_sexual  dv_economic  dv_frequency  perp_intimate_partner  perp_parent  perp_inlaw  perp_other_family  perp_other  sought_help  help_barrier_stigma  help_barrier_fear  help_barrier_no_access  Age  Household Size  duration_stay_months     Case_Type  High_Risk_Flag
+           C20X-A18-11A                  1.0        0.933916                 1                 0.434868            1           1           1            1             1          1            1             3                      1            0           1                  1           1            1                    0                  0                       0   48               7                     8 True Positive               1
+           C20X-A19-51A                  1.0        0.925067                 1                 0.426019            1           1           1            1             1          1            1             4                      1            0           1                  1           1            1                    0                  0                       0   51               8                     9 True Positive               1
+           C20X-A20-41A                  1.0        0.924349                 1                 0.425301            1           1           1            1             0          0            1             3                      0            0           0                  1           1            1                    0                  0                       0   51               7                     8 True Positive               1
+           C20X-A22-13A                  1.0        0.921747                 1                 0.422699            1           1           1            1             1          1            1             3                      1            0           0                  1           1            1                    0                  0                       0   34               9                     7 True Positive               1
+           C20X-A20-08A                  1.0        0.921467                 1                 0.422419            1           1           1            1             1          1            1             4                      0            0           0                  1           1            1                    0                  0                       0   45               8                     8 True Positive               1
+          C20X-A16-105A                  1.0        0.916197                 1                 0.417149            1           1           1            1             1          1            1             4                      1            1           1                  1           0            1                    0                  0                       0   53               8                     8 True Positive               1
+           C20X-A09-57A                  1.0        0.914476                 1                 0.415428            1           1           1            1             1          0            0             4                      1            0           1                  0           1            1                    0                  0                       0   56               9                     8 True Positive               1
+           C20X-A18-69A                  1.0        0.910022                 1                 0.410974            1           1           1            1             1          0            1             3                      0            1           0                  0           1            1                    0                  0                       0   46               7                     8 True Positive               1
+          C20X-A15-107A                  1.0        0.903423                 1                 0.404375            1           1           1            1             1          1            1             4                      1            0           1                  1           1            1                    0                  0                       0   39               2                     8 True Positive               1
+           C20X-A18-44A                  1.0        0.903259                 1                 0.404211            1           1           1            1             0          0            1             3                      1            0           1                  1           0            1                    0                  0                       0   40               8                     8 True Positive               1
+           C20X-A18-36A                  1.0        0.902117                 1                 0.403069            1           1           1            1             1          0            0             3                      0            1           1                  0           1            1                    0                  0                       0   55               9                    15 True Positive               1
+           C20X-A03-49A                  1.0        0.899855                 1                 0.400807            1           1           1            1             1          0            1             3                      0            0           0                  1           1            1                    0                  0                       0   44               3                     8 True Positive               1
+           C20X-A20-83A                  1.0        0.899172                 1                 0.400124            1           1           1            1             1          0            1             2                      1            0           0                  1           0            1                    0                  0                       0   41               9                     8 True Positive               1
+           C20X-A16-30A                  1.0        0.898962                 1                 0.399914            1           1           1            1             1          0            1             3                      1            0           1                  0           1            1                    0                  0                       0   49               5                     8 True Positive               1
+           C20X-A02-34A                  1.0        0.891173                 1                 0.392125            1           1           1            1             1          0            1             2                      1            0           1                  0           0            1                    0                  0                       0   42               8                     7 True Positive               1
+           C20X-A16-38A                  1.0        0.890612                 1                 0.391564            1           1           1            1             1          1            1             4                      0            0           0                  1           1            1                    0                  0                       0   38               4                     8 True Positive               1
+          C20X-A17-104A                  1.0        0.885439                 1                 0.386391            1           1           1            1             1          1            1             4                      1            0           1                  1           1            1                    0                  0                       0   34               5                     8 True Positive               1
+           C20X-A02-51A                  1.0        0.882326                 1                 0.383278            1           1           1            1             1          0            1             2                      1            0           0                  0           0            1                    0                  0                       0   40              11                     6 True Positive               1
+           C20X-A04-05A                  1.0        0.875401                 1                 0.376353            1           1           1            1             1          0            1             2                      1            0           1                  0           0            1                    0                  0                       0   45               8                     7 True Positive               1
+          C20X-A18-103A                  1.0        0.874467                 1                 0.375419            1           1           1            1             1          0            1             3                      1            1           1                  1           0            1                    0                  0                       0   41               5                     8 True Positive               1
     - output/shap/high_risk_cases/women_false_positives.csv
+    - Sample content:
+Unique_Household_Number  Actual_MH_Condition  Predicted_Risk  Predicted_Binary  SHAP_Total_Contribution  dv_12months  dv_6months  dv_3months  dv_physical  dv_emotional  dv_sexual  dv_economic  dv_frequency  perp_intimate_partner  perp_parent  perp_inlaw  perp_other_family  perp_other  sought_help  help_barrier_stigma  help_barrier_fear  help_barrier_no_access  Age  Household Size  duration_stay_months      Case_Type  High_Risk_Flag
+           C20X-A05-11A                  0.0        0.902846                 1                 0.403798            1           1           1            1             1          0            1             2                      1            0           0                  0           0            1                    0                  0                       0   42              11                     8 False Positive               1
+           C20X-A04-02A                  0.0        0.871987                 1                 0.372939            1           1           1            1             1          0            1             2                      1            0           1                  0           0            1                    0                  0                       0   40               7                     7 False Positive               1
+           C20X-A03-81A                  0.0        0.736192                 1                 0.237144            1           1           0            1             1          0            1             2                      0            0           1                  0           0            1                    0                  0                       0   45               7                     8 False Positive               0
+          CX20X-A07-18A                  0.0        0.660874                 1                 0.161826            1           1           1            0             1          0            1             2                      1            0           1                  0           0            0                    1                  1                       1   36               5                     9 False Positive               0
+          CX20X-A01-77A                  0.0        0.650324                 1                 0.151276            1           1           0            1             1          0            0             2                      0            0           1                  1           0            1                    0                  0                       0   36               4                     9 False Positive               0
+           C20X-A03-53A                  0.0        0.642931                 1                 0.143883            1           1           0            1             1          0            0             1                      1            0           0                  0           0            1                    0                  0                       0   50               6                     9 False Positive               0
+         CX20X-A01-102A                  0.0        0.628961                 1                 0.129913            1           0           1            1             1          0            1             2                      1            0           1                  1           0            1                    0                  0                       0   46               5                     9 False Positive               0
+           C20x-A07-10A                  0.0        0.617827                 1                 0.118779            1           1           1            0             1          0            1             1                      0            0           0                  0           1            1                    0                  0                       0   36               4                     7 False Positive               0
+           C20x-A03-61A                  0.0        0.616040                 1                 0.116992            1           0           0            0             1          0            1             2                      0            0           0                  1           0            1                    0                  0                       0   55               8                     8 False Positive               0
+           C20X-A06-37A                  0.0        0.587871                 1                 0.088823            1           1           0            0             1          0            0             2                      1            0           0                  0           0            1                    0                  0                       0   34               6                     8 False Positive               0
+           C20X-A12-61A                  0.0        0.586556                 1                 0.087508            1           0           1            1             1          0            1             1                      1            0           0                  1           0            1                    0                  0                       0   38               8                     9 False Positive               0
+           C20x-A03-63A                  0.0        0.572647                 1                 0.073599            1           1           0            0             1          0            0             2                      1            0           0                  0           0            0                    0                  0                       0   40               6                     6 False Positive               0
+           C20x-A03-65A                  0.0        0.545196                 1                 0.046148            1           1           0            0             1          0            1             1                      0            0           0                  1           1            1                    0                  0                       0   36               5                     6 False Positive               0
+           C20X-A01-44A                  0.0        0.535315                 1                 0.036267            1           0           1            1             1          0            0             1                      1            0           0                  0           0            0                    1                  1                       0   37               9                     9 False Positive               0
+           C20x-A03-66A                  0.0        0.532606                 1                 0.033558            1           0           0            0             1          0            0             1                      0            0           0                  1           0            1                    0                  0                       0   55               8                     8 False Positive               0
+            C20X-A0563A                  0.0        0.518260                 1                 0.019212            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   38              10                     8 False Positive               0
+           C20X-A03-51A                  0.0        0.513303                 1                 0.014255            1           1           1            1             0          0            0             1                      1            0           0                  0           0            0                    0                  0                       0   39               6                     6 False Positive               0
+           C20x-A12-36A                  0.0        0.510511                 1                 0.011463            1           1           0            1             0          0            0             1                      1            0           0                  0           0            1                    0                  0                       0   30               5                     6 False Positive               0
+          C20X-A20-100A                  0.0        0.502205                 1                 0.003157            1           0           1            1             1          0            1             1                      1            0           0                  1           0            0                    1                  0                       0   39               6                     9 False Positive               0
     - output/shap/high_risk_cases/children_false_negatives.csv
+    - Sample content:
+Unique_Household_Number  Actual_MH_Condition  Predicted_Risk  Predicted_Binary  SHAP_Total_Contribution  dv_12months  dv_6months  dv_3months  dv_physical  dv_emotional  dv_sexual  dv_economic  dv_frequency  perp_intimate_partner  perp_parent  perp_inlaw  perp_other_family  perp_other  sought_help  help_barrier_stigma  help_barrier_fear  help_barrier_no_access  Age  gender_numeric      Case_Type  High_Risk_Flag
+              S3B2 HH70                  1.0        0.498482                 0                -0.000449            1           1           1            1             0          0            0             2                      0            1           0                  0           0            0                    0                  0                       0   13               0 False Negative               0
+           C20X-A19-68A                  1.0        0.409447                 0                -0.089484            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   13               1 False Negative               0
+          C20X-A19-101A                  1.0        0.423076                 0                -0.075855            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   17               1 False Negative               0
+          C20X-A19-109A                  1.0        0.409447                 0                -0.089484            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   13               1 False Negative               0
+           C20X-A20-08A                  1.0        0.242530                 0                -0.256401            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   10               0 False Negative               0
+           C20X-A20-16A                  1.0        0.423076                 0                -0.075855            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   17               1 False Negative               0
+           C20X-A20-33A                  1.0        0.363126                 0                -0.135805            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   16               0 False Negative               0
+           C20X-A20-50A                  1.0        0.357128                 0                -0.141803            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   13               0 False Negative               0
+           C20X-A20-83A                  1.0        0.423076                 0                -0.075855            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   17               1 False Negative               0
+           C20X-A22-55A                  1.0        0.357128                 0                -0.141803            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   13               0 False Negative               0
+           C20X-A22-72A                  1.0        0.357128                 0                -0.141803            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   13               0 False Negative               0
+           C20X-A22-80A                  1.0        0.295170                 0                -0.203760            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   16               1 False Negative               0
+           C20X-A22-13A                  1.0        0.470712                 0                -0.028219            1           0           0            1             0          1            0             1                      0            0           1                  0           1            1                    0                  0                       0   10               0 False Negative               0
+           C20X-A22-88A                  1.0        0.423076                 0                -0.075855            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   17               1 False Negative               0
+           C20X-A22-22A                  1.0        0.357128                 0                -0.141803            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   13               0 False Negative               0
+           C20X-A22-97A                  1.0        0.362594                 0                -0.136336            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   15               0 False Negative               0
+          C20X-A22-105A                  1.0        0.318524                 0                -0.180407            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   14               0 False Negative               0
+           C20X-A22-30A                  1.0        0.319540                 0                -0.179391            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   14               1 False Negative               0
+           C20X-A21-48A                  1.0        0.362594                 0                -0.136336            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   15               0 False Negative               0
+           C20X-A23-12A                  1.0        0.357128                 0                -0.141803            0           0           0            0             0          0            0             0                      0            0           0                  0           0            0                    0                  0                       0   13               0 False Negative               0
     - output/shap/high_risk_cases/children_high_risk_cases.csv
+    - Sample content:
+Unique_Household_Number  Actual_MH_Condition  Predicted_Risk  Predicted_Binary  SHAP_Total_Contribution  dv_12months  dv_6months  dv_3months  dv_physical  dv_emotional  dv_sexual  dv_economic  dv_frequency  perp_intimate_partner  perp_parent  perp_inlaw  perp_other_family  perp_other  sought_help  help_barrier_stigma  help_barrier_fear  help_barrier_no_access  Age  gender_numeric     Case_Type  High_Risk_Flag
+           C20X-A04-98A                  1.0        0.870922                 1                 0.371991            1           1           1            1             1          0            1             1                      0            1           0                  0           0            1                    0                  0                       0   15               0 True Positive               1
+          C20X- A03-52A                  1.0        0.870922                 1                 0.371991            1           1           1            1             1          0            1             1                      0            1           0                  0           0            1                    0                  0                       0   15               0 True Positive               1
+           C20X-A04-48A                  1.0        0.862854                 1                 0.363923            1           1           1            1             1          0            1             1                      0            1           0                  0           0            1                    0                  0                       0   15               1 True Positive               1
+           C20X-A01-44A                  1.0        0.862222                 1                 0.363291            1           1           1            1             1          0            1             1                      0            1           0                  0           0            1                    0                  0                       0   14               1 True Positive               1
+           C20X-A04-13A                  1.0        0.857755                 1                 0.358824            1           1           1            1             1          0            1             1                      0            1           0                  0           0            1                    0                  0                       0   17               1 True Positive               1
+           C20X-A04-56A                  1.0        0.857755                 1                 0.358824            1           1           1            1             1          0            1             1                      0            1           0                  0           0            1                    0                  0                       0   17               1 True Positive               1
+           C20X-A04-21A                  1.0        0.851235                 1                 0.352304            1           1           1            1             1          0            1             1                      0            1           0                  0           0            1                    0                  0                       0   16               1 True Positive               1
+           C20X-A04-64A                  1.0        0.838820                 1                 0.339889            1           1           1            1             1          0            1             1                      0            1           0                  0           0            1                    0                  0                       0   13               1 True Positive               1
+           C20X-A04-06A                  1.0        0.838502                 1                 0.339572            1           1           1            1             1          0            1             1                      0            1           0                  1           0            1                    0                  0                       0   15               1 True Positive               1
+           C20X-A04-73A                  1.0        0.838382                 1                 0.339451            1           1           1            1             1          0            1             1                      0            1           0                  1           0            1                    0                  0                       0   14               1 True Positive               1
+           C20X-A04-55A                  1.0        0.836328                 1                 0.337397            1           1           0            1             1          0            1             1                      0            1           0                  0           0            1                    0                  0                       0   14               0 True Positive               1
+           C20X-A09-24A                  1.0        0.827664                 1                 0.328734            1           1           0            1             1          0            1             1                      0            1           0                  0           0            1                    0                  0                       0   14               1 True Positive               1
+           C20X-A04-46A                  1.0        0.826453                 1                 0.327522            1           1           0            1             1          0            1             1                      0            1           0                  0           0            1                    0                  0                       0   16               0 True Positive               1
+           C20X-A04-90A                  1.0        0.826453                 1                 0.327522            1           1           0            1             1          0            1             1                      0            1           0                  0           0            1                    0                  0                       0   16               0 True Positive               1
+          C20X-A04-106A                  1.0        0.826453                 1                 0.327522            1           1           0            1             1          0            1             1                      0            1           0                  0           0            1                    0                  0                       0   16               0 True Positive               1
+           C20X-A03-82A                  1.0        0.826118                 1                 0.327187            1           1           1            1             1          0            1             1                      0            1           0                  1           0            1                    0                  0                       0   16               1 True Positive               1
+           C20X-A11-71A                  1.0        0.821403                 1                 0.322472            1           1           1            1             1          0            1             1                      0            1           0                  1           0            1                    0                  0                       0   13               0 True Positive               1
+           C20X-A04-38A                  1.0        0.819045                 1                 0.320115            1           1           0            1             1          0            1             1                      0            1           0                  0           0            1                    0                  0                       0   13               0 True Positive               1
+           C20X-A04-81A                  1.0        0.819045                 1                 0.320115            1           1           0            1             1          0            1             1                      0            1           0                  0           0            1                    0                  0                       0   13               0 True Positive               1
+           C20X-A09-49A                  1.0        0.815131                 1                 0.316200            1           1           0            1             1          0            1             1                      0            1           0                  0           0            1                    0                  0                       0   16               1 True Positive               1
     - output/shap/high_risk_cases/children_false_positives.csv
+    - Sample content:
+Unique_Household_Number  Actual_MH_Condition  Predicted_Risk  Predicted_Binary  SHAP_Total_Contribution  dv_12months  dv_6months  dv_3months  dv_physical  dv_emotional  dv_sexual  dv_economic  dv_frequency  perp_intimate_partner  perp_parent  perp_inlaw  perp_other_family  perp_other  sought_help  help_barrier_stigma  help_barrier_fear  help_barrier_no_access  Age  gender_numeric      Case_Type  High_Risk_Flag
+          CX20X-A01-A69                  0.0        0.739991                 1                 0.241060            1           1           1            1             1          0            1             2                      0            0           1                  1           1            1                    0                  0                       0   17               1 False Positive               0
+          CX20X-A07-85A                  0.0        0.725164                 1                 0.226233            1           1           1            1             1          0            1             2                      0            0           0                  1           1            1                    0                  0                       0   16               1 False Positive               0
+           C20X-A02-92A                  0.0        0.722826                 1                 0.223895            1           1           0            1             0          0            1             1                      0            1           0                  0           0            1                    0                  0                       0   13               0 False Positive               0
+           C20X-A03-77A                  0.0        0.716579                 1                 0.217648            1           1           1            0             1          0            1             2                      0            1           0                  1           1            0                    1                  0                       0   15               1 False Positive               0
+           C20X-A04-05A                  0.0        0.711964                 1                 0.213033            1           1           0            1             1          0            0             2                      0            1           0                  0           0            1                    0                  0                       0   15               0 False Positive               0
+          CX20X-A01-94A                  0.0        0.686704                 1                 0.187773            1           0           1            0             1          0            1             2                      1            0           1                  1           0            0                    1                  0                       0   16               0 False Positive               0
+          CX20X-A07-A18                  0.0        0.663532                 1                 0.164601            1           1           1            1             1          0            1             2                      0            1           0                  1           0            0                    1                  0                       1   13               1 False Positive               0
+          C20X-A20-100A                  0.0        0.625041                 1                 0.126110            1           1           1            1             0          0            1             2                      0            1           0                  1           0            0                    1                  0                       0   13               1 False Positive               0
+           C20X-A06-62A                  0.0        0.616121                 1                 0.117190            1           1           1            1             0          0            1             2                      0            1           0                  0           0            1                    0                  0                       0   10               0 False Positive               0
+          CX20X-A07-77A                  0.0        0.611027                 1                 0.112096            1           0           1            0             1          0            0             1                      0            1           0                  0           0            0                    1                  0                       0   14               1 False Positive               0
+           C20X-A03-75A                  0.0        0.601772                 1                 0.102841            1           1           1            1             0          0            1             2                      0            1           0                  1           1            0                    1                  1                       1   13               1 False Positive               0
+           C20X-A06-45A                  0.0        0.597548                 1                 0.098617            1           0           0            0             1          0            0             1                      0            0           0                  0           1            1                    0                  0                       0   15               1 False Positive               0
+           C20X-A03-83A                  0.0        0.594323                 1                 0.095392            1           1           1            0             1          0            0             2                      0            1           0                  0           1            0                    0                  0                       0   13               0 False Positive               0
+           C20x-A03-66A                  0.0        0.591748                 1                 0.092817            1           0           0            1             1          0            0             1                      0            0           0                  1           0            1                    0                  0                       0   16               1 False Positive               0
+           C20X-A04-02A                  0.0        0.590520                 1                 0.091589            1           0           0            1             1          0            0             1                      1            0           0                  1           1            1                    0                  0                       0   16               1 False Positive               0
+           C20x-A03-64A                  0.0        0.588196                 1                 0.089265            1           1           1            0             1          0            0             1                      0            0           0                  0           1            1                    0                  0                       0   10               1 False Positive               0
+           C20X-A20-41A                  0.0        0.577007                 1                 0.078077            1           0           0            1             0          0            0             1                      0            1           0                  0           0            1                    0                  0                       0   17               1 False Positive               0
+          CX20X-A01-77A                  0.0        0.561050                 1                 0.062120            1           1           1            1             1          0            0             4                      0            1           0                  1           0            0                    1                  0                       1   12               0 False Positive               0
+           C20x-A03-68A                  0.0        0.553568                 1                 0.054637            1           1           0            1             1          0            0             2                      0            0           0                  0           1            0                    0                  0                       0   16               1 False Positive               0
+          CX20X-A01-86A                  0.0        0.541117                 1                 0.042186            1           1           0            1             1          0            0             1                      0            1           0                  1           0            0                    1                  0                       1   15               0 False Positive               0
+    → Each file contains 'Unique_Household_Number' column
+    → Use this column to locate and re-contact participants for interviews
 
   Field Guides:
     - output/shap/FIELD_GUIDE_WOMEN.txt
     - output/shap/FIELD_GUIDE_CHILDREN.txt
+    → Includes household tracking guidance for interview selection
+
+✅ CRITICAL FOR WAVE 2:
+  → Household numbers preserved in ALL high-risk case files
+  → Field team can now identify and re-contact specific participants
+  → Priority: Interview false negatives first (understand what model missed)
+
+================================================================================
+Processing completed: 2025-11-13 10:11:07
+================================================================================

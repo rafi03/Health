@@ -1,0 +1,226 @@
+================================================================================
+ROHINGYA REFUGEE MENTAL HEALTH PREDICTION - DAY 1
+Complete Re-Analysis with Base Features ONLY
+================================================================================
+Processing started: 2025-11-21 09:51:55
+
+
+[STEP 1] Loading cleaned Wave 1 datasets...
+Note: Starting fresh from cleaned data, will create ONLY base features
+✓ Women dataset loaded: 300 rows, 100 columns
+✓ Children dataset loaded: 309 rows, 100 columns
+
+[STEP 2] Creating BASE temporal features (NO recency score)...
+✓ Base temporal features created:
+  - dv_12months (binary)
+  - dv_6months (binary)
+  - dv_3months (binary)
+
+Women DV temporal prevalence:
+  12 months: 208 (69.3%)
+  6 months:  156 (52.0%)
+  3 months:  123 (41.0%)
+
+Children DV temporal prevalence:
+  12 months: 183 (59.2%)
+  6 months:  123 (39.8%)
+  3 months:  98 (31.7%)
+
+[STEP 3] Creating BASE DV type features (NO type count)...
+✓ Base DV type features created:
+  - dv_physical (binary)
+  - dv_emotional (binary)
+  - dv_sexual (binary)
+  - dv_economic (binary)
+
+Women DV types:
+  Physical:  163 (54.3%)
+  Emotional: 158 (52.7%)
+  Sexual:    27 (9.0%)
+  Economic:  124 (41.3%)
+
+Children DV types:
+  Physical:  150 (48.5%)
+  Emotional: 109 (35.3%)
+  Sexual:    7 (2.3%)
+  Economic:  82 (26.5%)
+
+[STEP 4] Creating BASE frequency feature...
+✓ Base frequency feature created:
+  - dv_frequency (ordinal 0-4)
+
+Women frequency distribution:
+dv_frequency
+0    92
+1    84
+2    83
+3    29
+4    12
+Name: count, dtype: int64
+Mean: 1.28
+
+Children frequency distribution:
+dv_frequency
+0    126
+1     97
+2     67
+3     14
+4      5
+Name: count, dtype: int64
+Mean: 0.95
+
+[STEP 5] Creating BASE perpetrator features...
+✓ Base perpetrator features created:
+  - perp_intimate_partner (binary)
+  - perp_parent (binary)
+  - perp_inlaw (binary)
+  - perp_other_family (binary)
+  - perp_other (binary)
+
+Women perpetrator types:
+  Intimate partner: 145 (48.3%)
+  Parent:           18 (6.0%)
+  In-law:           54 (18.0%)
+  Other family:     0 (0.0%)
+  Other:            54 (18.0%)
+
+Children perpetrator types:
+  Intimate partner: 19 (6.1%)
+  Parent:           144 (46.6%)
+  In-law:           5 (1.6%)
+  Other family:     0 (0.0%)
+  Other:            87 (28.2%)
+
+[STEP 6] Creating BASE help-seeking features...
+✓ Base help-seeking features created:
+  - sought_help (binary)
+  - help_barrier_stigma (binary)
+  - help_barrier_fear (binary)
+  - help_barrier_no_access (binary)
+
+Women help-seeking:
+  Sought help:       162 (54.0%)
+  Barrier - Stigma:  29 (9.7%)
+  Barrier - Fear:    17 (5.7%)
+  Barrier - Access:  0 (0.0%)
+
+Children help-seeking:
+  Sought help:       88 (28.5%)
+  Barrier - Stigma:  42 (13.6%)
+  Barrier - Fear:    11 (3.6%)
+  Barrier - Access:  0 (0.0%)
+
+[STEP 7] Adding demographic features...
+✓ Demographic features added:
+  Women: Age, Household Size, duration_stay_months
+  Children: Age, gender_numeric
+
+[STEP 8] Creating ML-ready datasets...
+✓ ML-ready datasets created:
+  Women features: 20 (20 as per work plan)
+  Children features: 19 (19 as per work plan)
+  Outcomes: 4
+
+✓ Feature count validation PASSED
+  Women: 20 features ✓
+  Children: 19 features ✓
+
+[CHECKING] Missing values in features...
+  Women: 0 missing values
+  Children: 0 missing values
+✓ No missing values - datasets are clean
+
+[STEP 9] Saving datasets...
+✓ Datasets saved:
+  1. output/women_wave1_FINAL.csv
+  2. output/children_wave1_FINAL.csv
+  3. output/women_wave1_ml_ready.csv
+  4. output/children_wave1_ml_ready.csv
+
+[STEP 10] Creating feature dictionary...
+✓ Feature dictionary saved: output/feature_dictionary_base_only.csv
+  Total features documented: 25
+
+[STEP 11] Generating descriptive statistics...
+✓ Descriptive statistics saved
+
+[SUMMARY] Mental Health Prevalence:
+
+Women (n=300):
+  Any MH Condition: 231.0 (77.0%)
+  Depression:       170.0 (56.7%)
+  Anxiety:          139.0 (46.3%)
+  PTSD:             167.0 (55.7%)
+
+Children (n=309):
+  Any MH Condition: 185.0 (59.9%)
+  Depression:       136.0 (44.0%)
+  Anxiety:          128.0 (41.4%)
+  PTSD:             127.0 (41.1%)
+
+[STEP 12] Creating visualizations...
+✓ Figure 1 saved: figure1_dv_types_prevalence.png
+✓ Figure 2 saved: figure2_mental_health_prevalence.png
+✓ Figure 3 saved: figure3_dv_frequency_distribution.png
+
+================================================================================
+DAY 1 COMPLETE - BASE FEATURES ONLY ANALYSIS
+================================================================================
+
+✓ Datasets processed:
+  - Women:   300 participants
+  - Children: 309 participants
+
+✓ Base features created (NO composites, NO interactions):
+  Women:   20 features
+  Children: 19 features
+
+✓ Feature categories:
+  • Temporal (3): dv_12months, dv_6months, dv_3months
+  • Type (4): dv_physical, dv_emotional, dv_sexual, dv_economic
+  • Frequency (1): dv_frequency (0-4 ordinal)
+  • Perpetrators (5): intimate_partner, parent, inlaw, other_family, other
+  • Help-seeking (4): sought_help + 3 barrier types
+  • Demographics (3 women / 2 children)
+
+✓ Features REMOVED per work plan:
+  ✗ dv_recency_score (composite)
+  ✗ dv_severity_score (composite)
+  ✗ dv_type_count (composite)
+  ✗ high_risk_dv (derived)
+  ✗ chronic_dv (derived)
+  ✗ sexual_violence_x_frequency (interaction)
+  ✗ physical_violence_x_parent (interaction)
+  ✗ emotional_dv_x_chronic (interaction)
+
+✓ Files created:
+  1. women_wave1_FINAL.csv
+  2. children_wave1_FINAL.csv
+  3. women_wave1_ml_ready.csv
+  4. children_wave1_ml_ready.csv
+  5. feature_dictionary_base_only.csv
+  6. women_descriptive_stats.csv
+  7. children_descriptive_stats.csv
+  8. output/figures/figure1_dv_types_prevalence.png
+  9. output/figures/figure2_mental_health_prevalence.png
+  10. output/figures/figure3_dv_frequency_distribution.png
+
+✓ Validation checks:
+  - Women features: 20 (expected 20) ✓
+  - Children features: 19 (expected 19) ✓
+  - Women feature missing values: 0
+  - Children feature missing values: 0
+  - Women any_mh_condition: 77.0% (expected ~77%)
+  - Children any_mh_condition: 59.9% (expected ~60%)
+
+✓ Ready for Day 2:
+  → Multicollinearity assessment with base features only
+  → Expected: ALL features should have VIF < 10
+  → No composite features to cause VIF = ∞
+
+================================================================================
+Processing completed: 2025-11-21 09:51:55
+================================================================================
+
+✓ SUCCESS: Day 1 complete re-analysis finished!
+  Next step: Run Day 2 multicollinearity assessment

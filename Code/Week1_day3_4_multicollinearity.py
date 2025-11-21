@@ -58,8 +58,8 @@ print(f"✓ Women dataset loaded: {women_df.shape[0]} rows, {women_df.shape[1]} 
 print(f"✓ Children dataset loaded: {children_df.shape[0]} rows, {children_df.shape[1]} columns")
 
 # Separate predictors from outcome
-women_predictors = women_df.drop(columns=['any_mh_condition'])
-children_predictors = children_df.drop(columns=['any_mh_condition'])
+women_predictors = women_df.drop(columns=['any_mh_condition', 'Unique Household Number'])
+children_predictors = children_df.drop(columns=['any_mh_condition', 'Unique Household Number'])
 
 print(f"\nWomen predictors: {women_predictors.shape[1]} features")
 print(f"Children predictors: {children_predictors.shape[1]} features")
@@ -89,12 +89,15 @@ print(f"✓ Children correlation matrix: {children_corr.shape[0]}×{children_cor
 
 # Save correlation matrices
 women_corr.to_csv('output/multicollinearity/correlation_matrix_women.csv')
+
 children_corr.to_csv('output/multicollinearity/correlation_matrix_children.csv')
+
 
 print("\n✓ Correlation matrices saved:")
 print("  - output/multicollinearity/correlation_matrix_women.csv")
+print(women_corr)
 print("  - output/multicollinearity/correlation_matrix_children.csv")
-
+print(children_corr)
 # ============================================================================
 # PART 3: IDENTIFY HIGH CORRELATIONS
 # ============================================================================
@@ -296,9 +299,13 @@ children_vif.to_csv('output/multicollinearity/vif_table_children.csv', index=Fal
 
 print("\n✓ VIF tables saved:")
 print("  - output/multicollinearity/vif_table_women_all_features.csv (with composites, shows ∞)")
+print(women_vif_all)
 print("  - output/multicollinearity/vif_table_children_all_features.csv (with composites, shows ∞)")
+print(children_vif_all)
 print("  - output/multicollinearity/vif_table_women.csv (base features only, no ∞)")
+print(women_vif)
 print("  - output/multicollinearity/vif_table_children.csv (base features only, no ∞)")
+print(children_vif)
 
 # VIF summary statistics (on base features)
 print("\n" + "="*80)
@@ -700,10 +707,12 @@ print("\nCreating final ML-ready datasets...")
 # Women
 women_ml_clean = women_base.copy()
 women_ml_clean['any_mh_condition'] = women_df['any_mh_condition']
+women_ml_clean['Unique Household Number'] = women_df['Unique Household Number']
 
 # Children  
 children_ml_clean = children_base.copy()
 children_ml_clean['any_mh_condition'] = children_df['any_mh_condition']
+children_ml_clean['Unique Household Number'] = children_df['Unique Household Number']
 
 # Reorder columns (outcome last)
 outcome_col = 'any_mh_condition'

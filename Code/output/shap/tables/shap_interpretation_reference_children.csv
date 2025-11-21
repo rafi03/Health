@@ -1,0 +1,20 @@
+Rank,Feature,Mean_Abs_SHAP,Has_High_Correlation,Max_Correlation,Correlated_With,Interpretation,Interview_Guidance
+1,sought_help,0.04367691903358815,False,,,,✓ Stable importance - interpret as independent effect
+2,dv_emotional,0.042351137828101855,False,,,,✓ Stable importance - interpret as independent effect
+3,dv_economic,0.04098065891881719,False,,,,✓ Stable importance - interpret as independent effect
+4,Age,0.039394991042683646,False,,,,✓ Stable importance - interpret as independent effect
+5,dv_12months,0.02014723489664705,True,0.9017384773121924,dv_physical (r=0.81); dv_frequency (r=0.90); perp_parent (r=0.78),VERY HIGH correlation - SHAP importance likely distributed arbitrarily. Interpret as COMBINED effect.,⚠️  CHECK CORRELATED FEATURES: dv_physical (r=0.81); dv_frequency (r=0.90); perp_parent (r=0.78)
+6,dv_frequency,0.019638714240810068,True,0.9017384773121924,dv_12months (r=0.90),VERY HIGH correlation - SHAP importance likely distributed arbitrarily. Interpret as COMBINED effect.,⚠️  CHECK CORRELATED FEATURES: dv_12months (r=0.90)
+7,dv_3months,0.01873155672921503,False,,,,✓ Stable importance - interpret as independent effect
+8,dv_6months,0.011461103049427475,False,,,,✓ Stable importance - interpret as independent effect
+9,help_barrier_stigma,0.008534886598599255,False,,,,✓ Stable importance - interpret as independent effect
+10,perp_parent,0.007218175319843355,True,0.7751736500806988,dv_12months (r=0.78),HIGH correlation - SHAP may favor one feature. Check if correlated features also present in case.,⚠️  CHECK CORRELATED FEATURES: dv_12months (r=0.78)
+11,gender_numeric,0.006717173398327496,False,,,,✓ Stable importance - interpret as independent effect
+12,help_barrier_no_access,0.0035091178498646612,False,,,,✓ Stable importance - interpret as independent effect
+13,dv_physical,0.0029291729537068998,True,0.805947579036413,dv_12months (r=0.81),HIGH correlation - SHAP may favor one feature. Check if correlated features also present in case.,⚠️  CHECK CORRELATED FEATURES: dv_12months (r=0.81)
+14,perp_other_family,0.0020259389596379777,False,,,,✓ Stable importance - interpret as independent effect
+15,perp_other,0.0011494555555027724,False,,,,✓ Stable importance - interpret as independent effect
+16,perp_intimate_partner,0.0005304558380356546,False,,,,✓ Stable importance - interpret as independent effect
+17,perp_inlaw,0.0,False,,,,✓ Stable importance - interpret as independent effect
+18,dv_sexual,0.0,False,,,,✓ Stable importance - interpret as independent effect
+19,help_barrier_fear,0.0,False,,,,✓ Stable importance - interpret as independent effect

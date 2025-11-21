@@ -1,0 +1,9 @@
+Rank,Household_Number,Block_Location,Child_Age,Focus_Area,Parent_Perpetrator,Sought_Help
+1,C20X-A20-08A,Block A20,10,Young child needs,False,False
+2,C20X-A18-61A,Block A18,15,Mid-teen issues,False,False
+3,C20X-A16-05A,Block A16,15,Mid-teen issues,False,False
+4,C20X-A03-82A,Block A03,12,Pre-teen changes,False,False
+5,C20X-A19-76A,Block A19,12,Pre-teen changes,False,False
+6,C20X-A22-80A,Block A22,16,Mid-teen issues,False,False
+7,C20X-A06-87A,Block A06,11,Pre-teen changes,True,False
+8,C20X-A03-83A,Block A03,14,Early adolescence,False,False

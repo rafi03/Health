@@ -1,0 +1,6 @@
+Rank,Household_Number,Block_Location,Age,Violence_Types,Frequency,Sought_Help,Focus_Area
+1,C20X-A18-11A,Block A18,48,Physical + Emotional + Sexual + Economic,Often (6-10 times),True,Sexual violence survivor
+2,C20X-A19-51A,Block A19,51,Physical + Emotional + Sexual + Economic,Very often (>10 times),True,Sexual violence survivor
+3,C20X-A22-13A,Block A22,34,Physical + Emotional + Sexual + Economic,Often (6-10 times),True,Sexual violence survivor
+4,C20X-A20-08A,Block A20,45,Physical + Emotional + Sexual + Economic,Very often (>10 times),True,Sexual violence survivor
+5,C20X-A16-105A,Block A16,53,Physical + Emotional + Sexual + Economic,Very often (>10 times),True,Sexual violence survivor

@@ -2,7 +2,7 @@
 ROHINGYA REFUGEE MENTAL HEALTH PREDICTION - WEEK 1, DAY 1-2
 Enhanced Feature Engineering
 ================================================================================
-Processing started: 2025-11-08 12:37:54
+Processing started: 2025-11-12 11:21:43
 
 
 [STEP 1] Loading cleaned datasets...
@@ -169,8 +169,8 @@ Women any_mh_condition: 77.0% (Expected: ~77%)
 Children any_mh_condition: 59.9% (Expected: ~59.9%)
 
 [STEP 11] Creating ML-ready feature sets...
-✓ Women ML-ready dataset: 300 rows, 29 features
-✓ Children ML-ready dataset: 309 rows, 28 features
+✓ Women ML-ready dataset: 300 rows, 30 features
+✓ Children ML-ready dataset: 309 rows, 29 features
 
 [STEP 12] Saving output files...
 ✓ Output files saved:
@@ -233,5 +233,5 @@ DAY 1-2 COMPLETE - ENHANCED FEATURE ENGINEERING SUMMARY
   → Will use Elastic Net regression to handle multicollinearity
 
 ================================================================================
-Processing completed: 2025-11-08 12:37:55
+Processing completed: 2025-11-12 11:21:44
 ================================================================================

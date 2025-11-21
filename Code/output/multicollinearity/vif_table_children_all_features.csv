@@ -11,18 +11,18 @@ dv_physical,inf,Perfect Collinearity
 dv_recency_score,inf,Perfect Collinearity
 dv_3months,inf,Perfect Collinearity
 physical_violence_x_parent,16.837489466537118,Severe
-perp_parent,15.932342998366082,Severe
-sexual_violence_x_frequency,10.051203053204828,Severe
+perp_parent,15.932342998366055,Severe
+sexual_violence_x_frequency,10.051203053204818,Severe
 chronic_dv,9.794177624657292,Concerning
 emotional_dv_x_chronic,7.554677298551231,Concerning
-high_risk_dv,4.891302824999329,Acceptable
-sought_help,3.5550556571487353,Acceptable
-perp_other,2.0261794137879563,Acceptable
-help_barrier_stigma,2.022591211149369,Acceptable
+high_risk_dv,4.891302824999324,Acceptable
+sought_help,3.555055657148738,Acceptable
+perp_other,2.026179413787957,Acceptable
+help_barrier_stigma,2.0225912111493694,Acceptable
 perp_other_family,1.8453190082879238,Acceptable
-perp_inlaw,1.7481682171049564,Acceptable
-help_barrier_no_access,1.656573865216705,Acceptable
-perp_intimate_partner,1.600278077194811,Acceptable
-help_barrier_fear,1.3319967112230537,Acceptable
-Age,1.2379724555371834,Acceptable
-gender_numeric,1.1233909994065077,Acceptable
+perp_inlaw,1.7481682171049566,Acceptable
+help_barrier_no_access,1.6565738652167057,Acceptable
+perp_intimate_partner,1.6002780771948113,Acceptable
+help_barrier_fear,1.3319967112230535,Acceptable
+Age,1.2379724555371836,Acceptable
+gender_numeric,1.1233909994065079,Acceptable

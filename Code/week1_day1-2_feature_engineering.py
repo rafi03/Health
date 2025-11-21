@@ -578,7 +578,8 @@ print("\n[STEP 11] Creating ML-ready feature sets...")
 ml_predictors = engineered_features + [
     'Age', 
     'Household Size',
-    'duration_stay_months'
+    'duration_stay_months',
+    'Unique Household Number'
 ]
 
 # Add Gender for children

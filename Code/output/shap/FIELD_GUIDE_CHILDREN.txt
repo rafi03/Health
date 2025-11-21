@@ -1,52 +1,69 @@
-
 ================================================================================
 FIELD INTERVIEW GUIDE - CHILDREN
-Top Predictors of Mental Health Risk
+Generated: 2025-11-13 10:11:07
 ================================================================================
 
-⚠️  IMPORTANT INTERPRETATION NOTES:
+MODEL PERFORMANCE:
+  Random Forest AUC: 0.814
+  Elastic Net AUC: 0.780
+  Cross-method consistency (top-5): 60%
 
-1. CROSS-METHOD CONSISTENCY IS LOW (20%):
-   Different statistical methods (Elastic Net, Permutation, SHAP) only
-   agree on about 20% of the top 5 predictors for children.
-   This suggests:
-   - Feature importance may be method-dependent
-   - Sample size (n=309) may be too small for stable estimates
-   - Qualitative interviews are ESSENTIAL to validate which factors
-     are truly important in practice
+TOP 10 FEATURES BY IMPORTANCE (SHAP):
+--------------------------------------------------------------------------------
 
-3. SHAP VS ELASTIC NET:
-   SHAP (from Random Forest) captures non-linear patterns.
-   Elastic Net coefficients show linear effects.
-   Both perspectives are valuable - they may highlight different factors.
+14. sought_help
+   SHAP: 0.0437 | Elastic Net Coef: +0.5015
+   → Probe: 'You mentioned seeking help. What made you decide to seek help?
+             Did it make things better or worse? Why?'
 
-================================================================================
 
-PRIORITY FEATURES TO EXPLORE IN INTERVIEWS:
+5. dv_emotional
+   SHAP: 0.0424 | Elastic Net Coef: +0.4406
+   → Probe: 'Verbal abuse and emotional violence - how did this affect you?
+             Do you think it's as serious as physical violence? Why or why not?'
 
-1. sought_help
-   SHAP importance: 0.0437, Elastic Net β=0.502
-   → PARADOX: Help-seeking predicts WORSE outcomes (not better).
-   → Probe: 'When did you seek help? What made you decide to seek help at that time?
-             Did things get better or worse after seeking help?'
 
-2. dv_emotional
-   SHAP importance: 0.0429, Elastic Net β=0.441
-   → Probe: 'Describe daily emotional or verbal abuse. How does it affect you?
-             Is it worse, better, or different than physical violence? Why?'
-
-3. dv_economic
-   SHAP importance: 0.0408, Elastic Net β=0.446
+7. dv_economic
+   SHAP: 0.0410 | Elastic Net Coef: +0.4458
    → Probe: 'How does dv_economic affect your mental health?'
 
-4. Age
-   SHAP importance: 0.0394, Elastic Net β=0.358
+
+18. Age
+   SHAP: 0.0394 | Elastic Net Coef: +0.3580
    → Probe: 'How do you think your age affects your experience?
              Do older/younger people experience violence differently?'
 
-5. dv_12months
-   SHAP importance: 0.0199, Elastic Net β=-0.066
+
+1. dv_12months
+   SHAP: 0.0201 | Elastic Net Coef: -0.0658
    → Probe: 'How does dv_12months affect your mental health?'
+
+
+8. dv_frequency
+   SHAP: 0.0196 | Elastic Net Coef: +0.0849
+   → Probe: 'The violence happened [frequency]. How did the repetition affect you?
+             Would one-time violence feel different?'
+
+
+3. dv_3months
+   SHAP: 0.0187 | Elastic Net Coef: +0.0984
+   → Probe: 'How does dv_3months affect your mental health?'
+
+
+2. dv_6months
+   SHAP: 0.0115 | Elastic Net Coef: +0.0000
+   → Probe: 'How does dv_6months affect your mental health?'
+
+
+15. help_barrier_stigma
+   SHAP: 0.0085 | Elastic Net Coef: +0.3067
+   → Probe: 'How does help_barrier_stigma affect your mental health?'
+
+
+10. perp_parent
+   SHAP: 0.0072 | Elastic Net Coef: +0.0362
+   → Probe (children): 'When a parent hits or yells, what do you think?
+                        Do you think you deserved it? Do other children experience this?'
 
 
 INTERVIEW PRIORITY TARGETS:
@@ -55,16 +72,74 @@ INTERVIEW PRIORITY TARGETS:
    Goal: Understand what the model is MISSING
    - What factors caused their mental health problems that we didn't measure?
    - Pre-displacement trauma? Economic stress? Other unmeasured factors?
+   - Use Unique_Household_Number column to locate these participants
 
 2. HIGH-RISK CASES
    See: children_high_risk_cases.csv
    Goal: Validate model predictions and understand mechanisms
    - Why did these specific factors lead to their problems?
+   - Use Unique_Household_Number column to locate these participants
 
 3. FALSE POSITIVES (RESILIENCE)
    See: children_false_positives.csv
    Goal: Understand protective factors
    - What protected them despite high risk?
    - Social support? Coping strategies? Faith?
+   - Use Unique_Household_Number column to locate these participants
+
+⚠️  CORRELATED FEATURES (Interpret Carefully):
+SHAP may split importance between these correlated features:
+  - dv_12months ↔ dv_frequency (ρ=0.902)
+  - dv_12months ↔ dv_physical (ρ=0.806)
+  - dv_12months ↔ perp_parent (ρ=0.775)
+→ In interviews, explore both features as potentially representing same underlying construct
 
 ================================================================================
+
+
+======================================================================
+⚠️  CRITICAL: SHAP VALUES AND CORRELATED FEATURES
+======================================================================
+
+IMPORTANT: 4 features in the Children model have high correlations
+with other features, which can affect SHAP value interpretation.
+
+What this means for interviews:
+- If SHAP assigns high importance to one of these features, CHECK if the
+  correlated features are ALSO present in that person's data
+- The SHAP value likely represents the COMBINED effect of the correlated
+  features, not just the individual feature
+- Ask about BOTH features in interviews to understand the full picture
+
+Correlated Feature Pairs to Watch:
+----------------------------------------------------------------------
+
+Feature: dv_12months
+  SHAP Importance Rank: #1
+  Correlated with: dv_physical (r=0.81); dv_frequency (r=0.90); perp_parent (r=0.78)
+  → VERY HIGH correlation - SHAP importance likely distributed arbitrarily. Interpret as COMBINED effect.
+
+Feature: dv_frequency
+  SHAP Importance Rank: #8
+  Correlated with: dv_12months (r=0.90)
+  → VERY HIGH correlation - SHAP importance likely distributed arbitrarily. Interpret as COMBINED effect.
+
+Feature: perp_parent
+  SHAP Importance Rank: #10
+  Correlated with: dv_12months (r=0.78)
+  → HIGH correlation - SHAP may favor one feature. Check if correlated features also present in case.
+
+Feature: dv_physical
+  SHAP Importance Rank: #4
+  Correlated with: dv_12months (r=0.81)
+  → HIGH correlation - SHAP may favor one feature. Check if correlated features also present in case.
+
+----------------------------------------------------------------------
+
+Example Interview Approach:
+If you're interviewing a case where SHAP shows high importance for
+'dv_frequency' (which is correlated with 'dv_6months'), ask:
+  "Can you tell me about the frequency of violence you experienced?"
+  "How long has this been happening?" [probe for 6-month window]
+  → This helps understand whether it's frequency OR recency OR BOTH
+     that's driving the mental health risk
