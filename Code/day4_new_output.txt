@@ -1,0 +1,84 @@
+================================================================================
+ROHINGYA REFUGEE MENTAL HEALTH PREDICTION - DAY 4 (NATIVE FIX)
+SHAP Analysis & Feature Importance
+================================================================================
+Processing started: 2025-11-22 19:05:25
+
+
+[STEP 1] Loading datasets and trained models...
+
+✓ Models package loaded successfully
+
+Extracting and validating model components...
+  Women: 18 features
+  Children: 17 features
+
+Preparing scaled data...
+✓ Data prepared and SCALED for analysis
+
+================================================================================
+ELASTIC NET COEFFICIENT ANALYSIS
+================================================================================
+✓ Coefficient tables saved
+
+================================================================================
+SHAP ANALYSIS - TREE-BASED MODELS
+================================================================================
+
+[WOMEN - SHAP Analysis]
+
+[Calculating SHAP for Women - Random_Forest] ✓
+
+[Calculating SHAP for Women - XGBoost] ✓ (Native XGBoost Method)
+
+[Calculating SHAP for Women - CatBoost] ✓
+
+[Calculating SHAP for Women - GBM] ✓
+
+[CHILDREN - SHAP Analysis]
+
+[Calculating SHAP for Children - Random_Forest] ✓
+
+[Calculating SHAP for Children - XGBoost] ✓ (Native XGBoost Method)
+
+[Calculating SHAP for Children - CatBoost] ✓
+
+[Calculating SHAP for Children - GBM] ✓
+
+================================================================================
+FEATURE IMPORTANCE CALCULATION
+================================================================================
+
+✓ Feature importance tables saved
+
+================================================================================
+CREATING CONSENSUS RANKINGS & VISUALIZATIONS
+================================================================================
+✓ Consensus comparison tables saved
+✓ Visualizations created
+
+================================================================================
+DAY 4 ANALYSIS COMPLETE (NATIVE XGBOOST FIX)
+================================================================================
+Date: 2025-11-22 19:05:43
+XGBoost Status: SUCCESS (Native Method)
+
+WOMEN - TOP 5 FEATURES
+             Feature  Mean_Importance
+          dv_6months         0.928697
+        dv_frequency         0.746766
+      Household Size         0.681096
+duration_stay_months         0.574520
+                 Age         0.574346
+
+CHILDREN - TOP 5 FEATURES
+            Feature  Mean_Importance
+        sought_help         0.988841
+                Age         0.800630
+        dv_economic         0.525298
+       dv_frequency         0.333233
+help_barrier_stigma         0.255257
+
+All outputs saved to output/shap/
+
+✓ DAY 4 COMPLETE
