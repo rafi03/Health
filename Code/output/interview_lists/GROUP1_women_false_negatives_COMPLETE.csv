@@ -1,9 +1,0 @@
-Rank,Household_Number,Block_Location,Age,Predicted_Risk,Violence_Types,Household_Size,Sought_Help,Priority_Reason
-1,C20X-A09-91A,Block A09,39,0.1276268606125649,None reported,2,False,Lowest risk score but has MH problems
-2,C20X-A09-82A,Block A09,41,0.1286042448362662,None reported,3,False,Lowest risk score but has MH problems
-3,C20X-A03-41A,Block A03,40,0.1763959010662261,None reported,5,False,Lowest risk score but has MH problems
-4,C20X-A09-99A,Block A09,31,0.2554322589322261,None reported,4,False,Lowest risk score but has MH problems
-5,C20X-A22-55A C20X-A22-55A,Block A22,31,0.2745969851978632,None reported,6,False,Lowest risk score but has MH problems
-6,C20X-A21-40A,Block A21,39,0.3511610991424197,None reported,6,False,No reported violence but has MH condition
-7,C20X-A16-05A,Block A16,44,0.3579514257985236,None reported,5,False,No reported violence but has MH condition
-8,C20X-A21-73A,Block A21,40,0.3642429298835679,None reported,5,False,No reported violence but has MH condition
