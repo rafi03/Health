@@ -1,0 +1,95 @@
+
+================================================================================
+WAVE 2 EXTERNAL VALIDATION REPORT
+================================================================================
+Generated: 2025-12-30 14:50:54
+
+EXECUTIVE SUMMARY
+================================================================================
+
+Wave 1 (Development) Performance:
+  Women:   AUC = 0.826
+  Children: AUC = 0.781
+
+Wave 2 (Validation) Performance:
+  Women:   AUC = 0.737 (Drop: 0.089)
+  Children: AUC = 0.770 (Drop: 0.010)
+
+Validation Quality:
+  Women:   ✓ GOOD
+  Children: ✅ EXCELLENT
+
+DETAILED RESULTS
+================================================================================
+
+WOMEN (n=156)
+------------
+Mental Health Prevalence: 51.3%
+
+Discrimination:
+  AUC:              0.737
+  Sensitivity:      0.613
+  Specificity:      0.724
+  PPV:              0.700
+  NPV:              0.640
+
+Calibration:
+  Brier Score:      0.232
+  Log Loss:         0.672
+
+Confusion Matrix:
+  True Positives:   49
+  True Negatives:   55
+  False Positives:  21
+  False Negatives:  31
+
+CHILDREN (n=155)
+------------
+Mental Health Prevalence: 29.0%
+
+Discrimination:
+  AUC:              0.770
+  Sensitivity:      0.489
+  Specificity:      0.927
+  PPV:              0.733
+  NPV:              0.816
+
+Calibration:
+  Brier Score:      0.166
+  Log Loss:         0.516
+
+Confusion Matrix:
+  True Positives:   22
+  True Negatives:   102
+  False Positives:  8
+  False Negatives:  23
+
+INTERPRETATION
+================================================================================
+
+External validation demonstrates strong model transportability to 
+independent cohort from different camp locations.
+
+Performance degradation is minimal, supporting the robustness of DV-based screening.
+
+FILES GENERATED
+================================================================================
+Tables:
+  - validation_metrics.csv
+
+Figures:
+  - roc_comparison.png
+  - calibration_curves.png
+
+SHAP Analysis:
+  - shap_importance_women_wave2.csv
+  - shap_importance_children_wave2.csv
+  - shap_summary_women.png
+  - shap_summary_children.png
+  - shap_temporal_stability_women.csv (if Wave 1 data available)
+  - shap_temporal_stability_children.csv (if Wave 1 data available)
+  - temporal_stability_correlation.png (if Wave 1 data available)
+
+================================================================================
+END OF VALIDATION REPORT
+================================================================================

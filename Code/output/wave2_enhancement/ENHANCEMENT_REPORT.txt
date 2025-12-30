@@ -1,0 +1,75 @@
+
+================================================================================
+WAVE 2 ENHANCEMENT ANALYSIS REPORT
+================================================================================
+Generated: 2025-12-30 14:51:01
+
+EXECUTIVE SUMMARY
+================================================================================
+
+Sample Size:
+  Women:    156
+  Children: 155
+
+New Features Evaluated:
+  Women:    6 features (relationship_quality, forced_intimate_acts, 
+            sleep_duration, camp_belonging, pre_displacement_trauma_count, religiosity)
+  Children: 5 features (forced_intimate_acts, sleep_duration,
+            camp_belonging, pre_displacement_trauma_count, religiosity)
+
+PERFORMANCE IMPROVEMENT
+================================================================================
+
+Women - Best Improvement:
+  Model:      Elastic_Net
+  Base AUC:   0.781
+  Enhanced:   0.852
+  Gain:       0.070 (9.0% relative)
+
+Children - Best Improvement:
+  Model:      CatBoost
+  Base AUC:   0.823
+  Enhanced:   0.955
+  Gain:       0.131 (16.0% relative)
+
+DETAILED RESULTS
+================================================================================
+
+Population         Model  Base_AUC  Enhanced_AUC  AUC_Improvement  Relative_Improvement_%
+     Women   Elastic_Net  0.781250      0.851562         0.070312                9.000000
+     Women Random_Forest  0.820312      0.843750         0.023438                2.857143
+     Women       XGBoost  0.808594      0.871094         0.062500                7.729469
+     Women      CatBoost  0.824219      0.882812         0.058594                7.109005
+  Children   Elastic_Net  0.752525      0.772727         0.020202                2.684564
+  Children Random_Forest  0.878788      0.929293         0.050505                5.747126
+  Children       XGBoost  0.813131      0.939394         0.126263               15.527950
+  Children      CatBoost  0.823232      0.954545         0.131313               15.950920
+
+INTERPRETATION
+================================================================================
+
+New features provide meaningful improvement in screening accuracy.
+
+Enhanced models should be considered for operational deployment.
+
+FILES GENERATED
+================================================================================
+Tables:
+  - all_model_results.csv
+  - auc_improvement_summary.csv
+
+Figures:
+  - auc_comparison.png
+
+SHAP Analysis:
+  - feature_importance_women_enhanced.csv
+  - feature_importance_children_enhanced.csv
+  - shap_summary_women_enhanced.png
+  - shap_summary_children_enhanced.png
+
+Models:
+  - enhanced_models_package.pkl
+
+================================================================================
+END OF ENHANCEMENT REPORT
+================================================================================

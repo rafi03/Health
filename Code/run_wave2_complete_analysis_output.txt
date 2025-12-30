@@ -1,0 +1,332 @@
+================================================================================
+WAVE 2 EXTERNAL VALIDATION - LOCKED MODEL EVALUATION
+================================================================================
+Processing started: 2025-12-30 14:50:52
+
+[STEP 1] Loading locked Wave 1 models...
+  Loading: output/locked_models/wave1_LOCKED_models_2025-11-22.pkl
+  ✓ Locked models loaded successfully
+  Lock date: 2025-11-22
+
+  Women - 18 features
+    Wave 1 Test AUC: 0.826
+  Children - 17 features
+    Wave 1 Test AUC: 0.781
+
+[STEP 2] Loading Wave 2 validation data...
+  ✓ Women Wave 2: 156 participants
+  ✓ Children Wave 2: 155 participants
+  ✓ All required features present in Wave 2 data
+
+[STEP 3] Preparing Wave 2 data for validation...
+
+  Women:
+    Features shape: (156, 18)
+    Missing values: 0
+    Outcome positive rate: 51.3%
+
+  Children:
+    Features shape: (155, 17)
+    Missing values: 0
+    Outcome positive rate: 29.0%
+
+  ✓ Data scaled using Wave 1 fitted scalers (NO refitting)
+
+[STEP 4] Generating predictions on Wave 2 data...
+  ✓ Predictions generated
+
+[STEP 5] Calculating validation metrics...
+
+================================================================================
+VALIDATION RESULTS SUMMARY
+================================================================================
+Population   N  Prevalence_%      AUC  Wave1_AUC  AUC_Drop  Sensitivity  Specificity
+     Women 156     51.282051 0.737336   0.826087  0.088751     0.612500     0.723684
+  Children 155     29.032258 0.770303   0.780541  0.010238     0.488889     0.927273
+
+================================================================================
+VALIDATION QUALITY ASSESSMENT
+================================================================================
+
+Women:
+  AUC Drop: 0.089
+  Status: ✓ GOOD - Moderate external validation
+
+Children:
+  AUC Drop: 0.010
+  Status: ✅ EXCELLENT - Strong external validation
+
+✓ Metrics saved: output/wave2_validation/tables/validation_metrics.csv
+
+[STEP 6] Creating ROC curve comparison plots...
+  ✓ ROC curves saved
+
+[STEP 7] Creating calibration curves...
+  ✓ Calibration curves saved
+
+[STEP 8] Computing SHAP values for temporal stability analysis...
+  Note: This may take several minutes...
+  ✓ SHAP values computed
+
+  Top 5 Features (Women - Wave 2):
+     Feature  Mean_|SHAP|
+ dv_12months     1.338375
+dv_frequency     0.904180
+  dv_6months     0.834854
+ dv_physical     0.597027
+dv_emotional     0.557795
+
+  Top 5 Features (Children - Wave 2):
+            Feature  Mean_|SHAP|
+        dv_12months     0.564551
+        sought_help     0.434428
+        perp_parent     0.369380
+                Age     0.320715
+help_barrier_stigma     0.210336
+
+[STEP 9] Creating SHAP summary plots...
+  ✓ SHAP plots saved
+
+[STEP 10] Comparing Wave 1 vs Wave 2 feature importance...
+  Wave 1 SHAP columns found: ['Feature', 'Elastic_Net', 'Random_Forest', 'XGBoost', 'CatBoost']...
+  ✓ Temporal stability comparison created
+  Women feature importance correlation: r = 0.851
+  Children feature importance correlation: r = 0.800
+
+[STEP 11] Generating comprehensive validation report...
+  ✓ Report saved: output/wave2_validation/VALIDATION_REPORT.txt
+
+================================================================================
+WAVE 2 EXTERNAL VALIDATION COMPLETE
+================================================================================
+
+Processing completed: 2025-12-30 14:50:54
+
+✓ ALL OUTPUTS SAVED TO: output/wave2_validation/
+
+Next steps:
+  1. Review validation metrics and plots
+  2. Run enhancement analysis with new Wave 2 features
+  3. Prepare manuscript tables and figures
+================================================================================
+================================================================================
+WAVE 2 ENHANCEMENT ANALYSIS - NEW FEATURES EVALUATION
+================================================================================
+Processing started: 2025-12-30 14:50:56
+
+[STEP 1] Loading Wave 2 enhanced datasets...
+  ✓ Women enhanced: (156, 33)
+  ✓ Children enhanced: (155, 31)
+
+  Women features: 20 base + 6 new = 26 total
+  Children features: 19 base + 5 new = 24 total
+
+[STEP 2] Preparing data for modeling...
+
+  New feature missingness:
+
+  Women:
+    relationship_quality: 29 (18.6%)
+    forced_intimate_acts: 12 (7.7%)
+    sleep_duration: 2 (1.3%)
+    camp_belonging: 2 (1.3%)
+    pre_displacement_trauma_count: 0 (0.0%)
+    religiosity: 3 (1.9%)
+
+  Children:
+    forced_intimate_acts: 7 (4.5%)
+    sleep_duration: 2 (1.3%)
+    camp_belonging: 2 (1.3%)
+    pre_displacement_trauma_count: 17 (11.0%)
+    religiosity: 2 (1.3%)
+
+  ✓ Missing values imputed with median
+
+[STEP 3] Creating train-test splits...
+
+  Women:
+    Train: 124 (51.6% positive)
+    Test:  32 (50.0% positive)
+
+  Children:
+    Train: 124 (29.0% positive)
+    Test:  31 (29.0% positive)
+
+[STEP 4] Scaling features...
+  ✓ All feature sets scaled
+
+[STEP 5] Defining models...
+  ✓ 4 models defined
+
+[STEP 6] Training models (Base vs Enhanced)...
+  This will take several minutes...
+
+  Training Women (Base features)...
+    Elastic_Net: AUC = 0.781
+    Random_Forest: AUC = 0.820
+    XGBoost: AUC = 0.809
+    CatBoost: AUC = 0.824
+
+  Training Women (Enhanced features)...
+    Elastic_Net: AUC = 0.852
+    Random_Forest: AUC = 0.844
+    XGBoost: AUC = 0.871
+    CatBoost: AUC = 0.883
+
+  Training Children (Base features)...
+    Elastic_Net: AUC = 0.753
+    Random_Forest: AUC = 0.879
+    XGBoost: AUC = 0.813
+    CatBoost: AUC = 0.823
+
+  Training Children (Enhanced features)...
+    Elastic_Net: AUC = 0.773
+    Random_Forest: AUC = 0.929
+    XGBoost: AUC = 0.939
+    CatBoost: AUC = 0.955
+
+[STEP 7] Creating performance comparison...
+
+================================================================================
+AUC IMPROVEMENT SUMMARY
+================================================================================
+Population         Model  Base_AUC  Enhanced_AUC  AUC_Improvement  Relative_Improvement_%
+     Women   Elastic_Net  0.781250      0.851562         0.070312                9.000000
+     Women Random_Forest  0.820312      0.843750         0.023438                2.857143
+     Women       XGBoost  0.808594      0.871094         0.062500                7.729469
+     Women      CatBoost  0.824219      0.882812         0.058594                7.109005
+  Children   Elastic_Net  0.752525      0.772727         0.020202                2.684564
+  Children Random_Forest  0.878788      0.929293         0.050505                5.747126
+  Children       XGBoost  0.813131      0.939394         0.126263               15.527950
+  Children      CatBoost  0.823232      0.954545         0.131313               15.950920
+
+✓ Results saved
+
+[STEP 8] Creating comparison visualizations...
+  ✓ AUC comparison saved
+
+[STEP 9] Computing SHAP values for enhanced models...
+
+  Top 10 Features (Women - Enhanced):
+              Feature  Mean_|SHAP|
+       sleep_duration     1.456529
+ forced_intimate_acts     1.051450
+         dv_frequency     0.829308
+       Household Size     0.751624
+          dv_economic     0.575362
+            dv_sexual     0.499294
+perp_intimate_partner     0.476077
+ relationship_quality     0.404918
+           dv_6months     0.383552
+    help_barrier_fear     0.379144
+
+  Top 10 Features (Children - Enhanced):
+       Feature  Mean_|SHAP|
+           Age     0.941905
+   dv_12months     0.517833
+   religiosity     0.484059
+    dv_6months     0.447256
+sleep_duration     0.445324
+   sought_help     0.387737
+gender_numeric     0.354804
+  dv_frequency     0.210283
+    perp_other     0.206786
+   perp_parent     0.193326
+
+  New Feature Rankings:
+
+  Women:
+    relationship_quality: Rank 21/26, SHAP = 0.4049
+    forced_intimate_acts: Rank 22/26, SHAP = 1.0514
+    sleep_duration: Rank 23/26, SHAP = 1.4565
+    camp_belonging: Rank 24/26, SHAP = 0.0000
+    pre_displacement_trauma_count: Rank 25/26, SHAP = 0.0658
+    religiosity: Rank 26/26, SHAP = 0.0597
+
+  Children:
+    forced_intimate_acts: Rank 20/24, SHAP = 0.1447
+    sleep_duration: Rank 21/24, SHAP = 0.4453
+    camp_belonging: Rank 22/24, SHAP = 0.0109
+    pre_displacement_trauma_count: Rank 23/24, SHAP = 0.1183
+    religiosity: Rank 24/24, SHAP = 0.4841
+
+[STEP 10] Creating SHAP summary plots...
+  ✓ SHAP plots saved
+
+[STEP 11] Saving trained models...
+  ✓ Models saved: enhanced_models_package.pkl
+
+[STEP 12] Generating enhancement analysis report...
+  ✓ Report saved: ENHANCEMENT_REPORT.txt
+
+================================================================================
+WAVE 2 ENHANCEMENT ANALYSIS COMPLETE
+================================================================================
+
+Processing completed: 2025-12-30 14:51:01
+
+✓ ALL OUTPUTS SAVED TO: output/wave2_enhancement/
+
+Key Findings:
+  Women best model: Elastic_Net (AUC improvement: +0.070)
+  Children best model: CatBoost (AUC improvement: +0.131)
+================================================================================
+================================================================================
+WAVE 2 COMPLETE ANALYSIS PIPELINE
+================================================================================
+Started: 2025-12-30 14:50:50
+
+✓ All required Wave 2 data files found
+
+================================================================================
+RUNNING: External Validation
+================================================================================
+
+✓ External Validation completed successfully
+
+================================================================================
+RUNNING: Enhancement Analysis
+================================================================================
+
+✓ Enhancement Analysis completed successfully
+
+
+================================================================================
+WAVE 2 COMPLETE ANALYSIS FINISHED
+================================================================================
+Completed: 2025-12-30 14:51:01
+
+📊 OUTPUTS GENERATED:
+
+1. External Validation:
+   - output/wave2_validation/VALIDATION_REPORT.txt
+   - output/wave2_validation/tables/validation_metrics.csv
+   - output/wave2_validation/figures/roc_comparison.png
+   - output/wave2_validation/figures/calibration_curves.png
+   - output/wave2_validation/shap/*.csv and *.png
+
+2. Enhancement Analysis:
+   - output/wave2_enhancement/ENHANCEMENT_REPORT.txt
+   - output/wave2_enhancement/tables/auc_improvement_summary.csv
+   - output/wave2_enhancement/figures/auc_comparison.png
+   - output/wave2_enhancement/shap/*.csv and *.png
+   - output/wave2_enhancement/models/enhanced_models_package.pkl
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. Review both reports:
+   - VALIDATION_REPORT.txt
+   - ENHANCEMENT_REPORT.txt
+
+2. Use the analysis prompt template:
+   - Open: ANALYSIS_PROMPT_TEMPLATE.md
+   - Follow instructions to get comprehensive interpretation
+
+3. Examine key figures:
+   - ROC curves (validation quality)
+   - AUC comparison (enhancement value)
+   - SHAP plots (feature importance)
+
+================================================================================

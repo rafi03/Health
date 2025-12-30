@@ -1,0 +1,16 @@
+HOUSEHOLD_ID,ID_COLUMN_NAME,group,purpose,pred_prob,actual,Age,phq9_total,gad7_total,pcl5_total,any_mh_condition,depression,anxiety,ptsd,dv_12months,dv_frequency,dv_physical,dv_sexual,sleep_duration,forced_intimate_acts,religiosity,relationship_quality
+C17-A03-83B,Unique Household Number,A_Concordant_High,Typical DV→MH pathway,0.992273381887955,1,41,13.0,10.0,43.0,1,1,1,1,1,1,1,0,1.0,0.0,1.0,2.0
+C17-A03-73A,Unique Household Number,A_Concordant_High,Typical DV→MH pathway,0.9893403191764101,1,45,14.0,13.0,41.0,1,1,1,1,1,2,1,1,3.0,1.0,,3.0
+C17-A03-30C,Unique Household Number,A_Concordant_High,Typical DV→MH pathway,0.9875854034840323,1,30,21.0,19.0,51.0,1,1,1,1,1,3,1,1,0.0,1.0,2.0,1.0
+C17-A03-22A,Unique Household Number,A_Concordant_High,Typical DV→MH pathway,0.9834079020307923,1,38,12.0,9.0,41.0,1,1,0,1,1,1,1,1,1.0,1.0,2.0,
+C17-A03-24D,Unique Household Number,A_Concordant_High,Typical DV→MH pathway,0.9766372227097259,1,40,11.0,10.0,46.0,1,1,1,1,1,1,1,1,0.0,1.0,1.0,3.0
+C17-A03-81B,Unique Household Number,B_False_Positive,Resilient - identify protective factors,0.9568600316199153,0,47,1.0,0.0,18.0,0,0,0,0,1,2,1,0,2.0,0.0,3.0,2.0
+C17-A03-69A,Unique Household Number,B_False_Positive,Resilient - identify protective factors,0.9500430444744026,0,41,2.0,0.0,17.0,0,0,0,0,1,2,1,0,1.0,,3.0,2.0
+C17-A03-44C,Unique Household Number,B_False_Positive,Resilient - identify protective factors,0.9464330161832805,0,32,9.0,7.0,29.0,0,0,0,0,1,3,1,0,3.0,,3.0,2.0
+C17-A03-63A,Unique Household Number,B_False_Positive,Resilient - identify protective factors,0.925244790607443,0,47,0.0,5.0,14.0,0,0,0,0,1,2,1,0,0.0,0.0,3.0,3.0
+C17-A03-19B,Unique Household Number,B_False_Positive,Resilient - identify protective factors,0.8855378072569307,0,44,4.0,1.0,22.0,0,0,0,0,1,2,1,0,1.0,0.0,3.0,2.0
+C17-A03-93B,Unique Household Number,C_False_Negative,Hidden distress - uncover missed risks,0.039166052180498664,1,39,7.0,7.0,33.0,1,0,0,1,1,1,1,0,0.0,0.0,3.0,
+TRC 147,Unique Household Number,C_False_Negative,Hidden distress - uncover missed risks,0.12705287154661832,1,35,19.0,17.0,54.0,1,1,1,1,0,0,0,0,0.0,0.0,3.0,
+C17-A03-22C,Unique Household Number,C_False_Negative,Hidden distress - uncover missed risks,0.138942858787546,1,48,11.0,11.0,31.0,1,1,1,0,1,2,0,0,1.0,0.0,3.0,1.0
+C17-A03-103A,Unique Household Number,C_False_Negative,Hidden distress - uncover missed risks,0.14858974281584572,1,30,11.0,10.0,29.0,1,1,1,0,0,0,0,0,0.0,1.0,3.0,
+C17-A03-104A,Unique Household Number,C_False_Negative,Hidden distress - uncover missed risks,0.18886794284451397,1,38,14.0,14.0,35.0,1,1,1,1,0,0,0,0,0.0,,3.0,

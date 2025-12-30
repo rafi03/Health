@@ -421,10 +421,26 @@ try:
     wave1_importance_women = pd.read_csv('output/shap/tables/feature_importance_comparison_women.csv')
     wave1_importance_children = pd.read_csv('output/shap/tables/feature_importance_comparison_children.csv')
     
-    # Extract Elastic Net importance from Wave 1
-    wave1_women_en = wave1_importance_women[wave1_importance_women['Model'] == 'Elastic_Net'][['Feature', 'Mean_|SHAP|']].copy()
+    # Check what columns are available
+    print(f"  Wave 1 SHAP columns found: {list(wave1_importance_women.columns)[:5]}...")
+    
+    # The comparison file has model names as columns (Elastic_Net, Random_Forest, etc.)
+    # Extract Elastic Net column if it exists
+    if 'Elastic_Net' in wave1_importance_women.columns:
+        wave1_women_en = wave1_importance_women[['Feature', 'Elastic_Net']].copy()
+        wave1_women_en = wave1_women_en.rename(columns={'Elastic_Net': 'Mean_|SHAP|'})
+        wave1_children_en = wave1_importance_children[['Feature', 'Elastic_Net']].copy()
+        wave1_children_en = wave1_children_en.rename(columns={'Elastic_Net': 'Mean_|SHAP|'})
+    elif 'Mean_Importance' in wave1_importance_women.columns:
+        # Use consensus importance if available
+        wave1_women_en = wave1_importance_women[['Feature', 'Mean_Importance']].copy()
+        wave1_women_en = wave1_women_en.rename(columns={'Mean_Importance': 'Mean_|SHAP|'})
+        wave1_children_en = wave1_importance_children[['Feature', 'Mean_Importance']].copy()
+        wave1_children_en = wave1_children_en.rename(columns={'Mean_Importance': 'Mean_|SHAP|'})
+    else:
+        raise ValueError("Cannot find Elastic_Net or Mean_Importance column in Wave 1 SHAP files")
+    
     wave1_women_en['Wave'] = 'Wave1'
-    wave1_children_en = wave1_importance_children[wave1_importance_children['Model'] == 'Elastic_Net'][['Feature', 'Mean_|SHAP|']].copy()
     wave1_children_en['Wave'] = 'Wave1'
     
     # Combine with Wave 2
@@ -491,6 +507,13 @@ try:
     
 except FileNotFoundError:
     print("  ⚠️  Wave 1 SHAP data not found - skipping temporal comparison")
+    print("     (This is normal if you haven't run Wave 1 SHAP analysis)")
+except (KeyError, IndexError) as e:
+    print(f"  ⚠️  Wave 1 SHAP file format incompatible - skipping temporal comparison")
+    print(f"     Error: {e}")
+except Exception as e:
+    print(f"  ⚠️  Error loading Wave 1 SHAP data - skipping temporal comparison")
+    print(f"     Error: {e}")
 
 # ============================================================================
 # PART 11: GENERATE COMPREHENSIVE REPORT
