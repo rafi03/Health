@@ -1,0 +1,1224 @@
+# Code
+"""
+================================================================================
+ROHINGYA REFUGEE MENTAL HEALTH PREDICTION - WAVE 2 PREPROCESSING (v5)
+================================================================================
+Author: Research Team
+Date: December 2025
+Version: 5.0 (Incorporates peer review feedback)
+
+CHANGES FROM v4:
+1. CONFIRMED: Feature names 'Age', 'Household Size' match Wave 1 (no change needed)
+2. FIXED: Additional Bengali artifact cleanup (", , ?" patterns, colon/dot parentheses)
+3. FIXED: Punctuation-only parentheses removal (stronger regex)
+4. FIXED: Conditional NaN filling only fills NaNs, warns on inconsistencies
+5. ADDED: Two ML-ready exports (Wave1-only features + Wave1+New features)
+
+INPUTS:
+- Dataset/For_women_Rohingya_DV_-_all_versions_-_labels_-_2025-12-23-06-11-26.xlsx
+- Dataset/For_children_Rohingya_Dv_-_all_versions_-_labels_-_2025-12-23-06-10-51.xlsx
+
+OUTPUTS:
+- output/wave2/women_wave2_cleaned_scored.csv (full dataset)
+- output/wave2/children_wave2_cleaned_scored.csv (full dataset)
+- output/wave2/women_wave2_ml_ready.csv (18 Wave 1 features + outcomes) - FOR VALIDATION
+- output/wave2/children_wave2_ml_ready.csv (17 Wave 1 features + outcomes) - FOR VALIDATION
+- output/wave2/women_wave2_ml_ready_enhanced.csv (Wave 1 + new features) - FOR ENHANCEMENT
+- output/wave2/children_wave2_ml_ready_enhanced.csv (Wave 1 + new features) - FOR ENHANCEMENT
+================================================================================
+"""
+import pandas as pd
+import numpy as np
+import re
+import warnings
+from datetime import datetime
+from pathlib import Path
+from typing import Optional, List, Dict, Any, Tuple
+warnings.filterwarnings('ignore')
+
+pd.set_option('display.max_columns', None)
+pd.set_option('display.width', None)
+pd.set_option('display.max_colwidth', 100)
+
+
+# ==============================================================================
+# 1. DATA CLEANER CLASS (v5 - IMPROVED)
+# ==============================================================================
+class Wave2DataCleaner:
+    """Comprehensive data cleaning with improved Bengali text and artifact handling"""
+    
+    def __init__(self):
+        self.edits_log: List[Dict[str, Any]] = []
+    
+    @staticmethod
+    def normalize_quotes(text: Any) -> Any:
+        """Normalize curly quotes to straight quotes"""
+        if pd.isna(text) or not isinstance(text, str):
+            return text
+        text = text.replace("\u201c", '"').replace("\u201d", '"')
+        text = text.replace("\u2018", "'").replace("\u2019", "'")
+        text = text.replace('"', '')
+        return text
+    
+    @staticmethod
+    def remove_bengali_text(text: Any) -> Any:
+        """Remove Bengali Unicode characters [\u0980-\u09FF] including digits"""
+        if pd.isna(text) or not isinstance(text, str):
+            return text
+        # Remove Bengali block
+        cleaned = re.sub(r'[\u0980-\u09FF]+', '', text)
+        # Replace NBSP
+        cleaned = cleaned.replace('\xa0', ' ')
+        # Collapse whitespace
+        cleaned = re.sub(r'\s+', ' ', cleaned).strip()
+        return cleaned
+    
+    @staticmethod
+    def fix_typos(text: Any) -> Any:
+        """Fix common typos in labels"""
+        if pd.isna(text) or not isinstance(text, str):
+            return text
+        replacements = {
+            "Nearly every days": "Nearly every day",
+            "couldhave": "could have",
+            "figety": "fidgety",
+        }
+        for old, new in replacements.items():
+            text = text.replace(old, new)
+        return text
+    
+    @staticmethod
+    def strip_stray_artifacts(text: Any) -> Any:
+        """
+        v5 IMPROVED: Remove junk left after Bengali removal
+        Now handles: (,), ( ), (- ), (: , , ...(: , ), and any punctuation-only parentheses
+        """
+        if pd.isna(text) or not isinstance(text, str):
+            return text
+        s = text.replace('\xa0', ' ')
+        # Normalize various dash characters
+        s = s.replace('—', '-').replace('–', '-')
+        
+        # v5 FIX: Remove parentheses that contain NO letters/digits (punctuation-only remnants)
+        # This catches (,), ( ), (- ), (: , , ...(: , ), etc.
+        s = re.sub(r'\(\s*[^A-Za-z0-9]*\s*\)', '', s)
+        
+        # Remove trailing artifacts with numbers
+        s = re.sub(r'\s*\(\d+\s*\)\s*--\s*\d*\s*$', '', s)
+        s = re.sub(r'\s*--\s*\d+\s*$', '', s)
+        s = re.sub(r'\s*--\s*$', '', s)
+        s = re.sub(r'\s*-\s*$', '', s)
+        
+        # Final cleanup
+        s = re.sub(r'\s+', ' ', s).strip()
+        return s if s != '' else np.nan
+    
+    def clean_text(self, text: Any) -> Any:
+        """Full text cleaning pipeline"""
+        if pd.isna(text) or not isinstance(text, str):
+            return text
+        text = self.normalize_quotes(text)
+        text = self.remove_bengali_text(text)
+        text = self.fix_typos(text)
+        text = self.strip_stray_artifacts(text)
+        return text
+    
+    def standardize_column_names(self, df: pd.DataFrame) -> pd.DataFrame:
+        """v5 IMPROVED: Clean column names with better artifact removal"""
+        new_cols = []
+        for col in df.columns:
+            if pd.isna(col):
+                new_cols.append('unnamed_column')
+                continue
+            
+            c = str(col)
+            c = self.normalize_quotes(c)
+            c = c.replace('\xa0', ' ')
+            c = self.remove_bengali_text(c)
+            c = self.fix_typos(c)
+            
+            # v5 FIX: Remove patterns like "? , , ?" -> "?"
+            c = re.sub(r'\?\s*,\s*,\s*\?', '?', c)
+            
+            # v5 FIX: Compress repeated commas anywhere
+            c = re.sub(r'(?:\s*,\s*){2,}', ', ', c)
+            c = re.sub(r'\s+,', ',', c).strip()
+            c = re.sub(r',\s*$', '', c)
+            
+            # Clean parentheses (punctuation-only)
+            c = re.sub(r'\(\s*[^A-Za-z0-9]*\s*\)', '', c)
+            c = re.sub(r'\s*\?\s*\?', '?', c)  # Remove double question marks
+            c = re.sub(r'\s+', ' ', c).strip()
+            
+            # Fix duplicated header in forced-intimate-acts question
+            if 'Has anyone forced you into unwanted intimate acts?' in c:
+                c = 'Has anyone forced you into unwanted intimate acts?'
+            
+            new_cols.append(c)
+        
+        # Make duplicates unique
+        counts: Dict[str, int] = {}
+        unique_cols = []
+        for c in new_cols:
+            counts[c] = counts.get(c, 0) + 1
+            unique_cols.append(c if counts[c] == 1 else f"{c}__dup{counts[c]}")
+        
+        df.columns = unique_cols
+        return df
+    
+    def clean_all_text_cells(self, df: pd.DataFrame) -> pd.DataFrame:
+        """Clean all text data in dataframe"""
+        for col in df.columns:
+            if df[col].dtype == 'object':
+                df[col] = df[col].apply(self.clean_text)
+        return df
+    
+    def log_edit(self, dataset: str, row_id: Any, column: str, 
+                 old_value: Any, new_value: Any, reason: str) -> None:
+        """Log data edit for transparency"""
+        self.edits_log.append({
+            'timestamp': datetime.now(),
+            'dataset': dataset,
+            'row_id': row_id,
+            'column': column,
+            'old_value': old_value,
+            'new_value': new_value,
+            'reason': reason
+        })
+    
+    def save_edits_log(self, filename: str = 'output/wave2/logs/edits_log.csv') -> None:
+        """Save audit trail"""
+        if self.edits_log:
+            log_df = pd.DataFrame(self.edits_log)
+            log_df.to_csv(filename, index=False)
+            print(f"  ✓ Edits log saved: {len(self.edits_log)} changes documented")
+        else:
+            print("  ✓ No manual edits logged (automated cleaning only)")
+
+
+# ==============================================================================
+# 2. VALUE NORMALIZERS
+# ==============================================================================
+def normalize_yes_no(val: Any) -> Any:
+    """Normalize Yes/No responses - preserves NaN"""
+    if pd.isna(val):
+        return np.nan
+    s = str(val).strip()
+    if s == '':
+        return np.nan
+    s_low = s.lower()
+    
+    if 'prefer not' in s_low:
+        return np.nan
+    if s_low.startswith('yes') or s_low == 'yes':
+        return 'Yes'
+    if s_low.startswith('no') or s_low == 'no':
+        return 'No'
+    return np.nan
+
+
+def normalize_frequency(val: Any) -> Any:
+    """Normalize DV frequency labels to exact Wave 1 format"""
+    if pd.isna(val):
+        return np.nan
+    s = str(val).strip()
+    if s == '':
+        return np.nan
+    s_low = s.lower()
+    
+    if s_low.startswith('never'):
+        return 'Never'
+    if 'rarely' in s_low or '1-2' in s_low:
+        return 'Rarely (1-2 times)'
+    if 'sometimes' in s_low or '3-5' in s_low:
+        return 'Sometimes (3-5 times)'
+    if 'often' in s_low and ('6-10' in s_low or 'often (' in s_low):
+        return 'Often (6-10 times)'
+    if 'very often' in s_low or 'more than 10' in s_low:
+        return 'Very often (more than 10 times)'
+    
+    return np.nan
+
+
+def normalize_likert_0_3(val: Any) -> Any:
+    """Normalize PHQ-9/GAD-7 Likert responses (0-3 scale)"""
+    if pd.isna(val):
+        return np.nan
+    s = str(val).strip()
+    if s == '':
+        return np.nan
+    
+    s_low = s.lower()
+    
+    if s_low.startswith('not at all'):
+        return 'Not at all'
+    if s_low.startswith('several days'):
+        return 'Several days'
+    if s_low.startswith('more than half'):
+        return 'More than half the days'
+    if s_low.startswith('nearly every'):
+        return 'Nearly every day'
+    
+    return np.nan
+
+
+def normalize_likert_0_4(val: Any) -> Any:
+    """Normalize PCL-5 Likert responses (0-4 scale)"""
+    if pd.isna(val):
+        return np.nan
+    s = str(val).strip()
+    if s == '':
+        return np.nan
+    
+    s_low = s.lower()
+    
+    if s_low.startswith('not at all'):
+        return 'Not at all'
+    if s_low.startswith('a little bit'):
+        return 'A little bit'
+    if s_low.startswith('moderately'):
+        return 'Moderately'
+    if s_low.startswith('quite a bit'):
+        return 'Quite a bit'
+    if s_low.startswith('extremely'):
+        return 'Extremely'
+    
+    return np.nan
+
+
+# ==============================================================================
+# 3. CLINICAL SCALE DEFINITIONS (DUAL-IDENTIFIER MATCHING)
+# ==============================================================================
+LIKERT_0_3_MAP = {
+    'Not at all': 0,
+    'Several days': 1,
+    'More than half the days': 2,
+    'Nearly every day': 3
+}
+
+LIKERT_0_4_MAP = {
+    'Not at all': 0,
+    'A little bit': 1,
+    'Moderately': 2,
+    'Quite a bit': 3,
+    'Extremely': 4
+}
+
+# PHQ-9 items with SPECIFIC identifiers to avoid collisions
+PHQ9_COLUMN_IDENTIFIERS = [
+    ('little interest or pleasure', 'doing things'),           # Item 1
+    ('feeling down, depressed', 'hopeless'),                   # Item 2
+    ('trouble falling or staying asleep', 'sleeping too much'),# Item 3 - NOTE: includes "sleeping too much"
+    ('feeling tired', 'little energy'),                        # Item 4
+    ('poor appetite', 'overeating'),                           # Item 5
+    ('feeling bad about yourself', 'failure'),                 # Item 6
+    ('trouble concentrating', 'newspaper'),                    # Item 7 - NOTE: includes "newspaper"
+    ('moving or speaking so slowly', 'other people'),          # Item 8
+    ('thoughts that you would be better off dead', 'hurting'), # Item 9
+]
+
+# GAD-7 items
+GAD7_COLUMN_IDENTIFIERS = [
+    ('feeling nervous', 'anxious'),
+    ('not being able to stop', 'control worrying'),
+    ('worrying too much', 'different things'),
+    ('trouble relaxing', ''),
+    ('being so restless', 'hard to sit'),
+    ('becoming easily annoyed', 'irritable'),
+    ('feeling afraid', 'awful might happen'),
+]
+
+# PCL-5 items with SPECIFIC identifiers
+PCL5_COLUMN_IDENTIFIERS = [
+    ('repeated, disturbing', 'unwanted memories'),             # Item 1
+    ('repeated, disturbing dreams', 'stressful experience'),   # Item 2
+    ('suddenly feeling or acting', 'reliving'),                # Item 3
+    ('feeling very upset when something reminded', ''),        # Item 4
+    ('strong physical reactions', 'heart pounding'),           # Item 5
+    ('avoiding memories, thoughts', 'feelings related'),       # Item 6
+    ('avoiding external reminders', 'people, places'),         # Item 7
+    ('trouble remembering important parts', ''),               # Item 8
+    ('strong negative beliefs', 'yourself, other people'),     # Item 9
+    ('blaming yourself', 'stressful experience'),              # Item 10
+    ('strong negative feelings', 'fear, horror'),              # Item 11
+    ('loss of interest', 'activities'),                        # Item 12
+    ('feeling distant', 'cut off'),                            # Item 13
+    ('trouble experiencing positive feelings', 'happiness'),   # Item 14
+    ('irritable behavior', 'angry outbursts'),                 # Item 15
+    ('taking too many risks', 'cause you harm'),               # Item 16
+    ('superalert', 'watchful'),                                # Item 17
+    ('feeling jumpy', 'easily startled'),                      # Item 18
+    ('having difficulty concentrating', ''),                   # Item 19 - Different from PHQ-9!
+    ('trouble falling or staying asleep?', ''),                # Item 20 - NOTE: ends with ? only
+]
+
+
+def find_column_precise(df: pd.DataFrame, identifiers: Tuple[str, str]) -> Optional[str]:
+    """
+    Find column using dual-identifier matching (prevents collisions)
+    """
+    primary, secondary = identifiers
+    primary_lower = primary.lower()
+    secondary_lower = secondary.lower() if secondary else ''
+    
+    candidates = []
+    for col in df.columns:
+        col_lower = col.lower()
+        if primary_lower in col_lower:
+            # Must also match secondary if specified
+            if secondary_lower and secondary_lower not in col_lower:
+                continue
+            candidates.append(col)
+    
+    if len(candidates) == 1:
+        return candidates[0]
+    elif len(candidates) > 1:
+        # If multiple matches, prefer shorter (more specific)
+        return min(candidates, key=len)
+    return None
+
+
+def convert_scale_items(df: pd.DataFrame, identifiers: List[Tuple[str, str]], 
+                        normalizer, value_map: Dict, scale_name: str) -> Tuple[pd.DataFrame, List[str]]:
+    """Convert scale item columns to numeric using precise matching"""
+    converted_cols = []
+    for i, ident in enumerate(identifiers, 1):
+        col = find_column_precise(df, ident)
+        if col:
+            new_col = f'{scale_name.lower().replace("-", "")}_item_{i}'
+            df[col] = df[col].apply(normalizer)
+            df[new_col] = df[col].map(value_map)
+            converted_cols.append(new_col)
+    return df, converted_cols
+
+
+def calculate_scale_total(df: pd.DataFrame, item_cols: List[str], valid_range: Tuple[int, int], 
+                          total_col: str, expected_items: int, missing_allowed: int = 0) -> pd.DataFrame:
+    """Calculate scale total with optional tolerance for missing items"""
+    if not item_cols:
+        df[total_col] = np.nan
+        return df
+    
+    item_data = df[item_cols]
+    non_missing_count = item_data.notna().sum(axis=1)
+    
+    if missing_allowed == 0:
+        # Strict: All items required
+        mask = non_missing_count == expected_items
+        df[total_col] = np.nan
+        df.loc[mask, total_col] = item_data.loc[mask].sum(axis=1)
+    else:
+        # Tolerant: Allow some missing
+        min_required = expected_items - missing_allowed
+        mask = non_missing_count >= min_required
+        df[total_col] = np.nan
+        # Prorate if items missing
+        for idx in df[mask].index:
+            valid_items = item_data.loc[idx].dropna()
+            if len(valid_items) >= min_required:
+                raw_sum = valid_items.sum()
+                prorated = raw_sum * (expected_items / len(valid_items))
+                df.at[idx, total_col] = round(prorated)
+    
+    # Validate range
+    df.loc[df[total_col] < valid_range[0], total_col] = np.nan
+    df.loc[df[total_col] > valid_range[1], total_col] = np.nan
+    
+    return df
+
+
+def create_binary_outcomes(df: pd.DataFrame) -> pd.DataFrame:
+    """Create clinical outcome variables using standard cutoffs"""
+    df['depression'] = (df['phq9_total'] >= 10).astype('Int64')
+    df['anxiety'] = (df['gad7_total'] >= 10).astype('Int64')
+    df['ptsd'] = (df['pcl5_total'] >= 33).astype('Int64')
+    
+    # Any mental health condition
+    df['any_mh_condition'] = ((df['depression'] == 1) | 
+                               (df['anxiety'] == 1) | 
+                               (df['ptsd'] == 1)).astype('Int64')
+    
+    # Handle NaN propagation
+    all_nan_mask = df['phq9_total'].isna() & df['gad7_total'].isna() & df['pcl5_total'].isna()
+    df.loc[all_nan_mask, 'any_mh_condition'] = pd.NA
+    
+    return df
+
+
+def create_severity_categories(df: pd.DataFrame) -> pd.DataFrame:
+    """Create severity categories for each scale"""
+    # PHQ-9 severity
+    df['depression_severity'] = pd.cut(
+        df['phq9_total'], 
+        bins=[-1, 4, 9, 14, 19, 27],
+        labels=['Minimal', 'Mild', 'Moderate', 'Moderately Severe', 'Severe']
+    )
+    
+    # GAD-7 severity
+    df['anxiety_severity'] = pd.cut(
+        df['gad7_total'],
+        bins=[-1, 4, 9, 14, 21],
+        labels=['Minimal', 'Mild', 'Moderate', 'Severe']
+    )
+    
+    # PCL-5 severity
+    df['ptsd_severity'] = pd.cut(
+        df['pcl5_total'],
+        bins=[-1, 32, 50, 80],
+        labels=['Below Threshold', 'Moderate', 'Severe']
+    )
+    
+    return df
+
+
+# ==============================================================================
+# 4. BASE FEATURE CREATION (EXACT WAVE 1 MATCH)
+# ==============================================================================
+# Wave 1 canonical feature names (CONFIRMED from day3_code_with_output.txt)
+WAVE1_FEATURES_WOMEN = [
+    'dv_12months', 'dv_6months', 'dv_3months',
+    'dv_physical', 'dv_emotional', 'dv_sexual', 'dv_economic',
+    'dv_frequency',
+    'perp_intimate_partner', 'perp_parent', 'perp_inlaw', 'perp_other',
+    'sought_help', 'help_barrier_stigma', 'help_barrier_fear',
+    'Age', 'Household Size', 'duration_stay_months'
+]  # 18 features
+
+WAVE1_FEATURES_CHILDREN = [
+    'dv_12months', 'dv_6months', 'dv_3months',
+    'dv_physical', 'dv_emotional', 'dv_sexual', 'dv_economic',
+    'dv_frequency',
+    'perp_intimate_partner', 'perp_parent', 'perp_inlaw', 'perp_other',
+    'sought_help', 'help_barrier_stigma', 'help_barrier_fear',
+    'Age', 'gender_numeric'
+]  # 17 features
+
+# New Wave 2 strategic features for enhancement analysis
+NEW_WAVE2_FEATURES = [
+    'relationship_quality',
+    'forced_intimate_acts',
+    'sleep_duration',
+    'camp_belonging',
+    'pre_displacement_trauma_count',
+    'religiosity'
+]
+
+
+def find_matching_column(df: pd.DataFrame, search_terms: List[str]) -> Optional[str]:
+    """Find column matching any search term"""
+    for term in search_terms:
+        for col in df.columns:
+            if term.lower() in col.lower():
+                return col
+    return None
+
+
+def create_base_temporal_features(df: pd.DataFrame) -> pd.DataFrame:
+    """Create base temporal DV features (binary) - preserves NaN"""
+    col_12m = find_matching_column(df, ['domestic violence in the past 12 months'])
+    col_6m = find_matching_column(df, ['domestic violence in the past 6 months'])
+    col_3m = find_matching_column(df, ['domestic violence in the past 3 months'])
+    
+    df['dv_12months'] = pd.NA
+    df['dv_6months'] = pd.NA
+    df['dv_3months'] = pd.NA
+    
+    if col_12m:
+        normalized = df[col_12m].apply(normalize_yes_no)
+        df['dv_12months'] = normalized.map({'Yes': 1, 'No': 0}).astype('Int64')
+    if col_6m:
+        normalized = df[col_6m].apply(normalize_yes_no)
+        df['dv_6months'] = normalized.map({'Yes': 1, 'No': 0}).astype('Int64')
+    if col_3m:
+        normalized = df[col_3m].apply(normalize_yes_no)
+        df['dv_3months'] = normalized.map({'Yes': 1, 'No': 0}).astype('Int64')
+    
+    return df
+
+
+def create_base_dv_type_features(df: pd.DataFrame) -> pd.DataFrame:
+    """Parse multi-select DV types into base binary features"""
+    col = find_matching_column(df, ['what types of domestic violence', 'types of domestic violence'])
+    
+    df['dv_physical'] = 0
+    df['dv_emotional'] = 0
+    df['dv_sexual'] = 0
+    df['dv_economic'] = 0
+    
+    if col is None:
+        print("    ⚠️ DV type column not found")
+        return df
+    
+    for idx, val in df[col].items():
+        if pd.isna(val):
+            continue
+        s = str(val).lower()
+        
+        if 'physical' in s:
+            df.at[idx, 'dv_physical'] = 1
+        if 'emotional' in s:
+            df.at[idx, 'dv_emotional'] = 1
+        if 'sexual' in s:
+            df.at[idx, 'dv_sexual'] = 1
+        if 'economic' in s:
+            df.at[idx, 'dv_economic'] = 1
+    
+    return df
+
+
+def create_base_frequency_feature(df: pd.DataFrame) -> pd.DataFrame:
+    """Convert frequency to ordinal 0-4 scale"""
+    col = find_matching_column(df, ['How often have you experienced domestic violence'])
+    
+    freq_mapping = {
+        'Never': 0,
+        'Rarely (1-2 times)': 1,
+        'Sometimes (3-5 times)': 2,
+        'Often (6-10 times)': 3,
+        'Very often (more than 10 times)': 4
+    }
+    
+    if col:
+        df['dv_frequency'] = df[col].apply(normalize_frequency).map(freq_mapping).fillna(0).astype(int)
+    else:
+        df['dv_frequency'] = 0
+        print("    ⚠️ Frequency column not found")
+    
+    return df
+
+
+def create_base_perpetrator_features(df: pd.DataFrame) -> pd.DataFrame:
+    """Parse perpetrators into base binary features"""
+    col = find_matching_column(df, ['From whom do you experience domestic violence'])
+    
+    df['perp_intimate_partner'] = 0
+    df['perp_parent'] = 0
+    df['perp_inlaw'] = 0
+    df['perp_other'] = 0
+    df['perp_other_family'] = 0  # For exploration
+    
+    if col is None:
+        print("    ⚠️ Perpetrator column not found")
+        return df
+    
+    for idx, val in df[col].items():
+        if pd.isna(val):
+            continue
+        s = str(val).lower()
+        
+        # 1. Intimate Partner / Husband
+        if 'husband' in s or 'intimate partner' in s:
+            df.at[idx, 'perp_intimate_partner'] = 1
+        
+        # 2. In-laws (check BEFORE parent)
+        if 'in-law' in s or 'inlaw' in s or 'in law' in s:
+            df.at[idx, 'perp_inlaw'] = 1
+        
+        # 3. Parents (remove in-law strings first)
+        clean = s.replace('father-in-law', '').replace('mother-in-law', '')
+        clean = clean.replace('father in law', '').replace('mother in law', '')
+        if 'parent' in clean or 'mother' in clean or 'father' in clean:
+            df.at[idx, 'perp_parent'] = 1
+        
+        # 4. Other Family (for exploration)
+        if 'other family' in s or 'other male family' in s:
+            df.at[idx, 'perp_other_family'] = 1
+        
+        # 5. Others
+        if 'other' in s and 'family' not in s:
+            df.at[idx, 'perp_other'] = 1
+    
+    return df
+
+
+def create_base_helpseeking_features(df: pd.DataFrame) -> pd.DataFrame:
+    """Create base help-seeking features"""
+    help_col = find_matching_column(df, ['sought help or support', 'Have you sought help'])
+    barrier_col = find_matching_column(df, ["Why didn't you seek help", "didn't you seek help"])
+    
+    if help_col:
+        normalized = df[help_col].apply(normalize_yes_no)
+        df['sought_help'] = normalized.map({'Yes': 1, 'No': 0}).astype('Int64')
+    else:
+        df['sought_help'] = pd.NA
+    
+    df['help_barrier_stigma'] = 0
+    df['help_barrier_fear'] = 0
+    df['help_barrier_no_access'] = 0  # New exploratory
+    
+    if barrier_col:
+        for idx, val in df[barrier_col].items():
+            if pd.isna(val):
+                continue
+            s = str(val).lower()
+            
+            if 'shame' in s or 'stigma' in s:
+                df.at[idx, 'help_barrier_stigma'] = 1
+            if 'fear' in s or 'retaliat' in s:
+                df.at[idx, 'help_barrier_fear'] = 1
+            if 'know where' in s or 'no access' in s or 'don\'t know' in s:
+                df.at[idx, 'help_barrier_no_access'] = 1
+    
+    return df
+
+
+# ==============================================================================
+# 5. NEW WAVE 2 STRATEGIC FEATURES (FOR ENHANCEMENT ANALYSIS)
+# ==============================================================================
+def create_new_wave2_features(df: pd.DataFrame, is_women: bool = True) -> pd.DataFrame:
+    """Create new Wave 2 strategic features for enhancement analysis"""
+    
+    # 1. Relationship Quality (Women only)
+    if is_women:
+        rel_col = find_matching_column(df, ['How would you rate your relationship', 'relationship quality'])
+        if rel_col:
+            quality_map = {
+                'Very Poor': 0, 'Poor': 1, 'Fair': 2, 'Good': 3, 'Very Good': 4, 'Excellent': 4
+            }
+            df['relationship_quality'] = df[rel_col].apply(
+                lambda x: next((v for k, v in quality_map.items() 
+                               if pd.notna(x) and k.lower() in str(x).lower()), np.nan)
+            )
+        else:
+            df['relationship_quality'] = np.nan
+    
+    # 2. Forced Intimate Acts
+    forced_col = find_matching_column(df, ['forced you into unwanted intimate acts', 'forced into intimate'])
+    if forced_col:
+        normalized = df[forced_col].apply(normalize_yes_no)
+        df['forced_intimate_acts'] = normalized.map({'Yes': 1, 'No': 0}).astype('Int64')
+    else:
+        df['forced_intimate_acts'] = pd.NA
+    
+    # 3. Sleep Duration
+    sleep_col = find_matching_column(df, ['How many hours of sleep', 'hours of sleep'])
+    if sleep_col:
+        def parse_sleep(val):
+            if pd.isna(val):
+                return np.nan
+            s = str(val).lower()
+            if 'less than 4' in s or '< 4' in s:
+                return 0
+            if '4-5' in s or '4 to 5' in s:
+                return 1
+            if '6-7' in s or '6 to 7' in s:
+                return 2
+            if '8 or more' in s or '>= 8' in s or 'more than 8' in s:
+                return 3
+            return np.nan
+        df['sleep_duration'] = df[sleep_col].apply(parse_sleep)
+    else:
+        df['sleep_duration'] = np.nan
+    
+    # 4. Camp Belonging
+    belong_col = find_matching_column(df, ['sense of belonging', 'feel you belong'])
+    if belong_col:
+        def parse_belonging(val):
+            if pd.isna(val):
+                return np.nan
+            s = str(val).lower()
+            if 'strongly disagree' in s:
+                return 1
+            if 'disagree' in s and 'strongly' not in s:
+                return 2
+            if 'neutral' in s or 'neither' in s:
+                return 3
+            if 'strongly agree' in s:
+                return 5
+            if 'agree' in s and 'strongly' not in s:
+                return 4
+            return np.nan
+        df['camp_belonging'] = df[belong_col].apply(parse_belonging)
+    else:
+        df['camp_belonging'] = np.nan
+    
+    # 5. Pre-displacement Trauma Count
+    trauma_cols = [
+        'witnessed violence in myanmar',
+        'family killed',
+        'experienced violence before fleeing',
+        'lost home',
+        'separated from family',
+        'witnessed death',
+        'physical assault before displacement',
+        'sexual violence before displacement',
+        'torture'
+    ]
+    
+    trauma_count = 0
+    for term in trauma_cols:
+        col = find_matching_column(df, [term])
+        if col:
+            normalized = df[col].apply(normalize_yes_no)
+            binary = normalized.map({'Yes': 1, 'No': 0}).fillna(0)
+            trauma_count = trauma_count + binary
+    
+    df['pre_displacement_trauma_count'] = trauma_count if isinstance(trauma_count, pd.Series) else 0
+    
+    # 6. Religiosity
+    relig_col = find_matching_column(df, ['How religious', 'religiosity', 'religious practices'])
+    if relig_col:
+        def parse_religiosity(val):
+            if pd.isna(val):
+                return np.nan
+            s = str(val).lower()
+            if 'not at all' in s or 'not religious' in s:
+                return 0
+            if 'slightly' in s or 'a little' in s:
+                return 1
+            if 'moderately' in s or 'somewhat' in s:
+                return 2
+            if 'very' in s and 'not' not in s:
+                return 3
+            if 'extremely' in s:
+                return 4
+            return np.nan
+        df['religiosity'] = df[relig_col].apply(parse_religiosity)
+    else:
+        df['religiosity'] = np.nan
+    
+    return df
+
+
+# ==============================================================================
+# 6. MAIN PREPROCESSING PIPELINE (v5)
+# ==============================================================================
+def run_preprocessing(
+    women_path: str = "Dataset/For_women_Rohingya_DV_-_all_versions_-_labels_-_2025-12-23-06-11-26.xlsx",
+    children_path: str = "Dataset/For_children_Rohingya_Dv_-_all_versions_-_labels_-_2025-12-23-06-10-51.xlsx",
+    outdir: str = "output/wave2",
+    strict_scoring: bool = True,
+    max_missing_items: int = 1
+):
+    """
+    Main preprocessing pipeline for Wave 2 data (v5)
+    
+    Args:
+        women_path: Path to women's Excel file
+        children_path: Path to children's Excel file
+        outdir: Output directory
+        strict_scoring: If True, require all items for scale scores
+        max_missing_items: If tolerant, max items allowed missing per scale
+    """
+    cleaner = Wave2DataCleaner()
+    
+    Path(outdir).mkdir(parents=True, exist_ok=True)
+    Path(f'{outdir}/logs').mkdir(exist_ok=True)
+    
+    print("="*70)
+    print("WAVE 2 PREPROCESSING PIPELINE (v5 - WITH PEER REVIEW FIXES)")
+    print("="*70)
+    print(f"Run time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"Scoring mode: {'STRICT' if strict_scoring else 'TOLERANT'}\n")
+    
+    # --- LOAD DATA ---
+    print("[STEP 1] Loading Wave 2 datasets...")
+    
+    try:
+        women_df = pd.read_excel(women_path, engine='openpyxl')
+        children_df = pd.read_excel(children_path, engine='openpyxl')
+        print(f"  ✓ Women loaded: {len(women_df)} rows, {len(women_df.columns)} columns")
+        print(f"  ✓ Children loaded: {len(children_df)} rows, {len(children_df.columns)} columns")
+    except FileNotFoundError as e:
+        print(f"  ❌ ERROR: {e}")
+        return None, None
+    
+    # --- CLEAN DATA ---
+    print("\n[STEP 2] Cleaning data (v5 improved artifact removal)...")
+    
+    women_df = cleaner.standardize_column_names(women_df)
+    women_df = cleaner.clean_all_text_cells(women_df)
+    
+    children_df = cleaner.standardize_column_names(children_df)
+    children_df = cleaner.clean_all_text_cells(children_df)
+    
+    women_df = women_df.dropna(axis=1, how='all')
+    children_df = children_df.dropna(axis=1, how='all')
+    
+    print("  ✓ Column names and text values cleaned")
+    print("  ✓ Empty parentheses and Bengali artifacts removed (v5 stronger patterns)")
+    
+    # --- CLINICAL SCORING ---
+    print("\n[STEP 3] Calculating clinical scores (dual-identifier matching)...")
+    
+    missing_allowed = 0 if strict_scoring else max_missing_items
+    
+    # Women
+    print("\n  Women:")
+    women_df, phq_items_w = convert_scale_items(women_df, PHQ9_COLUMN_IDENTIFIERS, 
+                                                 normalize_likert_0_3, LIKERT_0_3_MAP, 'PHQ-9')
+    women_df, gad_items_w = convert_scale_items(women_df, GAD7_COLUMN_IDENTIFIERS, 
+                                                 normalize_likert_0_3, LIKERT_0_3_MAP, 'GAD-7')
+    women_df, pcl_items_w = convert_scale_items(women_df, PCL5_COLUMN_IDENTIFIERS, 
+                                                 normalize_likert_0_4, LIKERT_0_4_MAP, 'PCL-5')
+    
+    print(f"    PHQ-9: {len(phq_items_w)}/9 items")
+    print(f"    GAD-7: {len(gad_items_w)}/7 items")
+    print(f"    PCL-5: {len(pcl_items_w)}/20 items")
+    
+    # Children
+    print("\n  Children:")
+    children_df, phq_items_c = convert_scale_items(children_df, PHQ9_COLUMN_IDENTIFIERS, 
+                                                    normalize_likert_0_3, LIKERT_0_3_MAP, 'PHQ-9')
+    children_df, gad_items_c = convert_scale_items(children_df, GAD7_COLUMN_IDENTIFIERS, 
+                                                    normalize_likert_0_3, LIKERT_0_3_MAP, 'GAD-7')
+    children_df, pcl_items_c = convert_scale_items(children_df, PCL5_COLUMN_IDENTIFIERS, 
+                                                    normalize_likert_0_4, LIKERT_0_4_MAP, 'PCL-5')
+    
+    print(f"    PHQ-9: {len(phq_items_c)}/9 items")
+    print(f"    GAD-7: {len(gad_items_c)}/7 items")
+    print(f"    PCL-5: {len(pcl_items_c)}/20 items")
+    
+    # Calculate totals
+    women_df = calculate_scale_total(women_df, phq_items_w, (0, 27), 'phq9_total', 9, missing_allowed)
+    women_df = calculate_scale_total(women_df, gad_items_w, (0, 21), 'gad7_total', 7, missing_allowed)
+    women_df = calculate_scale_total(women_df, pcl_items_w, (0, 80), 'pcl5_total', 20, missing_allowed)
+    
+    children_df = calculate_scale_total(children_df, phq_items_c, (0, 27), 'phq9_total', 9, missing_allowed)
+    children_df = calculate_scale_total(children_df, gad_items_c, (0, 21), 'gad7_total', 7, missing_allowed)
+    children_df = calculate_scale_total(children_df, pcl_items_c, (0, 80), 'pcl5_total', 20, missing_allowed)
+    
+    # Create outcomes
+    women_df = create_binary_outcomes(women_df)
+    women_df = create_severity_categories(women_df)
+    children_df = create_binary_outcomes(children_df)
+    children_df = create_severity_categories(children_df)
+    
+    print("\n  ✓ Clinical scores and outcomes calculated")
+    
+    # Validate scoring
+    print("\n  Score Validation:")
+    for df, name in [(women_df, 'Women'), (children_df, 'Children')]:
+        valid_phq9 = df['phq9_total'].notna().sum()
+        valid_gad7 = df['gad7_total'].notna().sum()
+        valid_pcl5 = df['pcl5_total'].notna().sum()
+        print(f"    {name}: PHQ-9={valid_phq9}/{len(df)}, GAD-7={valid_gad7}/{len(df)}, PCL-5={valid_pcl5}/{len(df)}")
+    
+    # --- BASE FEATURES ---
+    print("\n[STEP 4] Creating BASE features (matching Wave 1 EXACTLY)...")
+    
+    women_df = create_base_temporal_features(women_df)
+    women_df = create_base_dv_type_features(women_df)
+    women_df = create_base_frequency_feature(women_df)
+    women_df = create_base_perpetrator_features(women_df)
+    women_df = create_base_helpseeking_features(women_df)
+    
+    children_df = create_base_temporal_features(children_df)
+    children_df = create_base_dv_type_features(children_df)
+    children_df = create_base_frequency_feature(children_df)
+    children_df = create_base_perpetrator_features(children_df)
+    children_df = create_base_helpseeking_features(children_df)
+    
+    # Demographics - Women
+    dur_col = find_matching_column(women_df, ['Duration of Stay'])
+    if dur_col:
+        women_df['duration_stay_months'] = pd.to_numeric(women_df[dur_col], errors='coerce')
+    else:
+        women_df['duration_stay_months'] = np.nan
+    
+    hh_col = find_matching_column(women_df, ['Household Size'])
+    if hh_col:
+        women_df['Household Size'] = pd.to_numeric(women_df[hh_col], errors='coerce')
+    
+    age_col_w = find_matching_column(women_df, ['Age'])
+    if age_col_w and age_col_w != 'Age':
+        women_df['Age'] = pd.to_numeric(women_df[age_col_w], errors='coerce')
+    
+    # Demographics - Children
+    gen_col = find_matching_column(children_df, ['Gender'])
+    if gen_col:
+        children_df['gender_numeric'] = children_df[gen_col].apply(
+            lambda x: 1 if pd.notna(x) and 'male' in str(x).lower() and 'female' not in str(x).lower() else 
+                      (0 if pd.notna(x) else np.nan)
+        )
+    
+    age_col_c = find_matching_column(children_df, ['Age'])
+    if age_col_c and age_col_c != 'Age':
+        children_df['Age'] = pd.to_numeric(children_df[age_col_c], errors='coerce')
+    
+    print("  ✓ Base features created")
+    
+    # --- NEW WAVE 2 FEATURES ---
+    print("\n[STEP 5] Creating NEW Wave 2 strategic features...")
+    women_df = create_new_wave2_features(women_df, is_women=True)
+    children_df = create_new_wave2_features(children_df, is_women=False)
+    print("  ✓ New strategic features created")
+    
+    # --- VALIDATION ---
+    print("\n[STEP 6] Validating data quality...")
+    
+    women_available = [f for f in WAVE1_FEATURES_WOMEN if f in women_df.columns]
+    women_missing = [f for f in WAVE1_FEATURES_WOMEN if f not in women_df.columns]
+    
+    children_available = [f for f in WAVE1_FEATURES_CHILDREN if f in children_df.columns]
+    children_missing = [f for f in WAVE1_FEATURES_CHILDREN if f not in children_df.columns]
+    
+    print(f"  Women: {len(women_available)}/{len(WAVE1_FEATURES_WOMEN)} Wave 1 features available")
+    if women_missing:
+        print(f"    ⚠️ Missing: {women_missing}")
+    
+    print(f"  Children: {len(children_available)}/{len(WAVE1_FEATURES_CHILDREN)} Wave 1 features available")
+    if children_missing:
+        print(f"    ⚠️ Missing: {children_missing}")
+    
+    # --- FIX CONDITIONAL MISSING VALUES (v5 IMPROVED) ---
+    print("\n[STEP 7] Handling conditional missing values (v5: NaN-only fill)...")
+    
+    # v5 FIX: Only fill NaNs, don't overwrite existing values
+    # Also warn about inconsistencies
+    for df, name in [(women_df, 'Women'), (children_df, 'Children')]:
+        mask_no_dv = df['dv_12months'] == 0
+        fixed = []
+        inconsistent_count = 0
+        
+        for col in ['dv_6months', 'dv_3months', 'sought_help']:
+            if col in df.columns:
+                # Check for inconsistencies (no DV in 12mo but yes in other periods)
+                inconsistent = mask_no_dv & (df[col] == 1)
+                if inconsistent.sum() > 0:
+                    inconsistent_count += inconsistent.sum()
+                    print(f"    ⚠️ INCONSISTENCY: {inconsistent.sum()} rows have dv_12months=0 but {col}=1")
+                
+                # v5 FIX: Only fill NaNs, not existing values
+                before = df[col].isna().sum()
+                df.loc[mask_no_dv, col] = df.loc[mask_no_dv, col].fillna(0)
+                after = df[col].isna().sum()
+                if before > after:
+                    fixed.append(f"{col}:{before-after}")
+        
+        if fixed:
+            print(f"  {name}: Filled {', '.join(fixed)} conditional NaNs with 0")
+        if inconsistent_count > 0:
+            print(f"  {name}: {inconsistent_count} total inconsistent values preserved (not overwritten)")
+    
+    print("  ✓ Conditional missing values handled (v5: safer NaN-only fill)")
+    
+    # --- SAVE DATASETS ---
+    print("\n[STEP 8] Saving processed datasets...")
+    
+    women_df.to_csv(f'{outdir}/women_wave2_cleaned_scored.csv', index=False)
+    children_df.to_csv(f'{outdir}/children_wave2_cleaned_scored.csv', index=False)
+    
+    # ML-ready datasets
+    outcome_vars = ['depression', 'anxiety', 'ptsd', 'any_mh_condition']
+    score_vars = ['phq9_total', 'gad7_total', 'pcl5_total']
+    
+    # === Wave 1 Features Only (FOR BASELINE VALIDATION) ===
+    women_ml_cols = [c for c in WAVE1_FEATURES_WOMEN if c in women_df.columns] + outcome_vars + score_vars
+    children_ml_cols = [c for c in WAVE1_FEATURES_CHILDREN if c in children_df.columns] + outcome_vars + score_vars
+    
+    women_ml = women_df[women_ml_cols].copy()
+    children_ml = children_df[children_ml_cols].copy()
+    
+    women_ml.to_csv(f'{outdir}/women_wave2_ml_ready.csv', index=False)
+    children_ml.to_csv(f'{outdir}/children_wave2_ml_ready.csv', index=False)
+    
+    # === Wave 1 + New Features (FOR ENHANCEMENT ANALYSIS) ===
+    new_features_women = [f for f in NEW_WAVE2_FEATURES if f in women_df.columns]
+    new_features_children = [f for f in NEW_WAVE2_FEATURES if f in children_df.columns and f != 'relationship_quality']
+    
+    women_enhanced_cols = women_ml_cols + new_features_women
+    children_enhanced_cols = children_ml_cols + new_features_children
+    
+    women_enhanced = women_df[[c for c in women_enhanced_cols if c in women_df.columns]].copy()
+    children_enhanced = children_df[[c for c in children_enhanced_cols if c in children_df.columns]].copy()
+    
+    women_enhanced.to_csv(f'{outdir}/women_wave2_ml_ready_enhanced.csv', index=False)
+    children_enhanced.to_csv(f'{outdir}/children_wave2_ml_ready_enhanced.csv', index=False)
+    
+    print("  ✓ Datasets saved:")
+    print(f"    - {outdir}/women_wave2_cleaned_scored.csv (full)")
+    print(f"    - {outdir}/children_wave2_cleaned_scored.csv (full)")
+    print(f"    - {outdir}/women_wave2_ml_ready.csv ({len(women_ml_cols)} cols) - FOR VALIDATION")
+    print(f"    - {outdir}/children_wave2_ml_ready.csv ({len(children_ml_cols)} cols) - FOR VALIDATION")
+    print(f"    - {outdir}/women_wave2_ml_ready_enhanced.csv ({len(women_enhanced_cols)} cols) - FOR ENHANCEMENT")
+    print(f"    - {outdir}/children_wave2_ml_ready_enhanced.csv ({len(children_enhanced_cols)} cols) - FOR ENHANCEMENT")
+    
+    cleaner.save_edits_log(f'{outdir}/logs/edits_log.csv')
+    
+    # --- SUMMARY ---
+    print("\n" + "="*70)
+    print("PREPROCESSING SUMMARY")
+    print("="*70)
+    
+    print("\n[CLINICAL SCORES]")
+    for df, name in [(women_df, 'Women'), (children_df, 'Children')]:
+        valid = df['phq9_total'].notna().sum()
+        total = len(df)
+        print(f"  {name}: {valid}/{total} ({100*valid/total:.1f}%) with complete clinical scores")
+        if valid > 0:
+            print(f"    PHQ-9 mean: {df['phq9_total'].mean():.2f}")
+            print(f"    GAD-7 mean: {df['gad7_total'].mean():.2f}")
+            print(f"    PCL-5 mean: {df['pcl5_total'].mean():.2f}")
+    
+    print("\n[MENTAL HEALTH PREVALENCE]")
+    for df, name in [(women_df, 'Women'), (children_df, 'Children')]:
+        n = df['depression'].notna().sum()
+        print(f"  {name} (n={n}):")
+        print(f"    Depression: {df['depression'].mean()*100:.1f}%")
+        print(f"    Anxiety: {df['anxiety'].mean()*100:.1f}%")
+        print(f"    PTSD: {df['ptsd'].mean()*100:.1f}%")
+        print(f"    Any MH: {df['any_mh_condition'].mean()*100:.1f}%")
+    
+    print("\n[DV EXPOSURE]")
+    for df, name in [(women_df, 'Women'), (children_df, 'Children')]:
+        print(f"  {name}:")
+        print(f"    DV 12 months: {df['dv_12months'].mean()*100:.1f}%")
+        print(f"    DV 6 months: {df['dv_6months'].mean()*100:.1f}%")
+        print(f"    DV 3 months: {df['dv_3months'].mean()*100:.1f}%")
+    
+    print("\n[FEATURE COMPLETENESS]")
+    print(f"  Women Wave 1 features: {len(women_available)}/18")
+    print(f"  Children Wave 1 features: {len(children_available)}/17")
+    print(f"  Women new features: {len(new_features_women)}")
+    print(f"  Children new features: {len(new_features_children)}")
+    
+    print("\n[ML-READY MISSING VALUES]")
+    for name, ml_df in [('Women', women_ml), ('Children', children_ml)]:
+        missing = ml_df.isna().sum().sum()
+        print(f"  {name}: {missing} total missing values")
+    
+    print("\n" + "="*70)
+    print("v5 PREPROCESSING COMPLETE")
+    print("="*70)
+    
+    return women_df, children_df
+
+
+# ==============================================================================
+# 7. COMMAND LINE INTERFACE
+# ==============================================================================
+if __name__ == "__main__":
+    import argparse
+    
+    parser = argparse.ArgumentParser(description='Wave 2 Data Preprocessing (v5)')
+    parser.add_argument('--women', type=str, 
+                        default="Dataset/For_women_Rohingya_DV_-_all_versions_-_labels_-_2025-12-23-06-11-26.xlsx",
+                        help='Path to women Excel file')
+    parser.add_argument('--children', type=str,
+                        default="Dataset/For_children_Rohingya_Dv_-_all_versions_-_labels_-_2025-12-23-06-10-51.xlsx",
+                        help='Path to children Excel file')
+    parser.add_argument('--outdir', type=str, default='output/wave2',
+                        help='Output directory')
+    parser.add_argument('--tolerant', action='store_true',
+                        help='Use tolerant scoring (allow missing items)')
+    parser.add_argument('--max-missing', type=int, default=1,
+                        help='Max missing items per scale (if tolerant)')
+    
+    args = parser.parse_args()
+    
+    run_preprocessing(
+        women_path=args.women,
+        children_path=args.children,
+        outdir=args.outdir,
+        strict_scoring=not args.tolerant,
+        max_missing_items=args.max_missing
+    )
+
+# Output
+======================================================================
+WAVE 2 PREPROCESSING PIPELINE (v5 - WITH PEER REVIEW FIXES)
+======================================================================
+Run time: 2025-12-29 19:47:59
+Scoring mode: STRICT
+
+[STEP 1] Loading Wave 2 datasets...
+  ✓ Women loaded: 156 rows, 91 columns
+  ✓ Children loaded: 155 rows, 86 columns
+
+[STEP 2] Cleaning data (v5 improved artifact removal)...
+  ✓ Column names and text values cleaned
+  ✓ Empty parentheses and Bengali artifacts removed (v5 stronger patterns)
+
+[STEP 3] Calculating clinical scores (dual-identifier matching)...
+
+  Women:
+    PHQ-9: 9/9 items
+    GAD-7: 7/7 items
+    PCL-5: 20/20 items
+
+  Children:
+    PHQ-9: 9/9 items
+    GAD-7: 7/7 items
+    PCL-5: 20/20 items
+
+  ✓ Clinical scores and outcomes calculated
+
+  Score Validation:
+    Women: PHQ-9=156/156, GAD-7=156/156, PCL-5=156/156
+    Children: PHQ-9=155/155, GAD-7=155/155, PCL-5=155/155
+
+[STEP 4] Creating BASE features (matching Wave 1 EXACTLY)...
+  ✓ Base features created
+
+[STEP 5] Creating NEW Wave 2 strategic features...
+  ✓ New strategic features created
+
+[STEP 6] Validating data quality...
+  Women: 18/18 Wave 1 features available
+  Children: 17/17 Wave 1 features available
+
+[STEP 7] Handling conditional missing values (v5: NaN-only fill)...
+  Women: Filled dv_6months:57, dv_3months:57, sought_help:57 conditional NaNs with 0
+  Children: Filled dv_6months:90, dv_3months:90, sought_help:90 conditional NaNs with 0
+  ✓ Conditional missing values handled (v5: safer NaN-only fill)
+
+[STEP 8] Saving processed datasets...
+  ✓ Datasets saved:
+    - output/wave2/women_wave2_cleaned_scored.csv (full)
+    - output/wave2/children_wave2_cleaned_scored.csv (full)
+    - output/wave2/women_wave2_ml_ready.csv (25 cols) - FOR VALIDATION
+    - output/wave2/children_wave2_ml_ready.csv (24 cols) - FOR VALIDATION
+    - output/wave2/women_wave2_ml_ready_enhanced.csv (31 cols) - FOR ENHANCEMENT
+    - output/wave2/children_wave2_ml_ready_enhanced.csv (29 cols) - FOR ENHANCEMENT
+  ✓ No manual edits logged (automated cleaning only)
+
+======================================================================
+PREPROCESSING SUMMARY
+======================================================================
+
+[CLINICAL SCORES]
+  Women: 156/156 (100.0%) with complete clinical scores
+    PHQ-9 mean: 8.47
+    GAD-7 mean: 7.04
+    PCL-5 mean: 25.60
+  Children: 155/155 (100.0%) with complete clinical scores
+    PHQ-9 mean: 4.95
+    GAD-7 mean: 4.16
+    PCL-5 mean: 17.50
+
+[MENTAL HEALTH PREVALENCE]
+  Women (n=156):
+    Depression: 41.0%
+    Anxiety: 36.5%
+    PTSD: 39.1%
+    Any MH: 51.3%
+  Children (n=155):
+    Depression: 26.5%
+    Anxiety: 21.9%
+    PTSD: 20.0%
+    Any MH: 29.0%
+
+[DV EXPOSURE]
+  Women:
+    DV 12 months: 63.5%
+    DV 6 months: 48.7%
+    DV 3 months: 26.3%
+  Children:
+    DV 12 months: 41.9%
+    DV 6 months: 26.5%
+    DV 3 months: 13.5%
+
+[FEATURE COMPLETENESS]
+  Women Wave 1 features: 18/18
+  Children Wave 1 features: 17/17
+  Women new features: 6
+  Children new features: 5
+
+[ML-READY MISSING VALUES]
+  Women: 0 total missing values
+  Children: 0 total missing values
+
+======================================================================
+v5 PREPROCESSING COMPLETE
+======================================================================

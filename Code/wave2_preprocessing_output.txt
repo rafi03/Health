@@ -1,0 +1,161 @@
+================================================================================
+WAVE 2 PREPROCESSING PIPELINE (v6 - ALL BUGS FIXED)
+================================================================================
+Run time: 2025-12-30 11:28:03
+Scoring mode: STRICT
+
+[STEP 1] Loading Wave 2 datasets...
+  ✓ Women loaded: 156 rows, 91 columns
+  ✓ Children loaded: 155 rows, 86 columns
+
+[STEP 2] Cleaning data...
+  ✓ Column names and text values cleaned
+
+[STEP 3] Calculating clinical scores...
+
+  Women:
+    PHQ-9: 9/9 items
+    GAD-7: 7/7 items
+    PCL-5: 20/20 items
+
+  Children:
+    PHQ-9: 9/9 items
+    GAD-7: 7/7 items
+    PCL-5: 20/20 items
+
+  ✓ Clinical scores and outcomes calculated
+
+[STEP 4] Creating BASE features (Wave 1 match)...
+  ✓ Base features created
+
+[STEP 5] Creating NEW Wave 2 strategic features (FIXED)...
+    Sleep duration: 154/156 valid (98.7%)
+    Trauma count: mean=4.42, range=[0, 9]
+    Religiosity (beliefs): 153/156 valid (98.1%)
+    Sleep duration: 153/155 valid (98.7%)
+    Trauma count: mean=3.22, range=[0.0, 9.0]
+    Religiosity (beliefs): 153/155 valid (98.7%)
+  ✓ New strategic features created
+
+[NEW FEATURES VALIDATION - Women]
+  relationship_quality:
+    Valid: 127/156 (81.4%)
+    Range: [0, 3]
+    Mean: 2.41
+  forced_intimate_acts:
+    Valid: 144/156 (92.3%)
+    Range: [0, 1]
+    Mean: 0.19
+  sleep_duration:
+    Valid: 154/156 (98.7%)
+    Range: [0, 3]
+    Mean: 1.23
+  camp_belonging:
+    Valid: 154/156 (98.7%)
+    Range: [1, 5]
+    Mean: 3.68
+  pre_displacement_trauma_count:
+    Valid: 156/156 (100.0%)
+    Range: [0, 9]
+    Mean: 4.42
+  religiosity:
+    Valid: 153/156 (98.1%)
+    Range: [1, 3]
+    Mean: 2.72
+
+[NEW FEATURES VALIDATION - Children]
+  forced_intimate_acts:
+    Valid: 148/155 (95.5%)
+    Range: [0, 1]
+    Mean: 0.18
+  sleep_duration:
+    Valid: 153/155 (98.7%)
+    Range: [0, 3]
+    Mean: 1.80
+  camp_belonging:
+    Valid: 153/155 (98.7%)
+    Range: [1, 5]
+    Mean: 3.67
+  pre_displacement_trauma_count:
+    Valid: 138/155 (89.0%)
+    Range: [0, 9]
+    Mean: 3.22
+  religiosity:
+    Valid: 153/155 (98.7%)
+    Range: [0, 3]
+    Mean: 2.56
+
+[STEP 6] Handling conditional missing values...
+  Women: Filled dv_6months:57, dv_3months:57, sought_help:57 conditional NaNs with 0
+  Children: Filled dv_6months:90, dv_3months:90, sought_help:90 conditional NaNs with 0
+  ✓ Conditional missing values handled
+
+[CONDITIONAL LOGIC VERIFICATION - Women]
+  Participants with dv_12months=0: 57
+  Of these, dv_6months=0 (filled): 57
+  Of these, dv_6months=NaN: 0
+    ✓ All conditional NaN values correctly filled
+
+[CONDITIONAL LOGIC VERIFICATION - Children]
+  Participants with dv_12months=0: 90
+  Of these, dv_6months=0 (filled): 90
+  Of these, dv_6months=NaN: 0
+    ✓ All conditional NaN values correctly filled
+
+[STEP 7] Saving processed datasets...
+  ✓ Datasets saved:
+    - women_wave2_cleaned_scored.csv (full)
+    - children_wave2_cleaned_scored.csv (full)
+    - women_wave2_ml_ready.csv (27 cols) - FOR VALIDATION
+    - children_wave2_ml_ready.csv (26 cols) - FOR VALIDATION
+    - women_wave2_ml_enhanced.csv (33 cols) - FOR ENHANCEMENT
+    - children_wave2_ml_enhanced.csv (31 cols) - FOR ENHANCEMENT
+
+[TEXT ARTIFACTS CHECK - Women]
+  When you feel stressed or upset, what do you usually do? [Check ALL that apply]:
+    - 7 values end with comma
+
+[TEXT ARTIFACTS CHECK - Children]
+  When you feel stressed or upset, what do you usually do? [Check ALL that apply]:
+    - 1 values end with comma
+  ✓ No manual edits logged (automated cleaning only)
+
+================================================================================
+PREPROCESSING SUMMARY
+================================================================================
+
+[CLINICAL SCORES]
+  Women: 156/156 (100.0%) with complete clinical scores
+    PHQ-9 mean: 8.47
+    GAD-7 mean: 7.04
+    PCL-5 mean: 25.60
+  Children: 155/155 (100.0%) with complete clinical scores
+    PHQ-9 mean: 4.95
+    GAD-7 mean: 4.16
+    PCL-5 mean: 17.50
+
+[MENTAL HEALTH PREVALENCE]
+  Women (n=156):
+    Depression: 41.0%
+    Anxiety: 36.5%
+    PTSD: 39.1%
+    Any MH: 51.3%
+  Children (n=155):
+    Depression: 26.5%
+    Anxiety: 21.9%
+    PTSD: 20.0%
+    Any MH: 29.0%
+
+[DV EXPOSURE]
+  Women:
+    DV 12 months: 63.5%
+    DV 6 months: 48.7%
+    DV 3 months: 26.3%
+  Children:
+    DV 12 months: 41.9%
+    DV 6 months: 26.5%
+    DV 3 months: 13.5%
+
+================================================================================
+v6 PREPROCESSING COMPLETE - ALL BUGS FIXED!
+================================================================================

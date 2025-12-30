@@ -5,19 +5,53 @@
 
 ## EXECUTIVE SUMMARY
 
-### Study Evolution
-- **Original Design**: Prospective longitudinal cohort with follow-up interviews
-- **Adapted Design**: Dual-cohort cross-sectional study with temporal external validation
-- **Reason for Adaptation**: Large-scale population movements within camps made longitudinal tracking infeasible; original participants cannot be re-contacted
+### Study Evolution: From Longitudinal to External Validation Design
+
+**Original Design (Planned):**
+- Prospective longitudinal cohort study
+- Wave 1 baseline (n=609) → Wave 2 follow-up at 2 months (re-contact same participants)
+- Primary analysis: Baseline DV exposure → Future mental health outcomes (temporal precedence for causality)
+
+**Critical Field Reality Check:**
+1. **Survey fatigue in camps**: Rohingya refugees face multiple surveys daily from various NGOs and researchers
+2. **Recall unreliability**: Participants cannot reliably remember previous survey responses or distinguish between similar surveys
+3. **Population mobility**: Large-scale movements within and between camp blocks made re-contacting original participants infeasible
+4. **Practical impossibility**: Field team reported that attempting to re-contact Wave 1 participants would yield unreliable data due to confusion with other surveys
+
+**Adapted Design (Final):**
+- **Dual-cohort cross-sectional study with temporal external validation**
+- Wave 1 (n=609, collected earlier) → Development cohort
+- Wave 2 (n=400-600, collected from DIFFERENT camp blocks) → Independent validation cohort
+- **Key advantage**: True external validation on different population provides STRONGER evidence than longitudinal follow-up of same individuals (avoids optimism bias, tests model transportability)
 
 ### Final Study Structure
 - **Development Cohort (Wave 1)**: 609 participants (300 women, 309 children) - COMPLETED
+  - Original camp blocks (already collected)
+  - 18 base features for women, 17 for children
+  - Mental health prevalence: Women 77.0%, Children 59.9%
+
 - **Validation Cohort (Wave 2)**: 400-600 participants (200-300 women, 200-300 children) + 20-30 interviews
-- **Total Final Sample**: ~1,000-1,200 participants
+  - **DIFFERENT camp blocks** (geographic external validation)
+  - Same 18/17 base features PLUS 15+ new strategic questions
+  - Expected mental health prevalence: ~70-80% (similar high-risk population)
+
+- **Total Final Sample**: ~1,000-1,200 participants across TWO independent cohorts
 - **Pre-Field Preparation**: 7 days (intensive analysis and preparation)
 - **Field Collection**: 14 days
 - **Post-Field Analysis & Writing**: 30-35 days
 - **Total Timeline**: ~50-55 days from start to manuscript submission
+
+### Research Questions (REVISED for Cross-Sectional Design)
+
+**Primary Question:**
+- Can DV exposure patterns predict current mental health conditions in Rohingya refugee women and children?
+- Do models developed on Wave 1 (n=609) maintain performance on independent Wave 2 sample (n=400-600)?
+
+**Secondary Questions:**
+1. Which specific DV features are most important for identifying mental health conditions?
+2. Are these feature importance rankings stable across two independent cohorts collected months apart?
+3. Do new strategic predictors (relationship quality, coping strategies, pre-displacement trauma, socio-political factors) improve model performance?
+4. What are the lived experiences behind statistical associations? (qualitative integration)
 
 ### Wave 1 Key Findings (Already Completed)
 | Metric | Women (n=300) | Children (n=309) |
@@ -483,18 +517,26 @@ shap>=0.41.0
 **Reason:** Large-scale population displacement made follow-up infeasible
 **Advantage:** True external validation (different population) is stronger evidence than temporal follow-up of same individuals
 
-### 4. Language: Association vs Causation
+### 4. Language: Association vs Causation (CRITICAL for Cross-Sectional Design)
+
 **We CAN say:**
 - "DV is associated with mental health conditions"
-- "DV predicts mental health outcomes"
-- "DV exposure correlates with higher risk"
+- "DV exposure predicts current mental health status"
+- "DV correlates with higher prevalence of mental health conditions"
+- "The model identifies individuals with mental health conditions based on DV patterns"
+- "External validation demonstrates model transportability across different camp populations"
 
 **We CANNOT say:**
 - "DV causes mental health problems" ❌
 - "DV leads to depression" ❌
 - "DV results in PTSD" ❌
+- "DV precedes mental health conditions" ❌ (no temporal data)
+- "Baseline DV predicts future mental health" ❌ (no longitudinal follow-up)
 
-**Reason:** Cross-sectional design cannot establish temporal precedence or rule out confounding.
+**Reason:** Cross-sectional design measures DV and MH simultaneously; cannot establish temporal precedence, directionality, or rule out confounding. The study identifies *screening patterns*, not *causal pathways*.
+
+**Correct framing for manuscript:**
+> "This study develops and externally validates a machine learning screening tool to identify current mental health conditions among Rohingya refugee women and children based on domestic violence exposure patterns. While cross-sectional design precludes causal inference, the tool's performance across two independent cohorts collected from different camp blocks demonstrates geographic transportability and potential utility for population-level mental health screening in humanitarian settings."
 
 ---
 
@@ -652,59 +694,311 @@ Demographics: Age, gender_numeric
 
 ---
 
-## NEW QUESTIONS FOR WAVE 2 QUESTIONNAIRE
+## WAVE 2 QUESTIONNAIRE: NEW STRATEGIC ADDITIONS
 
-Based on findings from BMC Psychiatry paper (Das et al., 2025) and literature review, add these 7 new questions to both women and children questionnaires:
+### Overview of Wave 2 Instrument
 
-### Section: NEW STRATEGIC ADDITIONS (Add after help-seeking questions)
+**Source**: `For_women_Rohingya_DV.pdf` (KoBoToolbox form)
 
-**NEW Q1: Social Support Network**
-"How many people can you rely on if you have a serious personal problem?"
-□ 0 (No one) □ 1-2 people □ 3-4 people □ 5 or more people
+**Structure**:
+1. Same core questions as Wave 1 (demographics, DV exposure, PHQ-9, GAD-7, PCL-5)
+2. **15+ NEW questions** strategically added to enhance prediction and understanding
+3. All questions available in Bengali translation for field use
 
-*Rationale*: Social support is a key resilience factor; helps explain false negatives
+### Category 1: Relationship Quality & DV Context (NEW)
 
-**NEW Q2: Perceived Need for Mental Health Support**
-"How much do you feel you need help for emotional or mental health problems?"
-□ Not at all □ A little bit □ Moderately □ Quite a bit □ Extremely
+**Q1: Partner Relationship Quality**
+"How would you describe your current relationship with your husband/partner?"
+- □ Very good / Loving and supportive
+- □ Good / Generally positive
+- □ Fair / Some problems but manageable
+- □ Poor / Frequent conflict
+- □ Very poor / Constant conflict
 
-*Rationale*: Top predictor in BMC paper (AOR = 0.65); indicates mental health literacy
+*Feature name*: `relationship_quality` (ordinal 0-4)
+*Rationale*: May explain false negatives (DV present but good overall relationship reduces MH impact)
 
-**NEW Q3: Fulfillment of Mental Healthcare Needs**
-"If you felt you needed mental health support, were your needs met?"
-□ Fully met □ Partially met □ Not met □ Did not need support
+**Q2: Forced Unwanted Intimate Acts** (Enhanced sexual violence question)
+"Has anyone forced you into unwanted intimate acts?"
+- □ Yes
+- □ No
+- □ Prefer not to answer
 
-*Rationale*: Top predictor in BMC paper (AOR = 0.39 for fully met); highly policy-relevant
+*Feature name*: `forced_intimate_acts` (binary), `refused_sexual_q` (flag for non-response analysis)
+*Rationale*: More explicit sexual violence measure; "Prefer not to answer" captures stigma
 
-**NEW Q4: Current Mental Health Service Use**
-"Are you currently receiving any mental health care?"
-□ Yes → Where? ___________ □ No
+**Q3: Sexual Harassment Perception**
+"Do you think there is less sexual harassment in the Rohingya camps compared to other forms of gender-based violence?"
+- □ Yes → Why? (multi-select: strict religious values, limited interaction in public spaces, fear of punishment, survivors afraid to report, fear of violence from perpetrator)
+- □ No
 
-*Rationale*: Identifies those already in treatment; useful for intervention planning
+*Feature names*: `less_sexual_harassment_perception` (binary), reason flags
+*Rationale*: Social norms and reporting barriers context
 
-**NEW Q5: Nighttime Sleep Duration**
+**Q4: Which DV Form Most Severe?**
+"Which form of domestic violence do you think is most severe or harmful?"
+- □ Physical violence (beating, hitting)
+- □ Emotional or psychological violence (insulting, threatening, humiliation)
+- □ Economic violence (controlling money or resources)
+- □ Sexual violence (forced sex or unwanted touching)
+
+*Feature name*: `perceived_worst_dv_type` (categorical)
+*Rationale*: Subjective severity may differ from actual impact; helps interpret objective DV measures
+
+### Category 2: Coping Strategies (NEW)
+
+**Q5: Stress Coping Methods** (Multi-select)
+"When you feel stressed or upset, what do you usually do?"
+- □ Pray / Read religious texts
+- □ Talk to family or friends
+- □ Try to solve the problem
+- □ Try not to think about it
+- □ Get angry or irritable
+- □ Use substances (tobacco, betel nut, etc.)
+- □ Physical activity or work
+- □ Sleep or rest
+- □ Seek professional help
+
+*Feature names*: 9 binary variables (`coping_religious`, `coping_social_support`, `coping_problem_solving`, `coping_avoidance`, `coping_anger`, `coping_substances`, `coping_activity`, `coping_sleep`, `coping_professional`)
+*Composite*: `adaptive_coping_count` (religious + social + problem-solving + activity + professional)
+*Rationale*: Distinguish adaptive vs maladaptive coping; may explain resilience (false negatives)
+
+**Q6: Help Effectiveness** (For those who sought help)
+"How helpful was the support you received?"
+- □ Made things much worse
+- □ Made things somewhat worse
+- □ No change
+- □ Somewhat helpful
+- □ Very helpful
+
+*Feature name*: `help_effectiveness` (ordinal -2 to +2)
+*Rationale*: Explains help-seeking paradox from Wave 1 SHAP (help-seeking was risk factor, likely because help was ineffective)
+
+**Q7: Nighttime Sleep Duration** (For BOTH women and children)
 "On average, how many hours do you sleep at night?"
-□ Less than 5 hours □ 5-6 hours □ 7-8 hours □ More than 8 hours
+- □ Less than 5 hours
+- □ 5-6 hours
+- □ 7-8 hours
+- □ More than 8 hours
 
-*Rationale*: Significant predictor in BMC paper (AOR = 0.67 for 7-9h vs <7h); clinically actionable
+*Feature name*: `sleep_duration` (ordinal 0-3)
+*Rationale*: Sleep disturbance is core symptom of depression, anxiety, and PTSD; also protective factor when adequate; highly actionable intervention target
 
-**NEW Q6: Physical Activity Status**
-"Do you engage in prolonged physical activities (walking, work, exercise)?"
-□ No □ Yes → How often? □ Daily □ Weekly □ Monthly
+**Q8: Physical Activity Status** (For BOTH women and children)
+"Do you engage in prolonged physical activities (such as walking, work, or exercise)?"
+- □ No
+- □ Yes → How often?
+  - □ Daily
+  - □ Weekly (at least once per week)
+  - □ Monthly (less than weekly)
 
-*Rationale*: Protective factor in BMC paper (AOR = 0.51); modifiable risk factor
+*Feature names*: `physical_activity` (binary 0/1), `activity_frequency` (ordinal 0-3 where 0=None, 1=Monthly, 2=Weekly, 3=Daily)
+*Rationale*: Physical activity is protective factor for mental health; modifiable intervention target; may explain resilience in high-DV/low-MH cases
 
-**NEW Q7: Camp Block/Zone & Residential Stability**
-"Which camp block or zone do you live in?" Block/Zone: ________________
-"How many months have you lived at your current shelter?" Months: _______
+### Category 3: Socio-Political Context & Displacement Trauma (NEW ENTIRE SECTION)
 
-*Rationale*: Essential for geographic validation; residential stability affects outcomes
+**Q7: Camp Belonging**
+"I feel that I belong to the place where I currently live (the camp/community)"
+- Strongly Disagree → Strongly Agree (5-point Likert)
+
+*Feature name*: `camp_belonging` (ordinal 1-5)
+
+**Q8: Past Month Stressors** (Multi-item, frequency scale)
+"In the past month, how often have you experienced any of the following?"
+- Never / Rarely / Sometimes / Often / Always
+  - Feeling unsafe in your shelter
+  - Worried you might be forced to return to Myanmar
+  - Not enough food for your family
+  - Unable to access needed healthcare
+  - Conflicts with neighbors or camp residents
+
+*Feature names*: `unsafe_shelter_freq`, `return_worry_freq`, `food_insecurity_freq`, `healthcare_access_freq`, `neighbor_conflict_freq` (each ordinal 0-4)
+*Composite*: `camp_stressor_total` (sum of 5 items, range 0-20)
+
+**Q9: Functional Disability** (WHO Disability Assessment Schedule 2.0 adapted)
+"In the past 30 days, how much difficulty did you have in..."
+- None / Mild / Moderate / Severe / Extreme
+  - Standing for long periods such as 30 minutes
+  - Taking care of household responsibilities
+  - Learning a new task
+  - Joining in community activities
+  - Concentrating on doing something for ten minutes
+  - How much emotionally affected by health problems
+
+*Feature names*: 6 individual items (ordinal 0-4)
+*Composite*: `functional_disability_score` (sum, range 0-24)
+*Rationale*: Functional impairment may mediate DV→MH relationship
+
+**Q10: Return to Myanmar Wishes**
+"I want to return to Myanmar if it becomes safe for me and my family"
+- Strongly Disagree → Strongly Agree (5-point Likert)
+
+"If you could live safely and freely in Myanmar, do you think your mental well-being would improve?"
+- □ Yes, I would feel much better mentally
+- □ Somewhat better
+- □ No change
+- □ Worse than now
+- □ I am not sure
+
+*Feature names*: `return_desire` (ordinal), `return_mh_expectation` (ordinal)
+
+**Q11: Pre-Displacement Trauma Exposure** (Multi-select checklist)
+"Before coming to Bangladesh, did you or your family experience any of the following?"
+- □ Witnessed killing of community members
+- □ Family members killed or disappeared
+- □ Home or property destroyed
+- □ Forced labor
+- □ Arbitrary detention
+- □ Torture or severe beatings
+- □ Sexual violence
+- □ Denied emergency medical care
+- □ Children prevented from attending school
+- □ None of these
+- □ I was never in Myanmar
+- □ Prefer not to answer
+
+*Feature names*: 9 binary trauma exposure variables
+*Composite*: `pre_displacement_trauma_count` (sum 0-9)
+*Rationale*: MAJOR unmeasured confounder in Wave 1; likely explains many false negatives (high DV but MH driven by Myanmar trauma, not current DV)
+
+**Q12: Myanmar Memory Impact**
+"How often did you have nightmares or unwanted memories about events in Myanmar?"
+- Daily / Weekly / Monthly / Never / I was never in Myanmar
+
+"How much do memories or experiences from Myanmar affect your current daily life?"
+- Not at all → Extremely (5-point scale)
+
+"Which affects your current mental health more: experiences in Myanmar or experiences in the camp?"
+- □ Mostly Myanmar experiences
+- □ Mostly camp experiences
+- □ Both equally
+- □ Not sure
+
+*Feature names*: `myanmar_nightmare_freq` (ordinal), `myanmar_memory_impact` (ordinal), `myanmar_vs_camp_effect` (categorical)
+*Rationale*: Partition MH variance between past trauma vs current camp stressors
+
+**Q13: Trust & Political Views**
+"I trust officials or institutions in Myanmar to protect my rights" (5-point Likert)
+"I believe Rohingya people should have the right to vote and be represented in government" (5-point Likert)
+"I feel hopeful about the future for my children" (5-point Likert)
+"I feel safe discussing my political views openly here" (5-point Likert)
+
+*Feature names*: `trust_myanmar`, `voting_rights_belief`, `hope_for_children`, `political_safety` (each ordinal 1-5)
+*Composite*: `political_hopelessness` (reverse-coded composite)
+
+**Q14: Religious Practice & Mental Strength**
+"How would you describe yourself?"
+- □ Non-practising / secular / atheist
+- □ Not very religious
+- □ Somewhat religious
+- □ Religious
+- □ Very religious
+
+"Do you think your religious beliefs make you mentally strong?"
+- Yes always / Sometimes / Rarely / No not at all / I am not sure
+
+*Feature names*: `religiosity` (ordinal 0-4), `religion_mental_strength` (ordinal)
+*Rationale*: Resilience factor; may interact with coping strategies
 
 ### Updated Feature Count for Wave 2
-- Women: 18 base features (Wave 1) + 6 new features = **24 features**
-- Children: 17 base features (Wave 1) + 6 new features = **23 features**
 
-*Note: Base feature counts reflect actual features used in Day 3 models (after dropping zero-variance features)*
+**Women:**
+- 18 base DV features (Wave 1)
+- 1 relationship quality
+- 2 enhanced sexual violence
+- 9 coping strategies (+ 1 composite)
+- 1 help effectiveness
+- 1 camp belonging
+- 5 camp stressors (+ 1 composite)
+- 6 functional disability items (+ 1 composite)
+- 2 return to Myanmar
+- 9 pre-displacement trauma (+ 1 composite)
+- 3 Myanmar memory impact
+- 4 political/trust items (+ 1 composite)
+- 2 religious practice
+- **TOTAL: ~55-60 individual features + 5 composites**
+
+**Children:** Same structure, expected ~50-55 features
+
+### Feature Engineering for Wave 2 Analysis
+
+**Priority 1 (Add to base models for validation):**
+- All base 18/17 features (identical to Wave 1)
+
+**Priority 2 (Test incremental value):**
+- Pre-displacement trauma count (likely MAJOR predictor)
+- Adaptive coping count
+- Camp stressor total
+- Functional disability score
+- Myanmar memory impact
+
+**Priority 3 (Exploratory / manuscript discussion):**
+- Relationship quality
+- Help effectiveness (mediation analysis)
+- Political hopelessness
+- Religious coping interaction
+
+### How to Process Wave 2 Data (Step-by-Step)
+
+**Step 1: Replicate Wave 1 cleaning**
+```python
+# Use Code/day1_new.py as template
+# Create identical 18/17 base features in EXACT order
+# Apply same DataCleaner transformations
+```
+
+**Step 2: Create new Wave 2 features**
+```python
+# Coping strategies (9 binary variables)
+df['coping_religious'] = df['coping_question'].str.contains('Pray|Read religious', case=False, na=False).astype(int)
+# ... (8 more coping variables)
+df['adaptive_coping_count'] = df[['coping_religious', 'coping_social_support',
+                                    'coping_problem_solving', 'coping_activity',
+                                    'coping_professional']].sum(axis=1)
+
+# Pre-displacement trauma (9 binary + composite)
+trauma_vars = ['trauma_witnessed_killing', 'trauma_family_killed', 'trauma_home_destroyed', ...]
+df['pre_displacement_trauma_count'] = df[trauma_vars].sum(axis=1)
+
+# Camp stressors (5 ordinal + composite)
+stressor_map = {'Never': 0, 'Rarely': 1, 'Sometimes': 2, 'Often': 3, 'Always': 4}
+df['unsafe_shelter_freq'] = df['unsafe_question'].map(stressor_map)
+# ... (4 more stressors)
+df['camp_stressor_total'] = df[['unsafe_shelter_freq', 'return_worry_freq', ...]].sum(axis=1)
+```
+
+**Step 3: Verify feature alignment**
+```python
+# CRITICAL: Features must be in EXACT same order as Wave 1 for model application
+locked_models = pickle.load('wave1_LOCKED_models_2025-11-22.pkl')
+wave1_features_women = locked_models['women_features']
+
+# Check alignment
+assert all(feat in wave2_women.columns for feat in wave1_features_women), "Missing Wave 1 features!"
+```
+
+**Step 4: Apply locked models (Priority 1)**
+```python
+# Extract ONLY the 18 Wave 1 features
+X_val_women = wave2_women[wave1_features_women]
+
+# Scale using Wave 1 scaler
+X_val_scaled = locked_models['primary_model']['scaler_women'].transform(X_val_women)
+
+# Predict
+pred_proba = locked_models['primary_model']['model_women'].predict_proba(X_val_scaled)[:, 1]
+```
+
+**Step 5: Test new predictors (Priority 2)**
+```python
+# Compare performance: Base model vs Base + New predictors
+expanded_features = wave1_features_women + ['pre_displacement_trauma_count',
+                                             'adaptive_coping_count',
+                                             'camp_stressor_total']
+
+# Train new model on Wave 2
+# Compare AUC: base_only vs expanded
+```
 
 ---
 
@@ -964,90 +1258,116 @@ Pre-write the validation script that will be run on Wave 2 data:
 
 ---
 
-### Day 6: Interview Sampling Strategy & Field Materials
+### Day 6: Interview Sampling Strategy & Field Materials (REVISED)
 
-**Interview Sampling Based on Observable Criteria**
+**Interview Sampling Based on Wave 2 Observable Criteria**
 
-Since we cannot apply model predictions in the field (Wave 2 data not yet collected), use observable criteria:
+Since this is an independent validation cohort (NOT following up Wave 1 participants), use **field-calculable criteria** from Wave 2 survey responses:
 
 ```
-FIELD SCORING (Calculate immediately after each survey):
+FIELD SCORING (Calculate immediately after each Wave 2 survey):
 
 DV EXPOSURE SCORE (0-8 points):
-+ Number of DV types endorsed (0-4 points)
++ Number of DV types endorsed (0-4: physical, emotional, sexual, economic)
 + Frequency code: None=0, Rarely=1, Sometimes=2, Often=3, Very often=4
 
-PHQ-9 TOTAL: Sum of 9 items (0-27)
+MENTAL HEALTH SEVERITY:
++ PHQ-9 TOTAL: Sum of 9 items (0-27)
++ GAD-7 TOTAL: Sum of 7 items (0-21)
++ PCL-5 TOTAL: Sum of 20 items (0-80)
++ ANY_MH: Flag if PHQ-9 ≥10 OR GAD-7 ≥10 OR PCL-5 ≥33
+
+PRE-DISPLACEMENT TRAUMA COUNT:
++ Count Myanmar trauma types endorsed (checklist: 0-9)
+
+COPING STRATEGIES:
++ Count adaptive methods (religious + social + problem-solving + activity + professional)
 ```
 
-**Interview Categories:**
+**Interview Categories (REVISED for Wave 2):**
 
 | Category | Observable Criteria | Target n | Purpose |
 |----------|---------------------|----------|---------|
-| **A: High DV + High Symptoms** | DV score ≥5 AND PHQ-9 ≥10 | 6-8 | Typical high-risk pattern |
-| **B: Low DV + High Symptoms** | DV score ≤2 AND PHQ-9 ≥10 | 4-5 | Non-DV pathways to MH problems |
-| **C: High DV + Low Symptoms** | DV score ≥5 AND PHQ-9 <10 | 4-5 | Resilience pattern |
-| **D: Help-Seekers** | Sought help = Yes | 4-5 | Help-seeking experiences |
-| **E: New Question Insights** | Extreme values on new questions | 4-5 | Validate new predictors |
+| **A: High DV + High MH** | DV score ≥5 AND ANY_MH=Yes | 5-6 | Typical DV→MH pattern (true positives) |
+| **B: Low DV + High MH** | DV score ≤2 AND ANY_MH=Yes | 4-5 | Non-DV pathways (false negatives from Wave 1) |
+| **C: High DV + Low MH** | DV score ≥5 AND ANY_MH=No | 4-5 | Resilience factors (false positives from Wave 1) |
+| **D: High Myanmar Trauma** | Pre-displacement trauma ≥5 types | 3-4 | Past trauma vs current DV impact |
+| **E: Help-Seekers** | Sought help = Yes | 3-4 | Help-seeking experiences + effectiveness |
+| **F: High Adaptive Coping** | Adaptive coping count ≥4 | 2-3 | Resilience mechanisms |
+| **G: Sexual Violence** | Forced intimate acts = Yes (if willing) | 2-3 | Severe DV experiences (handle sensitively) |
 
-**Total: 22-28 interviews**
+**Total: 23-30 interviews**
+
+**Rationale for Category Changes:**
+- Categories A-C same as original plan (test model patterns)
+- **NEW Category D**: Tests hypothesis that Myanmar trauma is major unmeasured confounder explaining Wave 1 false negatives
+- **NEW Category F**: Identifies resilience mechanisms (adaptive coping) for qualitative exploration
+- **NEW Category G**: Enhanced sexual violence question may identify cases who refused original question; interview only if participant explicitly consents to discuss sensitive topic
 
 **Create Field Team Materials:**
 
-1. **Updated Survey Instrument** with 7 new questions
-2. **Interview Eligibility Card** for field calculation
-3. **Daily Reporting Template**
-4. **Data Entry Protocol**
+1. **Survey Instrument**: `For_women_Rohingya_DV.pdf` (already prepared, 18 pages with Bengali translation)
+2. **Interview Eligibility Scoring Card** (updated criteria below)
+3. **Daily Sampling Tracker** (monitor category quotas to ensure diverse sampling)
+4. **Data Entry Protocol** with new variable names and validation rules
+5. **Sensitive Topic Protocol** for Category G interviews (trauma-informed approach)
 
-**Field Team Interview Eligibility Card:**
+**Updated Field Team Interview Eligibility Card:**
 
 ```
 ═══════════════════════════════════════════════════════════════
-        INTERVIEW ELIGIBILITY - CALCULATE AFTER SURVEY
+    INTERVIEW ELIGIBILITY - WAVE 2 (INDEPENDENT COHORT)
 ═══════════════════════════════════════════════════════════════
 
 STEP 1: Calculate DV Score
-□ Number of DV types (0-4): ___
+□ DV types endorsed (0-4): ___
 □ Frequency code (0-4): ___
 → DV SCORE = ___ (sum, range 0-8)
 
-STEP 2: Calculate PHQ-9 Total
-→ PHQ-9 TOTAL = ___ (range 0-27)
+STEP 2: Calculate Mental Health Scores
+□ PHQ-9 total (0-27): ___
+□ GAD-7 total (0-21): ___
+□ PCL-5 total (0-80): ___
+→ ANY_MH? (YES if any score above cutoff): ___
 
-STEP 3: Check New Questions for Extremes
-□ Sleep < 5 hours OR > 8 hours? ___
-□ Social support = 0 (No one)? ___
-□ MH needs "Extremely" unmet? ___
+STEP 3: Count Pre-Displacement Trauma
+□ Number of Myanmar trauma types (0-9): ___
 
-STEP 4: Assign Category
+STEP 4: Count Adaptive Coping Strategies
+□ Religious/prayer: ___
+□ Talk to family/friends: ___
+□ Problem-solving: ___
+□ Physical activity: ___
+□ Seek professional help: ___
+→ ADAPTIVE COPING COUNT (0-5): ___
 
-□ Category A: DV ≥5 AND PHQ-9 ≥10
-   → High DV + High Symptoms
-   
-□ Category B: DV ≤2 AND PHQ-9 ≥10
-   → Low DV + High Symptoms
-   
-□ Category C: DV ≥5 AND PHQ-9 <10
-   → High DV + Low Symptoms (Resilient)
-   
-□ Category D: Sought help = Yes
-   → Help-Seeker
+STEP 5: Assign Interview Category
 
-□ Category E: Extreme new question values
-   → New predictor validation
+□ Category A: DV ≥5 AND ANY_MH=Yes → High DV + High MH
+□ Category B: DV ≤2 AND ANY_MH=Yes → Low DV + High MH (resilience?)
+□ Category C: DV ≥5 AND ANY_MH=No → High DV + Low MH (protected?)
+□ Category D: Myanmar trauma ≥5 → Past trauma impact
+□ Category E: Sought help = Yes → Help-seeking experiences
+□ Category F: Adaptive coping ≥4 → Resilience mechanisms
+□ Category G: Forced intimate acts = Yes → Sexual violence (ask sensitive consent)
 
-□ Not eligible for interview
+□ Not eligible for interview this time
 
-If eligible: Record contact info, ask consent for interview
+STEP 6: If Eligible
+- Explain purpose: "We're learning about mental health and support needs"
+- Ask separate verbal consent for interview (different from survey consent)
+- Schedule within 3-5 days while memory fresh
+- Record contact info securely
 
 ═══════════════════════════════════════════════════════════════
 ```
 
 **Deliverables Day 6:**
-- `field_materials/Wave2_Survey_Instrument_FINAL.pdf`
-- `field_materials/Interview_Eligibility_Card.pdf`
-- `field_materials/Daily_Reporting_Template.xlsx`
-- `field_materials/Data_Entry_Protocol.pdf`
+- `For_women_Rohingya_DV.pdf` (already exists - KoBoToolbox form)
+- `field_materials/Interview_Eligibility_Card_Wave2.pdf` (updated criteria)
+- `field_materials/Daily_Sampling_Tracker.xlsx` (quota monitoring)
+- `field_materials/Data_Entry_Protocol_Wave2.pdf` (new variable names)
+- `field_materials/Sensitive_Topic_Protocol.pdf` (trauma-informed interviewing guidelines)
 
 ---
 
@@ -1184,27 +1504,102 @@ def clean_wave2_data(df):
     return df
 ```
 
-**Create New Features for Wave 2 Questions:**
+**Create New Features for Wave 2 Strategic Additions:**
+
+See complete feature engineering code in "WAVE 2 QUESTIONNAIRE: NEW STRATEGIC ADDITIONS" section above.
+
+**Priority order for feature creation:**
 
 ```python
-# Sleep duration (ordinal)
-sleep_map = {'Less than 5 hours': 0, '5-6 hours': 1, '7-8 hours': 2, 'More than 8 hours': 3}
-df['sleep_duration'] = df['sleep_question'].map(sleep_map)
+# Priority 1: Create all 18/17 base features (identical to Wave 1)
+# Use Code/day1_new.py as template - MUST be exact match for model application
 
-# Social support (ordinal)
-support_map = {'0 (No one)': 0, '1-2 people': 1, '3-4 people': 2, '5 or more people': 3}
-df['social_support'] = df['support_question'].map(support_map)
+# Priority 2: Create new strategic features
+# Relationship quality (ordinal 0-4)
+relationship_map = {'Very poor / Constant conflict': 0, 'Poor / Frequent conflict': 1,
+                    'Fair / Some problems but manageable': 2, 'Good / Generally positive': 3,
+                    'Very good / Loving and supportive': 4}
+df['relationship_quality'] = df['relationship_question'].map(relationship_map)
 
-# Perceived need (ordinal)
-need_map = {'Not at all': 0, 'A little bit': 1, 'Moderately': 2, 'Quite a bit': 3, 'Extremely': 4}
-df['perceived_mh_need'] = df['need_question'].map(need_map)
+# Coping strategies (9 binary variables + composite)
+df['coping_religious'] = df['coping_multiselect'].str.contains('Pray|Read religious', case=False, na=False).astype(int)
+df['coping_social_support'] = df['coping_multiselect'].str.contains('Talk to family|friends', case=False, na=False).astype(int)
+df['coping_problem_solving'] = df['coping_multiselect'].str.contains('Try to solve', case=False, na=False).astype(int)
+df['coping_avoidance'] = df['coping_multiselect'].str.contains('Try not to think', case=False, na=False).astype(int)
+df['coping_anger'] = df['coping_multiselect'].str.contains('angry|irritable', case=False, na=False).astype(int)
+df['coping_substances'] = df['coping_multiselect'].str.contains('substances|tobacco|betel', case=False, na=False).astype(int)
+df['coping_activity'] = df['coping_multiselect'].str.contains('Physical activity|work', case=False, na=False).astype(int)
+df['coping_sleep'] = df['coping_multiselect'].str.contains('Sleep|rest', case=False, na=False).astype(int)
+df['coping_professional'] = df['coping_multiselect'].str.contains('professional help', case=False, na=False).astype(int)
 
-# Fulfillment (ordinal)
-fulfill_map = {'Fully met': 2, 'Partially met': 1, 'Not met': 0, 'Did not need support': np.nan}
-df['mh_need_fulfillment'] = df['fulfill_question'].map(fulfill_map)
+df['adaptive_coping_count'] = df[['coping_religious', 'coping_social_support',
+                                    'coping_problem_solving', 'coping_activity',
+                                    'coping_professional']].sum(axis=1)
 
-# Physical activity (binary + frequency)
-df['physical_activity'] = (df['activity_question'] == 'Yes').astype(int)
+# Pre-displacement trauma (9 binary + composite) - MAJOR NEW PREDICTOR
+trauma_vars = ['trauma_witnessed_killing', 'trauma_family_killed', 'trauma_home_destroyed',
+               'trauma_forced_labor', 'trauma_detention', 'trauma_torture',
+               'trauma_sexual_violence', 'trauma_denied_medical', 'trauma_school_prevented']
+
+for trauma_col in trauma_vars:
+    # Parse from multi-select checklist question
+    df[trauma_col] = df['myanmar_trauma_checklist'].str.contains(trauma_col.replace('trauma_', ''),
+                                                                   case=False, na=False).astype(int)
+
+df['pre_displacement_trauma_count'] = df[trauma_vars].sum(axis=1)
+
+# Camp stressors (5 ordinal + composite)
+stressor_freq_map = {'Never': 0, 'Rarely': 1, 'Sometimes': 2, 'Often': 3, 'Always': 4}
+df['unsafe_shelter_freq'] = df['unsafe_shelter_question'].map(stressor_freq_map)
+df['return_worry_freq'] = df['return_worry_question'].map(stressor_freq_map)
+df['food_insecurity_freq'] = df['food_question'].map(stressor_freq_map)
+df['healthcare_access_freq'] = df['healthcare_question'].map(stressor_freq_map)
+df['neighbor_conflict_freq'] = df['conflict_question'].map(stressor_freq_map)
+
+df['camp_stressor_total'] = df[['unsafe_shelter_freq', 'return_worry_freq',
+                                  'food_insecurity_freq', 'healthcare_access_freq',
+                                  'neighbor_conflict_freq']].sum(axis=1)
+
+# Functional disability (6 items + composite)
+disability_map = {'None': 0, 'Mild': 1, 'Moderate': 2, 'Severe': 3, 'Extreme': 4}
+df['disability_standing'] = df['standing_difficulty'].map(disability_map)
+df['disability_household'] = df['household_difficulty'].map(disability_map)
+df['disability_learning'] = df['learning_difficulty'].map(disability_map)
+df['disability_community'] = df['community_difficulty'].map(disability_map)
+df['disability_concentration'] = df['concentration_difficulty'].map(disability_map)
+df['disability_emotional'] = df['emotional_impact'].map(disability_map)
+
+df['functional_disability_score'] = df[['disability_standing', 'disability_household',
+                                          'disability_learning', 'disability_community',
+                                          'disability_concentration', 'disability_emotional']].sum(axis=1)
+
+# Myanmar memory impact (3 ordinal)
+nightmare_map = {'Never': 0, 'Monthly': 1, 'Weekly': 2, 'Daily': 3, 'I was never in Myanmar': np.nan}
+df['myanmar_nightmare_freq'] = df['nightmare_question'].map(nightmare_map)
+
+impact_map = {'Not at all': 0, 'A little bit': 1, 'Moderately': 2, 'Quite a bit': 3, 'Extremely': 4}
+df['myanmar_memory_impact'] = df['memory_impact_question'].map(impact_map)
+
+myanmar_effect_map = {'Mostly Myanmar experiences': 2, 'Both equally': 1, 'Mostly camp experiences': 0, 'Not sure': np.nan}
+df['myanmar_vs_camp_effect'] = df['myanmar_vs_camp_question'].map(myanmar_effect_map)
+
+# Political hopelessness (4 items + composite, reverse-coded)
+likert_map = {'Strongly Disagree': 1, 'Disagree': 2, 'Neutral': 3, 'Agree': 4, 'Strongly Agree': 5}
+df['trust_myanmar'] = df['trust_question'].map(likert_map)
+df['voting_rights_belief'] = df['voting_question'].map(likert_map)
+df['hope_for_children'] = df['hope_question'].map(likert_map)
+df['political_safety'] = df['safety_question'].map(likert_map)
+
+# Reverse-code for hopelessness (higher = more hopeless)
+df['political_hopelessness'] = (6 - df['hope_for_children']) + (6 - df['political_safety'])
+
+# Religious practice (2 ordinal)
+religiosity_map = {'Non-practising / secular / atheist': 0, 'Not very religious': 1,
+                   'Somewhat religious': 2, 'Religious': 3, 'Very religious': 4}
+df['religiosity'] = df['religiosity_question'].map(religiosity_map)
+
+religion_strength_map = {'No, not at all': 0, 'Rarely': 1, 'Sometimes': 2, 'Yes, always': 3, 'I am not sure': np.nan}
+df['religion_mental_strength'] = df['religion_strength_question'].map(religion_strength_map)
 ```
 
 **Deliverables Days 22-24:**
@@ -1317,9 +1712,11 @@ def calculate_calibration(y_true, y_pred_proba):
 
 ---
 
-### Days 29-31: Temporal Stability & SHAP Comparison
+### Days 29-31: Cross-Cohort Stability & SHAP Comparison
 
-**Compare Feature Importance Wave 1 vs Wave 2:**
+**Compare Feature Importance Across Two Independent Cohorts:**
+
+**IMPORTANT**: This is NOT "temporal stability" in the longitudinal sense (we don't have follow-up of same people). This is **cross-cohort stability** - testing if the same features remain important when models are applied to a different camp population collected months later. High correlation indicates the screening tool is robust and transportable across subpopulations.
 
 ```python
 from scipy.stats import spearmanr
