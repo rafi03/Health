@@ -1,0 +1,27 @@
+Feature,Mean_|SHAP|,Population,Model
+sleep_duration,1.456529480033469,Women,Elastic_Net
+forced_intimate_acts,1.051449743443345,Women,Elastic_Net
+dv_frequency,0.8293075916610437,Women,Elastic_Net
+Household Size,0.7516237716452314,Women,Elastic_Net
+dv_economic,0.5753622531702973,Women,Elastic_Net
+dv_sexual,0.499294436885979,Women,Elastic_Net
+perp_intimate_partner,0.47607693335584894,Women,Elastic_Net
+relationship_quality,0.40491786437970734,Women,Elastic_Net
+dv_6months,0.38355180395686095,Women,Elastic_Net
+help_barrier_fear,0.3791437411860752,Women,Elastic_Net
+dv_physical,0.2753538986892363,Women,Elastic_Net
+duration_stay_months,0.271180273694559,Women,Elastic_Net
+Age,0.26757088630721393,Women,Elastic_Net
+dv_12months,0.25726484704142033,Women,Elastic_Net
+dv_3months,0.20591421238039423,Women,Elastic_Net
+dv_emotional,0.10839087436604344,Women,Elastic_Net
+sought_help,0.07263917992554458,Women,Elastic_Net
+perp_other,0.06746742249770733,Women,Elastic_Net
+pre_displacement_trauma_count,0.0657969666865783,Women,Elastic_Net
+religiosity,0.05974118012549151,Women,Elastic_Net
+perp_parent,0.004326117486699185,Women,Elastic_Net
+help_barrier_stigma,1.5969444827529858e-05,Women,Elastic_Net
+help_barrier_no_access,0.0,Women,Elastic_Net
+perp_other_family,0.0,Women,Elastic_Net
+perp_inlaw,0.0,Women,Elastic_Net
+camp_belonging,0.0,Women,Elastic_Net

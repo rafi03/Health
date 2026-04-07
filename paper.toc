@@ -1,0 +1,94 @@
+\contentsline {section}{\numberline {1}Introduction}{6}{section.1}%
+\contentsline {subsection}{\numberline {1.1}The Rohingya Crisis and Mental Health Burden}{6}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Domestic Violence as a Mental Health Risk Factor}{6}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Machine Learning for Mental Health Prediction}{7}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Sleep Disturbance as a Transdiagnostic Marker}{7}{subsection.1.4}%
+\contentsline {subsection}{\numberline {1.5}Rationale for Mixed-Methods Integration}{7}{subsection.1.5}%
+\contentsline {subsection}{\numberline {1.6}Study Objectives}{8}{subsection.1.6}%
+\contentsline {section}{\numberline {2}Methods}{8}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Study Design and Setting}{8}{subsection.2.1}%
+\contentsline {subsubsection}{\numberline {2.1.1}Design Evolution and Rationale}{8}{subsubsection.2.1.1}%
+\contentsline {subsubsection}{\numberline {2.1.2}Model Locking Protocol}{9}{subsubsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.2}Participants and Sampling}{10}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Wave 1 (Development Cohort)}{10}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}Wave 2 (External Validation Cohort)}{10}{subsubsection.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.3}Qualitative Sub-Sample (Wave 2 Participants)}{11}{subsubsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.3}Data Collection Procedures}{11}{subsection.2.3}%
+\contentsline {subsubsection}{\numberline {2.3.1}Quantitative Data Collection}{11}{subsubsection.2.3.1}%
+\contentsline {subsubsection}{\numberline {2.3.2}Qualitative Data Collection}{11}{subsubsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.4}Outcome Measures}{12}{subsection.2.4}%
+\contentsline {subsubsection}{\numberline {2.4.1}Primary Outcome: Any Mental Health Condition}{12}{subsubsection.2.4.1}%
+\contentsline {subsubsection}{\numberline {2.4.2}Mental Health Assessment Instruments}{12}{subsubsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.5}Predictor Variables}{13}{subsection.2.5}%
+\contentsline {subsubsection}{\numberline {2.5.1}Wave 1 (Base) Domestic Violence Features}{13}{subsubsection.2.5.1}%
+\contentsline {subsubsection}{\numberline {2.5.2}Wave 2 Enhancement Features}{14}{subsubsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.6}Feature Engineering and Data Preprocessing}{15}{subsection.2.6}%
+\contentsline {subsubsection}{\numberline {2.6.1}Critical Design Decision: No Composite Features}{15}{subsubsection.2.6.1}%
+\contentsline {subsubsection}{\numberline {2.6.2}Missing Data Handling}{15}{subsubsection.2.6.2}%
+\contentsline {subsubsection}{\numberline {2.6.3}Feature Scaling}{15}{subsubsection.2.6.3}%
+\contentsline {subsection}{\numberline {2.7}Machine Learning Models}{15}{subsection.2.7}%
+\contentsline {subsubsection}{\numberline {2.7.1}1. Elastic Net Logistic Regression}{15}{subsubsection.2.7.1}%
+\contentsline {subsubsection}{\numberline {2.7.2}2. Random Forest}{16}{subsubsection.2.7.2}%
+\contentsline {subsubsection}{\numberline {2.7.3}3. XGBoost (eXtreme Gradient Boosting)}{16}{subsubsection.2.7.3}%
+\contentsline {subsubsection}{\numberline {2.7.4}4. CatBoost}{17}{subsubsection.2.7.4}%
+\contentsline {subsubsection}{\numberline {2.7.5}Training and Validation Strategy}{17}{subsubsection.2.7.5}%
+\contentsline {subsection}{\numberline {2.8}Model Evaluation Metrics}{18}{subsection.2.8}%
+\contentsline {subsubsection}{\numberline {2.8.1}Discrimination Performance}{18}{subsubsection.2.8.1}%
+\contentsline {subsubsection}{\numberline {2.8.2}Calibration}{18}{subsubsection.2.8.2}%
+\contentsline {subsubsection}{\numberline {2.8.3}External Validation Performance Assessment}{18}{subsubsection.2.8.3}%
+\contentsline {subsection}{\numberline {2.9}Feature Importance Analysis: SHAP Values}{19}{subsection.2.9}%
+\contentsline {subsubsection}{\numberline {2.9.1}SHAP Value Calculation}{19}{subsubsection.2.9.1}%
+\contentsline {subsubsection}{\numberline {2.9.2}Global Feature Importance}{19}{subsubsection.2.9.2}%
+\contentsline {subsubsection}{\numberline {2.9.3}Temporal Stability Analysis}{19}{subsubsection.2.9.3}%
+\contentsline {subsection}{\numberline {2.10}Qualitative Data Analysis}{19}{subsection.2.10}%
+\contentsline {subsubsection}{\numberline {2.10.1}Thematic Analysis}{19}{subsubsection.2.10.1}%
+\contentsline {subsubsection}{\numberline {2.10.2}Integration of Quantitative and Qualitative Findings}{20}{subsubsection.2.10.2}%
+\contentsline {subsection}{\numberline {2.11}Ethical Considerations}{20}{subsection.2.11}%
+\contentsline {subsection}{\numberline {2.12}Software and Reproducibility}{20}{subsection.2.12}%
+\contentsline {section}{\numberline {3}Results}{21}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Sample Characteristics}{21}{subsection.3.1}%
+\contentsline {subsubsection}{\numberline {3.1.1}Wave 1 (Development Cohort)}{21}{subsubsection.3.1.1}%
+\contentsline {subsubsection}{\numberline {3.1.2}Wave 2 (External Validation Cohort)}{21}{subsubsection.3.1.2}%
+\contentsline {subsubsection}{\numberline {3.1.3}Comparison of Wave 1 vs Wave 2 Samples}{21}{subsubsection.3.1.3}%
+\contentsline {subsection}{\numberline {3.2}Mental Health and Domestic Violence Prevalence}{22}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Wave 1: High Burden Documented}{22}{subsubsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.3}Wave 1 Model Development Performance}{23}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}External Validation Results}{24}{subsection.3.4}%
+\contentsline {subsubsection}{\numberline {3.4.1}Quantitative Performance Maintenance}{24}{subsubsection.3.4.1}%
+\contentsline {subsubsection}{\numberline {3.4.2}Robustness Check: Secondary Models}{24}{subsubsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.5}Temporal Stability of Feature Importance}{24}{subsection.3.5}%
+\contentsline {subsubsection}{\numberline {3.5.1}High Correlation in Feature Rankings}{24}{subsubsection.3.5.1}%
+\contentsline {subsubsection}{\numberline {3.5.2}Top Predictors: Consistent Across Waves}{25}{subsubsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.6}Enhancement Analysis: Strategic New Predictors}{25}{subsection.3.6}%
+\contentsline {subsubsection}{\numberline {3.6.1}Performance Improvement with New Features}{25}{subsubsection.3.6.1}%
+\contentsline {subsubsection}{\numberline {3.6.2}BREAKTHROUGH FINDING: Sleep Duration as Strongest Predictor}{26}{subsubsection.3.6.2}%
+\contentsline {subsection}{\numberline {3.7}Qualitative Findings: Mechanistic Validation}{28}{subsection.3.7}%
+\contentsline {subsubsection}{\numberline {3.7.1}Theme 1: Sleep Disruption as Primary Pathway to Distress}{29}{subsubsection.3.7.1}%
+\contentsline {subsubsection}{\numberline {3.7.2}Theme 2: Domestic Violence and Everyday Fear}{30}{subsubsection.3.7.2}%
+\contentsline {subsubsection}{\numberline {3.7.3}Theme 3: Camp and Household Stressors}{31}{subsubsection.3.7.3}%
+\contentsline {subsubsection}{\numberline {3.7.4}Theme 4: Current Problems Outweigh Past Trauma}{32}{subsubsection.3.7.4}%
+\contentsline {subsubsection}{\numberline {3.7.5}Theme 5: Coping Strategies and Emotional Relief}{33}{subsubsection.3.7.5}%
+\contentsline {subsubsection}{\numberline {3.7.6}Theme 6: Hidden Stressors and Non-disclosure}{34}{subsubsection.3.7.6}%
+\contentsline {subsection}{\numberline {3.8}Summary of Key Findings}{35}{subsection.3.8}%
+\contentsline {section}{\numberline {4}Discussion}{35}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Principal Findings}{35}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Comparison with Existing Literature}{36}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.2.1}External Validation Performance}{36}{subsubsection.4.2.1}%
+\contentsline {subsubsection}{\numberline {4.2.2}Sleep Disturbance as Transdiagnostic Marker}{36}{subsubsection.4.2.2}%
+\contentsline {subsubsection}{\numberline {4.2.3}Domestic Violence and Mental Health in Refugees}{36}{subsubsection.4.2.3}%
+\contentsline {subsubsection}{\numberline {4.2.4}Religiosity as Protective Factor}{37}{subsubsection.4.2.4}%
+\contentsline {subsection}{\numberline {4.3}Clinical and Implementation Implications}{37}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {4.3.1}Screening Entry Point: The Sleep Question}{37}{subsubsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.2}Implementation in Resource-Limited Settings}{38}{subsubsection.4.3.2}%
+\contentsline {subsubsection}{\numberline {4.3.3}Addressing False Negatives: The Hidden Stressor Problem}{38}{subsubsection.4.3.3}%
+\contentsline {subsubsection}{\numberline {4.3.4}Leveraging Protective Factors}{39}{subsubsection.4.3.4}%
+\contentsline {subsection}{\numberline {4.4}Strengths and Limitations}{39}{subsection.4.4}%
+\contentsline {subsubsection}{\numberline {4.4.1}Strengths}{39}{subsubsection.4.4.1}%
+\contentsline {subsubsection}{\numberline {4.4.2}Limitations}{40}{subsubsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.5}Future Research Directions}{41}{subsection.4.5}%
+\contentsline {subsubsection}{\numberline {4.5.1}Prospective Implementation Studies}{41}{subsubsection.4.5.1}%
+\contentsline {subsubsection}{\numberline {4.5.2}Longitudinal Cohort Studies}{41}{subsubsection.4.5.2}%
+\contentsline {subsubsection}{\numberline {4.5.3}External Validation in Other Refugee Populations}{41}{subsubsection.4.5.3}%
+\contentsline {subsubsection}{\numberline {4.5.4}Intervention Development and Testing}{42}{subsubsection.4.5.4}%
+\contentsline {subsubsection}{\numberline {4.5.5}Methodological Advances}{42}{subsubsection.4.5.5}%
+\contentsline {subsection}{\numberline {4.6}Conclusions}{42}{subsection.4.6}%

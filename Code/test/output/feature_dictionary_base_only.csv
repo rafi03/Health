@@ -1,0 +1,26 @@
+Feature,Type,Description,Values,Category
+dv_12months,Binary,Domestic violence in past 12months,"0=No, 1=Yes",Temporal
+dv_6months,Binary,Domestic violence in past 6months,"0=No, 1=Yes",Temporal
+dv_3months,Binary,Domestic violence in past 3months,"0=No, 1=Yes",Temporal
+dv_physical,Binary,Physical violence,"0=No, 1=Yes",Type
+dv_emotional,Binary,Emotional violence,"0=No, 1=Yes",Type
+dv_sexual,Binary,Sexual violence,"0=No, 1=Yes",Type
+dv_economic,Binary,Economic violence,"0=No, 1=Yes",Type
+dv_frequency,Ordinal,Frequency of DV in past 12 months,"0=Never/No DV, 1=Rarely (1-2), 2=Sometimes (3-5), 3=Often (6-10), 4=Very often (>10)",Frequency
+perp_intimate_partner,Binary,Intimate partner perpetrator,"0=No, 1=Yes",Perpetrator
+perp_parent,Binary,Parent perpetrator,"0=No, 1=Yes",Perpetrator
+perp_inlaw,Binary,In-law perpetrator,"0=No, 1=Yes",Perpetrator
+perp_other_family,Binary,Other family perpetrator,"0=No, 1=Yes",Perpetrator
+perp_other,Binary,Other perpetrator,"0=No, 1=Yes",Perpetrator
+sought_help,Binary,Sought help for DV,"0=No, 1=Yes",Help-seeking
+help_barrier_stigma,Binary,Barrier: Stigma/shame,"0=No, 1=Yes",Help-seeking
+help_barrier_fear,Binary,Barrier: Fear/retaliation,"0=No, 1=Yes",Help-seeking
+help_barrier_no_access,Binary,Barrier: No access to services,"0=No, 1=Yes",Help-seeking
+Age,Continuous,Age in years,Numeric,Demographic
+Household Size,Discrete,Number of household members (Women only),Numeric,Demographic
+duration_stay_months,Continuous,Duration of stay in camp in months (Women only),Numeric,Demographic
+gender_numeric,Binary,Gender (Children only),"0=Female, 1=Male",Demographic
+depression,Binary,Moderate-severe depression (PHQ-9 ≥10),"0=No, 1=Yes",Outcome
+anxiety,Binary,Moderate-severe anxiety (GAD-7 ≥10),"0=No, 1=Yes",Outcome
+ptsd,Binary,Probable PTSD (PCL-5 ≥33),"0=No, 1=Yes",Outcome
+any_mh_condition,Binary,Any mental health condition (PRIMARY OUTCOME),"0=No, 1=Yes",Outcome

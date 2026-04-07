@@ -1,0 +1,24 @@
+
+================================================================================
+DAY 4 ANALYSIS COMPLETE (NATIVE XGBOOST FIX)
+================================================================================
+Date: 2025-11-22 19:05:43
+XGBoost Status: SUCCESS (Native Method)
+
+WOMEN - TOP 5 FEATURES
+             Feature  Mean_Importance
+          dv_6months         0.928697
+        dv_frequency         0.746766
+      Household Size         0.681096
+duration_stay_months         0.574520
+                 Age         0.574346
+
+CHILDREN - TOP 5 FEATURES
+            Feature  Mean_Importance
+        sought_help         0.988841
+                Age         0.800630
+        dv_economic         0.525298
+       dv_frequency         0.333233
+help_barrier_stigma         0.255257
+
+All outputs saved to output/shap/

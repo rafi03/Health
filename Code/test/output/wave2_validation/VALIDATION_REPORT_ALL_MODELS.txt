@@ -1,0 +1,91 @@
+================================================================================
+WAVE 2 EXTERNAL VALIDATION REPORT - ALL 6 MODELS
+================================================================================
+Generated: 2026-02-15 17:08:53
+Lock Date: 2025-11-22
+
+
+MODELS VALIDATED:
+  1. Elastic_Net
+  2. Random_Forest
+  3. XGBoost
+  4. CatBoost
+  5. SVM
+  6. GBM
+
+
+VALIDATION COHORT:
+  Women: N=156, Prevalence=27.6%
+  Children: N=155, Prevalence=19.4%
+
+
+================================================================================
+VALIDATION PERFORMANCE
+================================================================================
+
+WOMEN:
+  Model            Wave2_AUC  Wave1_AUC   AUC_Drop   Sens   Spec
+  --------------- ---------- ---------- ---------- ------ ------
+  Elastic_Net          0.559      0.826      0.267  1.000  0.000
+  Random_Forest        0.576      0.803      0.227  0.465  0.628
+  XGBoost              0.402      0.771      0.369  0.698  0.292
+  CatBoost             0.457      0.800      0.343  0.744  0.097
+  SVM                  0.500        N/A        N/A  1.000  0.000
+  GBM                  0.433        N/A        N/A  0.698  0.230
+
+CHILDREN:
+  Model            Wave2_AUC  Wave1_AUC   AUC_Drop   Sens   Spec
+  --------------- ---------- ---------- ---------- ------ ------
+  Elastic_Net          0.776      0.781      0.004  0.500  0.832
+  Random_Forest        0.653      0.789      0.136  0.167  0.984
+  XGBoost              0.509      0.789      0.280  0.300  0.888
+  CatBoost             0.486      0.762      0.276  0.200  0.928
+  SVM                  0.507        N/A        N/A  0.333  0.832
+  GBM                  0.451        N/A        N/A  0.333  0.800
+
+
+================================================================================
+KEY FINDINGS
+================================================================================
+
+Women:
+  Best model: Random_Forest (AUC = 0.576)
+  Mean AUC drop: 0.302
+  Min AUC drop: 0.227 (Random_Forest)
+  Max AUC drop: 0.369 (XGBoost)
+
+Children:
+  Best model: Elastic_Net (AUC = 0.776)
+  Mean AUC drop: 0.174
+  Min AUC drop: 0.004 (Elastic_Net)
+  Max AUC drop: 0.280 (XGBoost)
+
+
+================================================================================
+INTERPRETATION
+================================================================================
+
+AUC Drop Interpretation:
+  < 0.05: Excellent external validation
+  < 0.10: Good external validation
+  < 0.15: Fair external validation
+  ≥ 0.15: Poor external validation
+
+
+NOTE: SVM and GBM models were locked in Wave 1 but did not have
+      Wave 1 performance metrics stored, so AUC drop cannot be calculated.
+      However, their Wave 2 performance is reported above.
+
+
+================================================================================
+OUTPUT FILES
+================================================================================
+
+Metrics:
+  output/wave2_validation/tables/validation_metrics_ALL_MODELS.csv
+
+Figures:
+  output/wave2_validation/figures/roc_comparison_ALL_MODELS.png
+  output/wave2_validation/figures/calibration_curves_ALL_MODELS.png
+
+================================================================================

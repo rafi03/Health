@@ -1,0 +1,19 @@
+Feature,Mean_|SHAP|,Population,Wave
+dv_12months,1.338375271867595,Women,Wave2
+dv_frequency,0.9041797740165319,Women,Wave2
+dv_6months,0.834854025515287,Women,Wave2
+dv_physical,0.5970266039216002,Women,Wave2
+dv_emotional,0.5577951420385363,Women,Wave2
+sought_help,0.540935588215372,Women,Wave2
+perp_inlaw,0.35796294157633685,Women,Wave2
+perp_other,0.30984364322768276,Women,Wave2
+duration_stay_months,0.3049380667906006,Women,Wave2
+dv_sexual,0.23674305468874138,Women,Wave2
+Household Size,0.2299617466976926,Women,Wave2
+dv_economic,0.17139117905072798,Women,Wave2
+help_barrier_stigma,0.15641763593139582,Women,Wave2
+dv_3months,0.11556293951299401,Women,Wave2
+perp_parent,0.08038853495059868,Women,Wave2
+perp_intimate_partner,0.07162626134982371,Women,Wave2
+Age,0.043409690151744014,Women,Wave2
+help_barrier_fear,0.0,Women,Wave2

@@ -1,0 +1,19 @@
+Feature,Mean_Abs_SHAP,Importance_Rank
+dv_6months,0.8467308,1
+Age,0.6316627,2
+duration_stay_months,0.54351926,3
+Household Size,0.53097105,4
+dv_frequency,0.48279944,5
+dv_economic,0.43840602,6
+dv_emotional,0.28694525,7
+dv_physical,0.24479896,8
+dv_3months,0.1973768,9
+sought_help,0.12941004,10
+perp_other,0.09456212,11
+perp_inlaw,0.06435744,12
+perp_intimate_partner,0.055233937,13
+dv_12months,0.012457817,14
+dv_sexual,0.0034328515,15
+help_barrier_fear,0.0,16
+help_barrier_stigma,0.0,17
+perp_parent,0.0,18

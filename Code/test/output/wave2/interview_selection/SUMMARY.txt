@@ -1,0 +1,64 @@
+
+================================================================================
+INTERVIEW PARTICIPANT SELECTION SUMMARY
+================================================================================
+Generated: 2025-12-30 18:43:40
+
+HOUSEHOLD ID COLUMNS USED
+================================================================================
+Women:    Unique Household Number
+Children: Unique Household Number
+
+Sample IDs:
+  Women:    ['C17-A03-83B', 'C17-A03-73A', 'C17-A03-30C']
+  Children: ['C17-A03-35A', 'C17-B01-77B', 'C17-B01-44D']
+
+PARTICIPANTS SELECTED
+================================================================================
+Total: 30 interviews
+
+Women (n=15):
+  Group A (Concordant High): 5
+  Group B (False Positive):  5
+  Group C (False Negative):  5
+
+Children (n=15):
+  Group A (Concordant High): 5
+  Group B (False Positive):  5
+  Group C (False Negative):  5
+
+STRATIFICATION GROUPS
+================================================================================
+
+GROUP A - Concordant High Risk
+- Model predicted high + Actually high
+- Purpose: Understand typical DV to mental health pathway
+- Interview: How does violence affect you? Daily experiences?
+
+GROUP B - False Positive (Resilient)
+- Model predicted high + Actually low  
+- Purpose: Identify protective factors
+- Interview: What keeps you strong? Support systems? Coping?
+
+GROUP C - False Negative (Hidden)
+- Model predicted low + Actually high
+- Purpose: Uncover hidden stressors
+- Interview: What worries you? Barriers to disclosure?
+
+FILES CREATED
+================================================================================
+1. WOMEN_interview_list.csv - Main file for women interviews
+2. CHILDREN_interview_list.csv - Main file for children interviews
+3. WOMEN_complete.csv - Complete records with all variables
+4. CHILDREN_complete.csv - Complete records with all variables
+5. SUMMARY.txt - This file
+
+NEXT STEPS
+================================================================================
+1. Open CSV files to verify household IDs match your records
+2. Share with field team
+3. Schedule interviews (January 2026)
+4. Follow interview protocols
+5. Transcribe and analyze
+
+================================================================================

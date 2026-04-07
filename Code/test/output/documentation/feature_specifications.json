@@ -1,0 +1,100 @@
+{
+  "women": {
+    "features": [
+      "dv_12months",
+      "dv_6months",
+      "dv_3months",
+      "dv_physical",
+      "dv_emotional",
+      "dv_sexual",
+      "dv_economic",
+      "dv_frequency",
+      "perp_intimate_partner",
+      "perp_parent",
+      "perp_inlaw",
+      "perp_other",
+      "sought_help",
+      "help_barrier_stigma",
+      "help_barrier_fear",
+      "Age",
+      "Household Size",
+      "duration_stay_months"
+    ],
+    "n_features": 18,
+    "feature_types": {
+      "dv_12months": "numeric",
+      "dv_6months": "numeric",
+      "dv_3months": "numeric",
+      "dv_physical": "numeric",
+      "dv_emotional": "numeric",
+      "dv_sexual": "numeric",
+      "dv_economic": "numeric",
+      "dv_frequency": "numeric",
+      "perp_intimate_partner": "numeric",
+      "perp_parent": "numeric",
+      "perp_inlaw": "numeric",
+      "perp_other": "numeric",
+      "sought_help": "numeric",
+      "help_barrier_stigma": "numeric",
+      "help_barrier_fear": "numeric",
+      "Age": "numeric",
+      "Household Size": "numeric",
+      "duration_stay_months": "numeric"
+    },
+    "preprocessing": {
+      "scaling": "StandardScaler",
+      "missing_handling": "None - no missing values expected",
+      "zero_variance_check": "Applied during training"
+    }
+  },
+  "children": {
+    "features": [
+      "dv_12months",
+      "dv_6months",
+      "dv_3months",
+      "dv_physical",
+      "dv_emotional",
+      "dv_sexual",
+      "dv_economic",
+      "dv_frequency",
+      "perp_intimate_partner",
+      "perp_parent",
+      "perp_inlaw",
+      "perp_other",
+      "sought_help",
+      "help_barrier_stigma",
+      "help_barrier_fear",
+      "Age",
+      "gender_numeric"
+    ],
+    "n_features": 17,
+    "feature_types": {
+      "dv_12months": "numeric",
+      "dv_6months": "numeric",
+      "dv_3months": "numeric",
+      "dv_physical": "numeric",
+      "dv_emotional": "numeric",
+      "dv_sexual": "numeric",
+      "dv_economic": "numeric",
+      "dv_frequency": "numeric",
+      "perp_intimate_partner": "numeric",
+      "perp_parent": "numeric",
+      "perp_inlaw": "numeric",
+      "perp_other": "numeric",
+      "sought_help": "numeric",
+      "help_barrier_stigma": "numeric",
+      "help_barrier_fear": "numeric",
+      "Age": "numeric",
+      "gender_numeric": "numeric"
+    },
+    "preprocessing": {
+      "scaling": "StandardScaler",
+      "missing_handling": "None - no missing values expected",
+      "zero_variance_check": "Applied during training"
+    }
+  },
+  "metadata": {
+    "lock_date": "2025-11-22",
+    "version": "LOCKED_v1.0"
+  }
+}

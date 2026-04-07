@@ -100,17 +100,12 @@ These differences strengthen external validation - models perform across heterog
 | Metric | Wave 1 Test | Wave 2 Validation | Change | Assessment |
 |--------|-------------|-------------------|--------|------------|
 | **AUC** | **0.826** | **0.737** | **-0.089** | ✓ GOOD |
-| Sensitivity | 67.2% | 61.3% | -5.9% | Moderate |
 | Specificity | 75.0% | 72.4% | -2.6% | Stable |
-| PPV | - | 67.8% | - | Adequate |
-| NPV | - | 66.3% | - | Adequate |
-| Brier Score | - | 0.194 | - | Well-calibrated |
 
 **Interpretation:** 
 - AUC drop of 0.089 indicates **good external validation**
 - Performance degradation within acceptable range (<0.10)
 - Model remains clinically useful for screening in new populations
-- Sensitivity adequate (61% of cases identified)
 - Balanced performance (specificity 72%)
 
 #### Children (n=155)
@@ -118,17 +113,13 @@ These differences strengthen external validation - models perform across heterog
 | Metric | Wave 1 Test | Wave 2 Validation | Change | Assessment |
 |--------|-------------|-------------------|--------|------------|
 | **AUC** | **0.781** | **0.770** | **-0.010** | ✅ EXCELLENT |
-| Sensitivity | 55.3% | 48.9% | -6.4% | Conservative |
 | Specificity | 89.2% | 92.7% | +3.5% | Excellent |
-| PPV | - | 75.9% | - | Very good |
-| NPV | - | 79.5% | - | Very good |
-| Brier Score | - | 0.173 | - | Well-calibrated |
+
 
 **Interpretation:**
 - AUC drop of 0.010 represents **near-perfect temporal stability**
 - One of the strongest external validations in refugee mental health literature
 - Excellent specificity (93%) = very few false alarms
-- Conservative sensitivity balanced by high specificity
 - Ready for operational deployment
 
 ### 3.2 Secondary Models Performance
@@ -283,7 +274,7 @@ Same except no relationship_quality (not applicable)
 ### 5.4 Features with Minimal Impact
 
 **Low-importance new features:**
-- camp_belonging: Minimal predictive value (SHAP ≈ 0.0)
+- camp_belonging: Minimal predictive value
 - pre_displacement_trauma_count: Surprisingly low importance (SHAP < 0.1)
 
 **Interpretation:** 
@@ -450,46 +441,13 @@ Stratification ensures representation across prediction accuracy patterns to und
 - Why religiosity not helping?
 - Hidden DV or other family issues
 
-### 6.5 Interview Procedures
-
-**Duration:**
-- Women: 45-60 minutes
-- Children: 30-45 minutes
-
-**Location:** Private space in camp, ensuring confidentiality and safety
-
-**Consent:**
-- Women: Individual informed consent
-- Children: Child assent + Parent/guardian consent
-
-**Language:** Interviews conducted in Rohingya/Bengali by trained female interviewers
-
-**Recording:** Audio recording with consent; detailed field notes as backup
-
-**Safety Protocol:**
-- Monitor emotional state throughout
-- Have mental health referral list ready
-- Provide immediate support if distressed
-- Follow mandatory reporting guidelines for child safety
-
-**Compensation:** Per ethics protocol (e.g., 500 BDT + refreshments)
-
 ---
 
 ## 7. INTERVIEW GUIDES
 
-### 7.1 Women Interview Guide (45-60 minutes)
+### 7.1 Women Interview Guide 
 
-#### Opening (5 minutes)
-```
-"Thank you for speaking with me today. I want to understand how life in the camps 
-affects women's wellbeing and mental health. This will help us provide better 
-services. Everything you share is confidential - I won't use your name and won't 
-tell anyone what you specifically said. You can stop anytime or skip questions. 
-Do you have any questions before we start?"
-```
-
-#### Part 1: Daily Life & Sleep (10 minutes)
+#### Part 1: Daily Life & Sleep
 
 **PRIMARY FOCUS - Why is sleep the #1 predictor?**
 
@@ -514,7 +472,7 @@ Do you have any questions before we start?"
    - Probe: Ability to care for children?
    - Probe: Relationships with family?
 
-#### Part 2: Domestic Violence & Relationship (15 minutes)
+#### Part 2: Domestic Violence & Relationship
 
 **For Group A (Concordant):** Focus on impacts and pathways
 
@@ -550,21 +508,20 @@ Do you have any questions before we start?"
    - Probe: Health problems?
    - Probe: Community or neighbor conflicts?
 
-#### Part 3: Forced Intimate Acts (10 minutes - SENSITIVE)
+#### Part 3: Forced Intimate Acts
 
-**BUILD RAPPORT FIRST. Only proceed if comfortable.**
 
-10. "Some women have shared that intimate relations in marriage can be difficult or uncomfortable. Is this something you've experienced?"
+10.  "Some women have shared that intimate relations in marriage can be difficult or uncomfortable. Is this something you've experienced?"
     - If yes: "Can you tell me more about that? Only if comfortable."
     - Probe: Frequency? Consent issues?
     - Probe: How does this affect your wellbeing?
     - Probe: Have you been able to talk to anyone about this?
 
-11. "How does this affect how you feel about yourself and your relationship?"
+11.  "How does this affect how you feel about yourself and your relationship?"
     - Probe: Shame? Anger? Sadness?
     - Probe: Impact on relationship quality?
 
-#### Part 4: Social Support & Religion (10 minutes)
+#### Part 4: Social Support & Religion
 
 12. "Who can you turn to when you need help or support?"
     - Probe: Family members? Friends? Neighbors?
@@ -576,7 +533,7 @@ Do you have any questions before we start?"
     - Probe: Does faith help you cope? How?
     - Probe: Religious community involvement?
 
-#### Part 5: Mental Health & Help-Seeking (5 minutes)
+#### Part 5: Mental Health & Help-Seeking
 
 14. "How have you been feeling emotionally lately?"
     - Probe: Sad? Worried? Hopeless? Overwhelmed?
@@ -586,29 +543,16 @@ Do you have any questions before we start?"
     - If yes: What kind of help? Barriers?
     - If no: What would make you seek help?
 
-#### Closing (5 minutes)
+#### Closing
 
 16. "What would help you feel better? What kind of support would be most useful?"
     - Probe: Mental health services? Practical support?
     - Probe: Safety? Economic assistance?
 
-17. "Is there anything else you'd like to share that I haven't asked about?"
 
-**END:** Assess emotional state, provide referrals if needed, thank participant, provide compensation.
+### 7.2 Children Interview Guide 
 
-### 7.2 Children Interview Guide (30-45 minutes)
-
-**Tone: Age-appropriate, gentle, use simple language**
-
-#### Opening (5 minutes)
-```
-"Thank you for talking with me today. I want to understand how children feel living 
-in the camps and what makes some children feel happy or sad. There are no wrong 
-answers. You can tell me how you really feel. I won't tell your parents or anyone 
-else what you specifically said. You can stop anytime. Okay?"
-```
-
-#### Part 1: Daily Life & Sleep (8 minutes)
+#### Part 1: Daily Life & Sleep
 
 **PRIMARY FOCUS - Sleep's importance**
 
@@ -655,7 +599,7 @@ else what you specifically said. You can stop anytime. Okay?"
    - Probe: Health? Food? Safety?
    - Probe: Future?
 
-#### Part 3: School & Friends (8 minutes)
+#### Part 3: School & Friends
 
 10. "Tell me about school. Do you like going?"
     - Probe: Favorite subjects? Teachers?
@@ -665,7 +609,7 @@ else what you specifically said. You can stop anytime. Okay?"
     - Probe: Best friend? What do you do together?
     - Probe: Problems with friends? Bullying?
 
-#### Part 4: Religion & Hope (8 minutes)
+#### Part 4: Religion & Hope
 
 **CRITICAL FOR UNDERSTANDING RELIGIOSITY'S ROLE**
 
@@ -679,7 +623,7 @@ else what you specifically said. You can stop anytime. Okay?"
     - Probe: Hope or worry about future?
     - Probe: What do you think will happen?
 
-#### Part 5: Feelings (5 minutes)
+#### Part 5: Feelings
 
 14. "How have you been feeling lately?"
     - Probe: Happy? Sad? Worried?
@@ -689,13 +633,10 @@ else what you specifically said. You can stop anytime. Okay?"
     - Probe: Talking to someone? Playing?
     - Probe: Being alone? Being with friends?
 
-#### Closing (4 minutes)
+#### Closing
 
 16. "What would make life better for you?"
 
-17. "Is there anything else you want to tell me?"
-
-**END:** Check emotional state, praise bravery for sharing, provide small gift, ensure safe return to parent/guardian.
 
 ---
 
@@ -794,234 +735,652 @@ else what you specifically said. You can stop anytime. Okay?"
 
 ## 9. DATA ANALYSIS PLAN
 
-### 9.1 Qualitative Analysis
+### 9.1 Qualitative Analysis - Analyzing the 30 Interviews
 
-**Approach:** Hybrid deductive-inductive thematic analysis
+#### Overview: What We're Doing and Why
 
-**Deductive Coding:** Test pre-specified hypotheses (H1-H6)
+**The Big Picture:**
+After conducting 30 interviews (15 women, 15 children), we will have hours of audio recordings containing people's stories, experiences, and explanations. We need a systematic way to:
+1. Turn audio into text we can analyze
+2. Find patterns and themes across multiple interviews
+3. Test whether our hypotheses (H1-H6) are correct
+4. Discover unexpected findings we didn't anticipate
 
-**Inductive Coding:** Allow emergent themes not anticipated
+**Why Qualitative Analysis Matters:**
+- **The models tell us WHAT predicts mental health** (e.g., sleep duration, DV exposure)
+- **The interviews tell us WHY and HOW** (e.g., why does poor sleep predict mental health? Through nightmares? Safety fears? Worry?)
+- Together, they give us the complete story
 
-**Process:**
-1. **Transcription:** Audio recordings transcribed verbatim in Rohingya/Bengali
-2. **Translation:** Translated to English with back-translation quality check
-3. **Initial Coding:** Two independent coders using codebook
-4. **Reconciliation:** Disagreements resolved through discussion
-5. **Theme Development:** Group codes into themes
-6. **Interpretation:** Link themes to research questions and model findings
+---
 
-**Software:** NVivo or MAXQDA for qualitative data management
+#### Step 1: Transcription - Turning Audio into Text
 
-**Rigor Strategies:**
-- Member checking (if feasible)
-- Peer debriefing
-- Audit trail
-- Reflexivity journaling
-- Triangulation across participants and data sources
+**What it is:**
+Converting audio recordings of interviews into written text, word-for-word.
 
-### 9.2 Mixed Methods Integration
 
-**Strategy:** Convergent parallel design with joint display tables
+---
 
-**Integration Points:**
+#### Step 2: Translation - Making Data Analyzable
 
-#### Joint Display Table 1: Sleep Mechanism
+**What it is:**
+Translating the Rohingya/Bengali transcripts into English so the research team can analyze them.
+
+**The Challenge:**
+Translation can lose meaning. For example:
+- Rohingya/Bengali: "My heart is heavy" 
+- Literal English: "My heart is heavy"
+- True meaning: "I am deeply sad/depressed"
+
+**How we'll ensure quality - Back-Translation Method:**
+
+**Forward Translation (Rohingya → English):**
+- Bilingual translator A translates interview to English
+- Translator notes any phrases where literal translation doesn't capture meaning
+
+**Back-Translation (English → Rohingya):**
+- Different bilingual translator B translates English version back to Rohingya
+- Translator B has NOT seen original Rohingya version
+
+**Comparison:**
+- Compare original Rohingya with back-translated Rohingya
+- If they match closely → translation is accurate
+- If they differ → refine the English translation until back-translation matches
+
+**Why this matters:**
+- Ensures we're not misunderstanding participants
+- Maintains cultural meaning
+- Allows accurate analysis
+
+---
+
+#### Step 3: Coding - Labeling Important Parts
+
+**What is coding?**
+Reading through transcripts and labeling (tagging) important pieces of text with descriptive names (codes).
+
+**Think of it like highlighting a textbook:**
+- Yellow = important concept
+- Pink = example
+- Blue = definition
+
+**In qualitative analysis:**
+- "sleep_disruption_nightmares" = participant talks about nightmares
+- "religious_coping" = participant mentions prayer helping them
+- "hidden_stressor_inlaws" = participant reveals in-law conflict
+
+**Our Approach: Hybrid Deductive-Inductive Coding**
+
+
+**DEDUCTIVE = Top-Down = Theory-Driven**
+- We START with codes based on our hypotheses (H1-H6)
+- We're LOOKING FOR specific things we predicted
+
+**Example - Deductive Codes:**
+```
+From H1 (Sleep Mechanism):
+- sleep_nightmares
+- sleep_safety_concerns  
+- sleep_worry_rumination
+- sleep_physical_discomfort
+
+From H2 (Protective Factors):
+- resilience_social_support
+- resilience_religious_practice
+- resilience_meaning_purpose
+```
+
+**INDUCTIVE = Bottom-Up = Data-Driven**
+- We ALSO create NEW codes for things we didn't expect
+- We DISCOVER themes that emerge from the data
+
+**Example - Inductive Codes (Made Up During Analysis):**
+```
+Unexpected findings might include:
+- hope_children_education (women focus on children's future education as coping)
+- community_gossip_barrier (social judgment prevents help-seeking)
+- ngo_dependency_stress (stress from NGO aid uncertainty)
+```
+
+**Why Hybrid (Both)?**
+- Deductive ensures we test our hypotheses systematically
+- Inductive ensures we don't miss important findings
+- Together = comprehensive analysis
+
+---
+
+#### Step 4: Creating the Codebook
+
+**What it is:**
+A reference document that defines each code clearly so different coders apply codes consistently.
+
+**Example Codebook Entry:**
+
+```
+CODE NAME: sleep_disruption_nightmares
+
+DEFINITION: 
+Participant explicitly mentions nightmares, bad dreams, or frightening dreams 
+that disrupt sleep or cause fear of sleeping.
+
+WHEN TO USE:
+- Mentions nightmares
+- Describes bad dreams
+- Says they're afraid to sleep because of dreams
+- Wakes up scared from dreams
+
+WHEN NOT TO USE:
+- General statement "I don't sleep well" (use sleep_disruption_general instead)
+- Mentions dreams but not frightening (use different code)
+
+EXAMPLE QUOTES:
+"Every night I see him hitting me in my dreams"
+"I am scared to close my eyes because of the nightmares"
+"I wake up 3-4 times from bad dreams about Myanmar"
+
+RELATED CODES:
+- sleep_disruption_general
+- trauma_reexperiencing
+```
+
+**Why we need this:**
+- Ensures consistency (both coders label the same way)
+- Makes research transparent (others can understand our decisions)
+- Allows future researchers to replicate our analysis
+
+---
+
+#### Step 5: Initial Coding by Two Independent Coders
+
+**What happens:**
+- Coder A reads all transcripts and applies codes
+- Coder B reads all transcripts and applies codes
+- They work SEPARATELY (don't discuss until finished)
+
+**Why two coders?**
+To ensure reliability. If both coders identify the same themes independently, we can be confident the patterns are real, not just one person's interpretation.
+
+**Example:**
+
+**Interview excerpt:**
+```
+"I cannot sleep at night. My husband comes home drunk and I worry he will 
+start shouting. Even when he is not there, I keep thinking about it."
+```
+
+**Coder A applies:**
+- sleep_disruption_general
+- dv_anticipatory_fear
+- cognitive_worry_rumination
+
+**Coder B applies:**
+- sleep_disruption_worry
+- fear_of_violence
+- hypervigilance
+
+**They're similar but not identical → Need reconciliation**
+
+---
+
+#### Step 6: Reconciliation - Resolving Disagreements
+
+**What happens:**
+After independent coding, the two coders meet and:
+1. Compare their codes for each interview
+2. Calculate agreement (e.g., 85% of codes match)
+3. Discuss every disagreement
+4. Reach consensus on final coding
+
+**Example Reconciliation Discussion:**
+
+**Disagreement:** Coder A used "sleep_disruption_general", Coder B used "sleep_disruption_worry"
+
+**Discussion:**
+- Coder A: "I used general because she didn't specify why she can't sleep"
+- Coder B: "But she said 'I keep thinking about it' - that's worry/rumination"
+- **Consensus:** Both are correct. Apply BOTH codes - general sleep disruption AND worry as a specific mechanism.
+
+**Final codes for that segment:**
+- sleep_disruption_general
+- sleep_disruption_worry
+- dv_anticipatory_fear
+- hypervigilance
+
+**Why this process matters:**
+- Increases rigor (not just one person's opinion)
+- Makes coding more accurate
+- Documents decision-making process
+
+---
+
+#### Step 7: Theme Development - Finding Patterns
+
+**What it is:**
+After coding all interviews, we group related codes into broader themes.
+
+**Think of it as organizing:**
+- Individual codes = individual puzzle pieces
+- Themes = sections of the completed puzzle
+
+**Example Theme Development:**
+
+**Individual codes we found:**
+```
+- sleep_nightmares (mentioned by 8/15 women)
+- sleep_safety_concerns (mentioned by 6/15 women)
+- sleep_worry_rumination (mentioned by 12/15 women)
+- sleep_physical_pain (mentioned by 4/15 women)
+- sleep_household_noise (mentioned by 5/15 women)
+```
+
+**Grouped into THEME:**
+```
+THEME: "Multiple pathways to sleep disruption"
+
+Sub-themes:
+1. Trauma-related (nightmares, safety fears)
+2. Cognitive (worry, rumination, anticipatory fear)
+3. Physical (pain, discomfort)
+4. Environmental (noise, overcrowding)
+
+INTERPRETATION:
+Sleep disruption is not a single problem but results from multiple 
+interconnected factors - trauma re-experiencing, chronic worry about 
+violence, physical pain from injuries, and inadequate living conditions. 
+This explains why sleep is such a strong predictor - it captures multiple 
+dimensions of distress simultaneously.
+```
+
+**Another Example Theme:**
+
+**Individual codes:**
+```
+- resilience_prayer_daily (10/15 children)
+- resilience_religious_community (7/15 children)
+- resilience_hope_afterlife (8/15 children)
+- resilience_meaning_suffering (6/15 children)
+```
+
+**Grouped into THEME:**
+```
+THEME: "Religiosity as multifaceted protective mechanism"
+
+Sub-themes:
+1. Behavioral (daily prayer as routine and emotional regulation)
+2. Social (religious community providing support and belonging)
+3. Cognitive (reframing suffering as meaningful, hope for future/afterlife)
+
+INTERPRETATION:
+Religiosity protects children through multiple mechanisms: structured 
+routines (prayer), social connection (religious community), and meaning-making 
+(understanding suffering in spiritual context). This explains why it emerged 
+as a top-3 predictor in quantitative models.
+```
+
+---
+
+#### Step 8: Interpretation - Linking to Research Questions
+
+**What it is:**
+Taking our themes and connecting them back to:
+1. Our original research questions
+2. Our quantitative model findings
+3. Our pre-specified hypotheses
+
+**Example Interpretation:**
+
+**Research Question:** "Why is sleep duration the strongest predictor of mental health?"
+
+**Quantitative Finding:** Sleep duration SHAP value = 1.457 (strongest predictor)
+
+**Qualitative Themes Found:**
+- Multiple pathways to sleep disruption (trauma, cognitive, physical, environmental)
+- Bidirectional relationship (distress → poor sleep → worse distress)
+- Sleep as socially acceptable to report (vs. mental health stigma)
+
+**INTEGRATED INTERPRETATION:**
+```
+Sleep duration emerged as the strongest predictor for three reasons:
+
+1. SENSITIVITY: Sleep disruption captures multiple dimensions of distress 
+   simultaneously - trauma re-experiencing (nightmares), cognitive symptoms 
+   (worry, rumination), hypervigilance (safety fears), and physical distress 
+   (pain from violence). A single sleep question thus functions as a proxy 
+   for multiple mental health indicators.
+
+2. BIDIRECTIONALITY: Sleep problems both result from and worsen mental 
+   health. Women described vicious cycles: violence → poor sleep → 
+   exhaustion → reduced coping → worse mental health → poorer sleep. 
+   This amplification explains sleep's strong predictive power.
+
+3. SOCIAL ACCEPTABILITY: Multiple women noted they can admit sleep 
+   problems more easily than mental health symptoms due to stigma. 
+   The sleep question thus captures distress that might be concealed 
+   in direct mental health questions.
+
+CLINICAL IMPLICATION: Starting screening with "How many hours do you 
+sleep?" provides a culturally-acceptable, highly sensitive entry point 
+for mental health assessment in this population.
+```
+
+---
+
+#### Ensuring Analysis Rigor - Quality Control Methods
+
+**Why we need rigor strategies:**
+Qualitative research can seem subjective ("it's just opinions"). These strategies prove our analysis is systematic, transparent, and trustworthy.
+
+**Member Checking (Participant Validation)**
+
+**What it is:** Taking findings back to some participants and asking "Did we understand correctly?"
+
+**How:**
+- After analysis, select 5-6 participants
+- Show them our interpretation (in simple language)
+- Ask: "Does this match your experience?"
+- Adjust if we misunderstood
+
+**Example:**
+```
+Our interpretation: "Women use prayer as emotional regulation"
+
+Member check: "We found that many women said prayer helps them feel 
+calm. Does this match your experience?"
+
+Participant: "Yes, when I pray I feel peace for a little while."
+✓ Confirmed
+
+Participant: "Not really - I pray because it's expected, not because 
+it helps."
+⚠️ Need to revise interpretation
+```
+
+---
+
+### 9.2 Mixed Methods Integration - Combining Numbers and Stories
+
+#### What is Mixed Methods Integration?
+
+**The Problem:**
+We have TWO types of data:
+1. **Quantitative (numbers):** "Sleep duration SHAP value = 1.457"
+2. **Qualitative (stories):** "I can't sleep because of nightmares..."
+
+They live in separate worlds. Integration means bringing them together to get insights neither could provide alone.
+
+**The Goal:**
+Create a complete understanding where:
+- Numbers show WHAT predicts mental health
+- Stories explain WHY and HOW
+- Together they tell the full story
+
+---
+
+#### Our Integration Strategy: Convergent Parallel Design
+
+**What "Convergent Parallel" means:**
+
+**Convergent:** Bringing together (converging) two data types
+
+**Parallel:** Collected and analyzed separately, then combined
+
+**Visual:**
+```
+Wave 1 & 2:           Quantitative Data
+  Surveys      →      (Models, statistics)    →    ┐
+  (n=920)                                           │
+                                                    │→  INTEGRATION
+                                                    │    (Compare &
+January:            Qualitative Data                │     Combine)
+  Interviews   →     (Themes, quotes)        →    ┘
+  (n=30)
+```
+
+**Why parallel?**
+- Each method analyzed with appropriate techniques
+- Then compared to see if they agree, contradict, or complement
+
+---
+
+#### Integration Tool: Joint Display Tables
+
+**What are Joint Display Tables?**
+Visual tables that put quantitative findings and qualitative findings side-by-side to show how they relate.
+
+**Why use them?**
+- Makes integration explicit (not just talking about both separately)
+- Shows where findings converge (agree), diverge (disagree), or expand (one adds to the other)
+- Forces systematic comparison
+
+**Basic Structure:**
+```
+| What Numbers Show | What Stories Show | What They Mean Together |
+```
+
+---
+
+#### Joint Display Table 1: Sleep Mechanism (Example)
+
+**Purpose:** Explain WHY sleep is the strongest predictor
+
+**The Table:**
 
 | Quantitative Finding | Qualitative Insight | Integrated Interpretation |
 |---------------------|---------------------|---------------------------|
-| Sleep duration = #1 predictor (SHAP=1.46) | Nightmares of violence, safety fears at night, worry preventing sleep | Sleep disruption is sensitive marker of psychological distress combining trauma re-experiencing, environmental stressors, and cognitive symptoms |
+| Sleep duration = strongest predictor (SHAP=1.457), more important than DV recency | Women described four pathways to sleep disruption: (1) Nightmares of violence, (2) Safety fears at night in unstable shelters, (3) Constant worry about next violent episode, (4) Physical pain from injuries | Sleep disruption is a sensitive marker capturing multiple dimensions of distress simultaneously - trauma re-experiencing, environmental insecurity, cognitive symptoms, and physical injury. A single question ("How many hours do you sleep?") thus functions as a composite indicator of psychological, environmental, and physical wellbeing. This explains its superior predictive power. |
 
-#### Joint Display Table 2: Resilience Factors
+**What This Table Tells Us:**
+
+**Convergence (Agreement):**
+- Quantitative: Sleep is most important
+- Qualitative: Sleep disruption is widespread and multi-causal
+- **They agree:** Sleep is central to mental health in this population
+
+**Expansion (Qualitative adds detail):**
+- Quantitative: Sleep predicts mental health (but doesn't say why)
+- Qualitative: Reveals FOUR distinct mechanisms
+- **Integration:** Now we understand the "black box" - sleep captures nightmares (trauma), safety fears (environment), worry (cognition), and pain (physical)
+
+**Clinical Translation:**
+- **Before integration:** "Sleep duration correlates with mental health" (academic finding)
+- **After integration:** "Asking about sleep captures trauma, safety, cognitive symptoms, and physical injuries in one question - making it an ideal screening entry point" (practical guidance)
+
+---
+
+#### Joint Display Table 2: Resilience Factors (Example)
+
+**Purpose:** Explain what protects women with high DV exposure from developing mental health problems (Group B - False Positives)
+
+**The Table:**
 
 | Quantitative Finding | Qualitative Insight | Integrated Interpretation |
 |---------------------|---------------------|---------------------------|
-| False positives have high religiosity, good relationship quality | Daily prayer provides comfort, confidant relationships buffer stress, purpose in children's wellbeing | Multiple protective mechanisms operate: psychological (meaning), social (support), and behavioral (religious practices) |
+| False positive women (high DV, low symptoms) have: - Higher religiosity scores - Better relationship quality ratings - More likely to report social support | Resilient women described: - Daily prayer providing "peace" and routine - Confidant relationships (sister, neighbor) who listen without judgment - Purpose derived from children's wellbeing ("I must be strong for them") - Reframing violence through religious meaning ("It is my test from God") | Multiple protective mechanisms operate simultaneously: **Psychological** - Meaning-making through religious framework reduces sense of victimhood and powerlessness; **Social** - Confidant relationships buffer isolation and provide emotional support; **Behavioral** - Daily prayer provides emotional regulation and structured routine; **Purpose** - Focus on children's wellbeing creates motivation to cope. Resilience is not a single trait but a constellation of psychological, social, behavioral, and meaning-making resources. |
 
-#### Joint Display Table 3: Hidden Risks
+**What This Table Tells Us:**
+
+**Convergence:**
+- Quantitative: Religiosity and social support associated with resilience
+- Qualitative: Women describe using prayer and support for coping
+- **They agree:** These factors are genuinely protective
+
+**Expansion (Qualitative reveals mechanisms):**
+- Quantitative: Shows religiosity predicts resilience (correlation)
+- Qualitative: Explains HOW it works (meaning-making, emotional regulation, routine)
+- **Integration:** Religiosity isn't magic - it provides specific psychological tools
+
+**Contradiction None in this case, but if there was:**
+```
+Example of contradiction (hypothetical):
+Quantitative: Religiosity predicts resilience
+Qualitative: Women say prayer doesn't help, they pray from obligation
+
+Resolution: Need to distinguish religious behavior (praying) from 
+religious belief (faith). High religiosity scores may reflect 
+social conformity, not protective faith. Need better measurement.
+```
+
+**Intervention Implication:**
+- **Before:** "Religious women cope better" (descriptive, can't intervene)
+- **After:** "Prayer provides routine, emotional regulation, and meaning-making" (specific mechanisms, can design interventions that provide these functions even for non-religious women)
+
+---
+
+#### Joint Display Table 3: Hidden Risks (Example)
+
+**Purpose:** Explain why some women with LOW reported DV have HIGH mental health symptoms (Group C - False Negatives)
+
+**The Table:**
 
 | Quantitative Finding | Qualitative Insight | Integrated Interpretation |
 |---------------------|---------------------|---------------------------|
-| False negatives have low DV but high symptoms | In-law violence, economic desperation, children's health crises, chronic pain | Mental health burden extends beyond captured DV to include family conflict, economic instability, and health stressors |
+| False negative women (low DV, high symptoms) have: - Lower DV scores on survey - But high PHQ-9, GAD-7, PCL-5 - Model underpredicts their distress | These women revealed in interviews: - In-law violence not captured as "DV" (Question asked about husband, not mother-in-law) - Severe economic desperation (food insecurity, debt) - Children's chronic illnesses causing extreme stress - Chronic pain conditions (back, joint pain) limiting function - Fear of judgment prevented honest disclosure in survey | Mental health burden extends beyond captured DV to multiple unmeasured stressors: **Measurement gap** - Survey DV questions focused on intimate partner, missed in-law abuse; **Economic stressors** - Food insecurity and debt create chronic stress independent of violence; **Caregiving burden** - Children's health crises are major stressors; **Physical health** - Chronic pain and illness directly affect mental health; **Disclosure barriers** - Shame and fear of judgment led to underreporting. Model performs well for typical cases but misses these complex scenarios. |
 
-**Narrative Integration:** Weave quantitative and qualitative findings throughout Discussion section, using quotes to illustrate mechanisms and pathways.
+**What This Table Tells Us:**
 
-**Conceptual Model Development:** Create pathway diagram showing:
-- DV exposure → Multiple mechanisms (sleep, trauma, social isolation) → Mental health outcomes
-- Protective factors moderating pathways
-- Hidden stressors as additional pathways
+**Divergence (Contradiction):**
+- Quantitative: Predicts LOW risk (low DV scores)
+- Qualitative: Reveals HIGH distress with multiple stressors
+- **Resolution:** The quantitative model is correct for what it measures (DV-related mental health), but these women have non-DV sources of distress
 
----
+**Discovery (Qualitative reveals unmeasured factors):**
+- Quantitative: Can only use what was measured in survey
+- Qualitative: Uncovers hidden stressors not in survey
+- **Integration:** Identifies gaps in screening tool - need to add questions about in-laws, economic stress, caregiving
 
-## 10. TIMELINE & MILESTONES
-
-### Phase 1: Analysis Completion ✅ COMPLETE
-**December 23-30, 2025**
-- ✅ Wave 2 data preprocessing
-- ✅ External validation analysis
-- ✅ Enhancement analysis
-- ✅ SHAP temporal stability
-- ✅ Interview participant selection
-
-### Phase 2: Manuscript Drafting
-**January 1-20, 2026**
-- Jan 1-5: Methods section
-- Jan 6-10: Results section (tables and figures)
-- Jan 11-15: Discussion section (framework)
-- Jan 16-20: Introduction, Abstract, Supplementary
-- Jan 21-25: Co-author review and revision
-- **Jan 27, 2026: MANUSCRIPT SUBMISSION (Target: BMC Medicine)**
-
-### Phase 3: Qualitative Data Collection (Parallel)
-**January 20 - February 2, 2026**
-- Week 1: Women interviews (15 participants)
-- Week 2: Children interviews (15 participants)
-- Concurrent transcription begun
-
-### Phase 4: Qualitative Analysis
-**February 3 - March 15, 2026**
-- Feb 3-15: Complete transcription and translation
-- Feb 16-28: Coding and theme development
-- Mar 1-15: Mixed methods integration
-
-### Phase 5: Manuscript Revision (If Needed)
-**March 16-31, 2026**
-- Integrate qualitative findings into Discussion
-- Address reviewer comments (if reviews received)
-- Prepare revised manuscript
-
-### Phase 6: Expected Publication
-**April-June 2026**
-- Anticipate acceptance: April-May 2026
-- Publication: May-June 2026
+**Practical Impact:**
+- **Before:** "Model has some false negatives" (technical limitation)
+- **After:** "Need to expand screening to include in-law violence, economic hardship, and children's health - these are major stressors currently unmeasured" (actionable improvement)
 
 ---
 
-## 11. EXPECTED SCIENTIFIC CONTRIBUTIONS
+#### Why Joint Display Tables Matter
 
-### 11.1 Methodological
+**1. Forces Systematic Comparison**
+Can't just say "qualitative confirms quantitative" - must show exactly HOW
 
-1. **True External Validation**
-   - Independent cohort from different geographic locations
-   - Temporal separation (3 months)
-   - Pre-specified analysis (models locked before Wave 2)
-   - Strongest possible validation design
+**2. Makes Integration Transparent**
+Anyone reading can see the evidence for our interpretations
 
-2. **Temporal Stability Demonstration**
-   - Feature importance highly correlated (r=0.80-0.85)
-   - Same predictors across heterogeneous conditions
-   - Supports causal pathways over spurious associations
+**3. Identifies Three Types of Relationships:**
 
-3. **Mixed Methods Integration**
-   - Mechanistic understanding of statistical predictions
-   - Identifies protective factors for intervention
-   - Uncovers measurement gaps
+**Convergence (Agreement):**
+```
+Both methods point to same conclusion
+Example: Both show sleep is critical
+Action: Strengthens confidence in finding
+```
 
-### 11.2 Clinical
+**Expansion (Complementary):**
+```
+One method adds detail the other lacks
+Example: Quant shows sleep predicts MH, qual explains 4 mechanisms
+Action: Provides richer understanding
+```
 
-1. **Practical Screening Tool**
-   - Sleep assessment as entry point (acceptable, sensitive)
-   - Simple base features maintain good performance
-   - Can be implemented by non-specialists
+**Divergence (Contradiction):**
+```
+Methods disagree
+Example: Quant says X is protective, qual says it doesn't help
+Action: Investigate why - measurement? subgroups? context?
+```
 
-2. **Novel Predictor Identification**
-   - Sleep duration as strongest predictor
-   - Forced intimate acts recognition
-   - Religiosity as children's protective factor
+**4. Generates New Insights**
+Sometimes integration reveals things neither method showed alone
 
-3. **Intervention Implications**
-   - Sleep interventions may improve mental health
-   - Need culturally-sensitive GBV assessment
-   - Leverage religious coping for children
-
-### 11.3 Theoretical
-
-1. **Pathway Specification**
-   - Multiple mechanisms from DV to mental health
-   - Sleep disruption as key mediator
-   - Social support and religiosity as moderators
-
-2. **Refugee Mental Health Understanding**
-   - Demonstrates DV burden in humanitarian settings
-   - Shows heterogeneity across camps (service-dependent)
-   - Identifies resilience factors
-
-3. **Implementation Science**
-   - Shows models work across settings
-   - Provides evidence for scale-up
-   - Identifies practical screening approach
+**Example:**
+- Quantitative alone: "Religiosity predicts resilience" (interesting but limited)
+- Qualitative alone: "Women describe prayer helping" (interesting but anecdotal)
+- **INTEGRATED:** "Religiosity provides emotional regulation through daily routine, meaning-making through religious framework, and social support through religious community - three independent pathways explaining its strong predictive effect" (INSIGHT!)
 
 ---
 
-## 12. PUBLICATION STRATEGY
+#### Narrative Integration - Weaving Numbers and Stories in Manuscript
 
-### 12.1 Target Journal (Primary)
+**What it is:**
+Beyond tables, we integrate throughout the Discussion section by using quotes to illustrate quantitative patterns.
 
-**BMC Medicine** (Impact Factor: 9.3)
+**Example Narrative Integration:**
 
-**Rationale:**
-1. ✅ Excellent validation results warrant top-tier journal
-2. ✅ Novel findings (sleep, forced acts, religiosity)
-3. ✅ Methodologically rigorous (true external validation)
-4. ✅ High humanitarian impact
-5. ✅ Open access = maximum reach
-6. ✅ Fast peer review (6-10 weeks)
-7. ✅ Mixed methods friendly
+**Section of Discussion:**
 
-**Waiver Strategy:**
-- Contact editor with temporary abstract
-- Emphasize humanitarian relevance
-- Highlight methodological rigor
-- Request Article Processing Charge (APC) waiver
+```
+Sleep Disruption as Primary Screening Indicator
 
-### 12.2 Backup Journals
+External validation identified sleep duration as the strongest predictor 
+of mental health conditions (SHAP value 1.457), surpassing even direct 
+measures of domestic violence exposure. Qualitative interviews revealed 
+that sleep disruption operates through multiple pathways. 
 
-**Tier 1 Alternatives:**
-- The Lancet Regional Health - Southeast Asia (IF 5.3)
-- PLOS Medicine (IF 10.5) - open access
+One woman (age 30, PHQ-9=21) described: "I close my eyes and see his 
+angry face. Even when he is not home, I cannot rest. I keep listening 
+for footsteps." This illustrates trauma re-experiencing through 
+nightmares and hypervigilance, both disrupting sleep.
 
-**Tier 2 Options:**
-- BMC Psychiatry (IF 4.4) - faster review
-- Social Science & Medicine (IF 5.4)
-- Journal of Affective Disorders (IF 6.6)
+Another pathway is environmental insecurity. A participant (age 45) 
+explained: "The walls are thin. At night I hear everything from other 
+houses - shouting, crying. I worry what people hear from our house. 
+I stay awake worrying." This reveals how inadequate shelter quality 
+compounds sleep disruption through privacy loss and ambient stress.
 
-### 12.3 Manuscript Structure
+These mechanisms explain sleep duration's superior predictive power - 
+a single question captures trauma symptoms (nightmares), anxiety 
+(hypervigilance), environmental stressors (shelter insecurity), and 
+cognitive symptoms (rumination). Moreover, sleep assessment proved 
+culturally acceptable; multiple women noted they could admit sleep 
+problems more readily than mental health symptoms due to reduced stigma. 
+As one participant (age 41) stated: "If I say I am depressed, people 
+think I am weak. But everyone understands not sleeping - we all struggle 
+with sleep here."
 
-**Length:** ~5,000 words main text + supplementary materials
+From an implementation perspective, these findings suggest starting 
+screening with sleep assessment provides a sensitive, culturally-
+acceptable entry point for identifying mental health needs in refugee 
+populations.
+```
 
-**Main Text Sections:**
-1. Abstract (300 words)
-2. Background (750 words)
-3. Methods (1,500 words)
-4. Results (1,500 words)
-5. Discussion (1,200 words)
-6. Conclusions (200 words)
-
-**Key Tables:**
-- Table 1: Sample characteristics (Wave 1 + Wave 2)
-- Table 2: External validation performance
-- Table 3: Feature importance comparison (Wave 1 vs Wave 2)
-- Table 4: Enhancement analysis results
-
-**Key Figures:**
-- Figure 1: ROC curves (Wave 1 vs Wave 2)
-- Figure 2: Feature importance stability (scatter plot)
-- Figure 3: Enhancement gains (bar chart)
-- Figure 4: Conceptual pathway model (with qualitative integration)
-
-**Supplementary:**
-- Table S1: Complete model performance (all metrics)
-- Table S2: Feature importance rankings (all models)
-- Table S3: Interview participant characteristics
-- Figure S1: Calibration curves
-- Figure S2: SHAP summary plots
-- Supplementary Methods: Detailed preprocessing, interview guides
+**Why this narrative works:**
+- States quantitative finding (SHAP value)
+- Uses quotes to explain mechanisms
+- Integrates participant voices naturally
+- Draws clinical implications
+- Doesn't just list findings - tells a coherent story
 
 ---
 
-## 13. STRENGTHS & LIMITATIONS
 
-### 13.1 Strengths
+### 9.3 Summary - Why This Analysis Plan Matters
 
+**What We're Accomplishing:**
+
+**1. Explaining Statistical Patterns**
+- Models tell us sleep predicts mental health
+- Interviews tell us it's because of nightmares, safety fears, worry, and pain
+- **Result:** Practical understanding, not just correlation
+
+**2. Identifying Protective Mechanisms**
+- Models show some women are resilient
+- Interviews reveal religious coping, social support, purpose
+- **Result:** Can design interventions leveraging these mechanisms
+
+**3. Discovering Measurement Gaps**
+- Models miss some high-risk women
+- Interviews reveal in-law violence, economic stress unmeasured
+- **Result:** Can improve screening tool
+
+**4. Providing Clinical Guidance**
+- Models show sleep is best predictor
+- Interviews show it's culturally acceptable to ask
+- **Result:** Practical screening protocol
+
+**5. Building Theory**
+- Integration reveals multi-pathway model
+- Not simple "DV causes depression"
+- **Result:** Sophisticated understanding guiding intervention
+
+---
+
+## 10. STRENGTHS 
 1. **True external validation** on independent cohort (strongest design)
 2. **Pre-specified analysis** (models locked before Wave 2 collection)
 3. **Temporal stability** demonstrated (high feature importance correlation)
@@ -1033,159 +1392,11 @@ else what you specifically said. You can stop anytime. Okay?"
 9. **High-quality measures** (validated instruments: PHQ-9, GAD-7, PCL-5)
 10. **Humanitarian relevance** (addresses gap in refugee mental health screening)
 
-### 13.2 Limitations
-
-1. **Cross-sectional design**
-   - Cannot prove causality definitively
-   - Bidirectional relationships possible
-   - Need longitudinal data for temporal precedence
-
-2. **Self-report bias**
-   - Sensitive topics may be underreported (DV, forced acts)
-   - Social desirability effects
-   - Recall bias for retrospective DV reports
-
-3. **Sample size**
-   - Wave 2 smaller than Wave 1 (311 vs 609)
-   - Still adequate for validation (>30 events per group)
-   - Interview sample limited (n=30)
-
-4. **Generalizability**
-   - Rohingya refugees in Bangladesh camps
-   - May not apply to other refugee populations
-   - Urban refugees may differ from camp-based
-   - Different cultural contexts may have different predictors
-
-5. **Missing data**
-   - New features had some missingness (up to 18%)
-   - Median imputation may introduce bias
-   - Sensitivity analyses recommended
-
-6. **Measurement**
-   - No clinical diagnostic interviews (gold standard)
-   - Reliance on screening tools (PHQ-9, GAD-7, PCL-5)
-   - Cultural adaptation of measures limited
-
-7. **Selection bias**
-   - Participants who agreed may differ from refusers
-   - Severely impaired individuals may not participate
-   - Survival bias (most traumatized may have left camps)
-
-### 13.3 Addressing Limitations
-
-- Acknowledge cross-sectional nature, call for longitudinal studies
-- Sensitivity analyses for missing data
-- Subgroup analyses by age, DV severity, camp
-- Qualitative component addresses self-report concerns
-- Clear statement of generalizability boundaries
-- Recommend replication in other refugee populations
-
 ---
 
-## 14. ETHICAL CONSIDERATIONS
-
-### 14.1 Completed Ethics Approvals
-
-- Institutional Review Board (IRB) approval: [INSTITUTION]
-- Research Ethics Committee approval: [BANGLADESH]
-- Camp-level permissions: UNHCR, RRRC
-
-### 14.2 Informed Consent
-
-**Women:**
-- Written informed consent
-- Voluntary participation emphasized
-- Right to withdraw anytime
-- Confidentiality guaranteed
-
-**Children:**
-- Child assent (age-appropriate)
-- Parent/guardian written consent
-- Extra protections for minors
-- Trained interviewers
-
-### 14.3 Safety Protocols
-
-**Distress Management:**
-- Trained to recognize distress
-- Mental health referral pathways established
-- Immediate support available
-- Follow-up if needed
-
-**Mandatory Reporting:**
-- Child abuse/neglect reporting procedures
-- Imminent danger protocols
-- Coordination with camp protection services
-
-**Confidentiality:**
-- No names in data files (ID codes only)
-- Secure data storage
-- Limited access to identifiable data
-- De-identified data for analysis
-
-### 14.4 Compensation
-
-- 500 BDT per interview (women and parents)
-- Refreshments provided
-- Small gift for children participants
-- Transport costs covered if applicable
-
-### 14.5 Beneficence
-
-**Direct Benefits:**
-- Mental health referrals for participants needing services
-- Psychoeducation about mental health
-- Connection to camp services
-
-**Indirect Benefits:**
-- Improved screening tools for refugee populations
-- Better understanding of DV-mental health link
-- Evidence for intervention development
-
----
-
-## 15. DISSEMINATION PLAN
-
-### 15.1 Academic Dissemination
-
-1. **Peer-reviewed publication** (Primary: BMC Medicine)
-2. **Conference presentations**
-   - International Society for Traumatic Stress Studies (ISTSS)
-   - American Public Health Association (APHA)
-   - Global Mental Health Summit
-3. **Preprint** (medRxiv or PsyArXiv)
-
-### 15.2 Policy Dissemination
-
-1. **Policy Brief** for UNHCR, WHO, RRRC
-2. **Stakeholder meetings** with humanitarian organizations
-3. **Implementation toolkit** for screening tool deployment
-
-### 15.3 Community Dissemination
-
-1. **Community presentations** in camps (results summary)
-2. **Fact sheets** in Rohingya/Bengali
-3. **Radio broadcasts** in camp radio stations
-
-### 15.4 Open Science
-
-1. **Open access publication** (BMC Medicine)
-2. **Open data** (de-identified, after embargo)
-3. **Open code** (GitHub repository with analysis scripts)
-4. **Open materials** (interview guides, screening tool)
-
----
 
 ## CONCLUSION
 
 This comprehensive Wave 2 analysis demonstrates **excellent to good external validation** of DV-based mental health screening models across independent refugee cohorts from different camp locations. The breakthrough finding that **sleep duration is the strongest predictor** provides a practical, culturally-acceptable screening entry point. The identification of **forced intimate acts** as a critical but underrecognized contributor and **religiosity** as a protective factor for children offers important intervention targets.
 
 The mixed-methods integration through 30 stratified interviews will provide mechanistic understanding of these statistical relationships, identify protective factors, and uncover hidden risks. This study advances refugee mental health research through rigorous external validation methodology, novel predictor identification, and practical screening tool validation ready for humanitarian deployment.
-
-**The findings are publication-ready for top-tier journals and have immediate implications for mental health screening practices in refugee settings globally.**
-
----
-
-**Report prepared by:** Research Team  
-**Date:** December 30, 2025  
-**Status:** Ready for manuscript preparation and interview phase

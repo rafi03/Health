@@ -1,0 +1,37 @@
+Feature,Mean_|SHAP|,Wave
+dv_6months,0.8373961261922862,Wave1
+dv_frequency,1.1514947457722309,Wave1
+Household Size,0.6565594497937799,Wave1
+duration_stay_months,0.6803682747727268,Wave1
+Age,0.0655000432217129,Wave1
+dv_physical,0.5916922871949877,Wave1
+dv_economic,0.3605451466626657,Wave1
+dv_emotional,0.6012449326707744,Wave1
+dv_3months,0.1508020897335189,Wave1
+dv_12months,1.289113627981804,Wave1
+sought_help,0.5894406961239855,Wave1
+dv_sexual,0.7386383306288729,Wave1
+perp_inlaw,0.4281296850476059,Wave1
+perp_parent,0.6383425972356682,Wave1
+perp_other,0.3093574735061249,Wave1
+perp_intimate_partner,0.0715090518034326,Wave1
+help_barrier_stigma,0.1804818876131489,Wave1
+help_barrier_fear,0.0,Wave1
+dv_12months,1.338375271867595,Wave2
+dv_frequency,0.9041797740165319,Wave2
+dv_6months,0.834854025515287,Wave2
+dv_physical,0.5970266039216002,Wave2
+dv_emotional,0.5577951420385363,Wave2
+sought_help,0.540935588215372,Wave2
+perp_inlaw,0.35796294157633685,Wave2
+perp_other,0.30984364322768276,Wave2
+duration_stay_months,0.3049380667906006,Wave2
+dv_sexual,0.23674305468874138,Wave2
+Household Size,0.2299617466976926,Wave2
+dv_economic,0.17139117905072798,Wave2
+help_barrier_stigma,0.15641763593139582,Wave2
+dv_3months,0.11556293951299401,Wave2
+perp_parent,0.08038853495059868,Wave2
+perp_intimate_partner,0.07162626134982371,Wave2
+Age,0.043409690151744014,Wave2
+help_barrier_fear,0.0,Wave2

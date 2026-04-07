@@ -1,0 +1,38 @@
+================================================================================
+WAVE 2 PREPROCESSING REPORT
+================================================================================
+Generated: 2026-02-15 13:09:39
+
+
+WOMEN - Base Dataset:
+  N: 156
+  Features: 18
+  Outcome prevalence: 0.0%
+  Positive: 0
+
+WOMEN - Enhanced Dataset:
+  N: 156
+  Base features: 18
+  New features: 6
+  Total: 24
+
+CHILDREN - Base Dataset:
+  N: 155
+  Features: 17
+  Outcome prevalence: 0.0%
+  Positive: 0
+
+CHILDREN - Enhanced Dataset:
+  N: 155
+  Base features: 17
+  New features: 5
+  Total: 22
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. Run: python wave2_external_validation_COMPLETE.py
+2. Run: python wave2_enhancement_analysis_COMPLETE.py
+
+================================================================================

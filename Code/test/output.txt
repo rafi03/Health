@@ -1,0 +1,414 @@
+================================================================================
+WAVE 2 PREPROCESSING - BULLETPROOF
+================================================================================
+Started: 2026-02-15 17:08:49
+
+[STEP 1] Loading data...
+  Women: (156, 94)
+  Children: (155, 89)
+
+[STEP 2] Scoring mental health...
+  Women: 43 cases (27.6%)
+  Children: 30 cases (19.4%)
+
+[STEP 3] Creating DV features...
+  ✓ DV features
+
+[STEP 4] Creating perpetrators...
+  ✓ Perpetrators
+
+[STEP 5] Creating help-seeking...
+  ✓ Help-seeking
+
+[STEP 6] Creating demographics...
+  ✓ Demographics
+
+[STEP 7] Creating enhanced features...
+  ✓ Enhanced features
+
+[STEP 8] Creating datasets...
+
+[STEP 9] BULLETPROOF imputation...
+  Women base NaN: 0 (should be 0)
+  Children base NaN: 0 (should be 0)
+  Women enhanced NaN: 0 (should be 0)
+  Children enhanced NaN: 0 (should be 0)
+  ✅ VERIFIED: ZERO NaN values!
+
+[STEP 10] Saving...
+
+================================================================================
+PREPROCESSING COMPLETE - BULLETPROOF
+================================================================================
+
+WOMEN: 27.6% positive
+CHILDREN: 19.4% positive
+
+✅ ALL DATASETS SAVED WITH ZERO NaN!
+================================================================================
+================================================================================
+WAVE 2 EXTERNAL VALIDATION - ALL 6 LOCKED MODELS
+================================================================================
+Started: 2026-02-15 17:08:51
+
+[STEP 1] Loading locked Wave 1 models...
+  Loading: output/locked_models/wave1_LOCKED_models_2025-11-22.pkl
+  ✓ Locked models loaded successfully
+  Lock date: 2025-11-22
+
+  Extracting models...
+
+  Models extracted:
+    1. Elastic_Net
+    2. Random_Forest
+    3. XGBoost
+    4. CatBoost
+    5. SVM
+    6. GBM
+
+  Women - 18 features
+    Wave 1 Test AUC: 0.826
+
+  Children - 17 features
+    Wave 1 Test AUC: 0.781
+
+[STEP 2] Loading Wave 2 validation data...
+  ✓ Women Wave 2: 156 participants
+  ✓ Children Wave 2: 155 participants
+  ✓ All required features present in Wave 2 data
+
+[STEP 3] Preparing Wave 2 data for validation...
+
+  Women:
+    Features shape: (156, 18)
+    Missing values: 0
+    Outcome positive rate: 27.6%
+
+  Children:
+    Features shape: (155, 17)
+    Missing values: 0
+    Outcome positive rate: 19.4%
+
+  ✓ Data scaled using Wave 1 fitted scalers (NO refitting)
+
+[STEP 4] Generating predictions on Wave 2 data...
+  ✓ Predictions generated
+
+[STEP 5] Calculating validation metrics...
+
+================================================================================
+VALIDATION RESULTS SUMMARY
+================================================================================
+Population         Model   N  Prevalence_%  Wave2_AUC  Wave1_AUC  AUC_Drop  Sensitivity  Specificity
+     Women   Elastic_Net 156     27.564103   0.558963   0.826087  0.267124     1.000000     0.000000
+     Women Random_Forest 156     27.564103   0.575736   0.802795  0.227059     0.465116     0.628319
+     Women       XGBoost 156     27.564103   0.401626   0.770963  0.369337     0.697674     0.292035
+     Women      CatBoost 156     27.564103   0.456781   0.799689  0.342908     0.744186     0.097345
+     Women           SVM 156     27.564103   0.500000        NaN       NaN     1.000000     0.000000
+     Women           GBM 156     27.564103   0.433320        NaN       NaN     0.697674     0.230088
+  Children   Elastic_Net 155     19.354839   0.776133   0.780541  0.004407     0.500000     0.832000
+  Children Random_Forest 155     19.354839   0.653467   0.789189  0.135723     0.166667     0.984000
+  Children       XGBoost 155     19.354839   0.509467   0.789189  0.279723     0.300000     0.888000
+  Children      CatBoost 155     19.354839   0.486267   0.762162  0.275895     0.200000     0.928000
+  Children           SVM 155     19.354839   0.506800        NaN       NaN     0.333333     0.832000
+  Children           GBM 155     19.354839   0.450800        NaN       NaN     0.333333     0.800000
+
+================================================================================
+VALIDATION QUALITY ASSESSMENT
+================================================================================
+
+Women:
+  Elastic_Net:
+    AUC Drop: 0.267
+    Status: ❌ POOR - Substantial degradation
+  Random_Forest:
+    AUC Drop: 0.227
+    Status: ❌ POOR - Substantial degradation
+  XGBoost:
+    AUC Drop: 0.369
+    Status: ❌ POOR - Substantial degradation
+  CatBoost:
+    AUC Drop: 0.343
+    Status: ❌ POOR - Substantial degradation
+  SVM:
+    Status: ⚠️  NO WAVE1 DATA - Cannot assess
+  GBM:
+    Status: ⚠️  NO WAVE1 DATA - Cannot assess
+
+Children:
+  Elastic_Net:
+    AUC Drop: 0.004
+    Status: ✅ EXCELLENT - Strong external validation
+  Random_Forest:
+    AUC Drop: 0.136
+    Status: ⚠️  FAIR - Some degradation
+  XGBoost:
+    AUC Drop: 0.280
+    Status: ❌ POOR - Substantial degradation
+  CatBoost:
+    AUC Drop: 0.276
+    Status: ❌ POOR - Substantial degradation
+  SVM:
+    Status: ⚠️  NO WAVE1 DATA - Cannot assess
+  GBM:
+    Status: ⚠️  NO WAVE1 DATA - Cannot assess
+
+✓ Metrics saved: output/wave2_validation/tables/validation_metrics_ALL_MODELS.csv
+
+[STEP 7] Creating ROC curve comparison plots...
+  ✓ ROC curves saved: output/wave2_validation/figures/roc_comparison_ALL_MODELS.png
+
+[STEP 8] Creating calibration curves...
+  ✓ Calibration curves saved: output/wave2_validation/figures/calibration_curves_ALL_MODELS.png
+
+[STEP 9] Generating comprehensive validation report...
+  ✓ Report saved: output/wave2_validation/VALIDATION_REPORT_ALL_MODELS.txt
+
+================================================================================
+WAVE 2 EXTERNAL VALIDATION COMPLETE - ALL 6 MODELS
+================================================================================
+
+Completed: 2026-02-15 17:08:53
+
+✓ ALL OUTPUTS SAVED TO: output/wave2_validation/
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. Review validation metrics:
+   output/wave2_validation/tables/validation_metrics_ALL_MODELS.csv
+
+2. Examine ROC and calibration curves:
+   output/wave2_validation/figures/roc_comparison_ALL_MODELS.png
+   output/wave2_validation/figures/calibration_curves_ALL_MODELS.png
+
+3. Read comprehensive report:
+   output/wave2_validation/VALIDATION_REPORT_ALL_MODELS.txt
+
+4. Run enhancement analysis:
+   python wave2_enhancement_analysis_COMPLETE.py
+
+================================================================================
+================================================================================
+WAVE 2 ENHANCEMENT ANALYSIS - ALL 6 MODELS
+================================================================================
+Started: 2026-02-15 17:08:55
+
+[STEP 1] Loading Wave 2 datasets...
+  ✓ Women base: (156, 21)
+  ✓ Children base: (155, 20)
+  ✓ Women enhanced: (156, 27)
+  ✓ Children enhanced: (155, 25)
+
+  Women: 20 base + 6 new = 26 total
+  Children: 19 base + 5 new = 24 total
+
+[STEP 2] Preparing data for modeling...
+
+  Missing values handled: All datasets complete
+
+[STEP 3] Creating train-test splits...
+
+  Women:
+    Train: 124 (27.4% positive)
+    Test:  32 (28.1% positive)
+
+  Children:
+    Train: 124 (19.4% positive)
+    Test:  31 (19.4% positive)
+
+[STEP 4] Scaling features...
+  ✓ All feature sets scaled
+
+[STEP 5] Defining all 6 models...
+  ✓ 6 models defined
+    1. Elastic_Net
+    2. Random_Forest
+    3. XGBoost
+    4. CatBoost
+    5. SVM
+    6. GBM
+
+[STEP 6] Training models (Base vs Enhanced)...
+  This will take several minutes...
+
+  Training Women (Base features)...
+    Elastic_Net: AUC = 0.710
+    Random_Forest: AUC = 0.744
+    XGBoost: AUC = 0.700
+    CatBoost: AUC = 0.710
+    SVM: AUC = 0.783
+    GBM: AUC = 0.705
+
+  Training Women (Enhanced features)...
+    Elastic_Net: AUC = 0.715
+    Random_Forest: AUC = 0.754
+    XGBoost: AUC = 0.700
+    CatBoost: AUC = 0.696
+    SVM: AUC = 0.783
+    GBM: AUC = 0.720
+
+  Training Children (Base features)...
+    Elastic_Net: AUC = 0.793
+    Random_Forest: AUC = 0.853
+    XGBoost: AUC = 0.820
+    CatBoost: AUC = 0.827
+    SVM: AUC = 0.800
+    GBM: AUC = 0.820
+
+  Training Children (Enhanced features)...
+    Elastic_Net: AUC = 0.793
+    Random_Forest: AUC = 0.867
+    XGBoost: AUC = 0.820
+    CatBoost: AUC = 0.813
+    SVM: AUC = 0.787
+    GBM: AUC = 0.820
+
+[STEP 7] Creating performance comparison...
+
+================================================================================
+AUC IMPROVEMENT SUMMARY - ALL 6 MODELS
+================================================================================
+Population         Model  Base_AUC  Enhanced_AUC  AUC_Improvement  Relative_Improvement_%
+     Women   Elastic_Net  0.710145      0.714976     4.830918e-03            6.802721e-01
+  Children   Elastic_Net  0.793333      0.793333     0.000000e+00            0.000000e+00
+     Women Random_Forest  0.743961      0.753623     9.661836e-03            1.298701e+00
+  Children Random_Forest  0.853333      0.866667     1.333333e-02            1.562500e+00
+     Women       XGBoost  0.700483      0.700483     0.000000e+00            0.000000e+00
+  Children       XGBoost  0.820000      0.820000     0.000000e+00            0.000000e+00
+     Women      CatBoost  0.710145      0.695652    -1.449275e-02           -2.040816e+00
+  Children      CatBoost  0.826667      0.813333    -1.333333e-02           -1.612903e+00
+     Women           SVM  0.782609      0.782609     1.110223e-16            1.418618e-14
+  Children           SVM  0.800000      0.786667    -1.333333e-02           -1.666667e+00
+     Women           GBM  0.705314      0.719807     1.449275e-02            2.054795e+00
+  Children           GBM  0.820000      0.820000     0.000000e+00            0.000000e+00
+
+✓ Results saved: output/wave2_enhancement/tables/auc_improvement_summary_ALL_MODELS.csv
+
+[STEP 8] Creating comparison visualizations...
+  ✓ Comparison plot saved: output/wave2_enhancement/figures/auc_comparison_ALL_MODELS.png
+
+[STEP 9] Saving trained enhanced models...
+  ✓ Models saved: output/wave2_enhancement/models/enhanced_models_package_ALL_6.pkl
+
+[STEP 10] Generating comprehensive enhancement report...
+  ✓ Report saved: output/wave2_enhancement/ENHANCEMENT_REPORT_ALL_MODELS.txt
+
+================================================================================
+WAVE 2 ENHANCEMENT ANALYSIS COMPLETE - ALL 6 MODELS
+================================================================================
+
+Completed: 2026-02-15 17:08:59
+
+Key Findings:
+  Women best improvement: GBM (+0.014 AUC)
+  Children best improvement: Random_Forest (+0.013 AUC)
+
+✓ ALL OUTPUTS SAVED TO: output/wave2_enhancement/
+
+================================================================================
+================================================================================
+WAVE 2 COMPLETE ANALYSIS PIPELINE - ALL 6 MODELS
+================================================================================
+Started: 2026-02-15 17:08:49
+
+This pipeline will:
+  1. Preprocess Wave 2 data (base + enhanced datasets)
+  2. Validate ALL 6 locked Wave 1 models on Wave 2 data
+  3. Train ALL 6 models with Wave 2 enhanced features
+
+================================================================================
+
+================================================================================
+RUNNING: Wave 2 Data Preprocessing
+================================================================================
+Script: wave2_preprocessing_COMPLETE.py
+
+
+✅ Wave 2 Data Preprocessing completed successfully
+
+================================================================================
+RUNNING: External Validation (All 6 Models)
+================================================================================
+Script: wave2_external_validation_COMPLETE.py
+
+
+✅ External Validation (All 6 Models) completed successfully
+
+================================================================================
+RUNNING: Enhancement Analysis (All 6 Models)
+================================================================================
+Script: wave2_enhancement_analysis_COMPLETE.py
+
+
+✅ Enhancement Analysis (All 6 Models) completed successfully
+
+
+================================================================================
+WAVE 2 COMPLETE ANALYSIS FINISHED - ALL 6 MODELS
+================================================================================
+Completed: 2026-02-15 17:08:59
+
+📊 OUTPUTS GENERATED:
+
+1. Preprocessing:
+   - output/wave2/women_wave2_base.csv
+   - output/wave2/children_wave2_base.csv
+   - output/wave2/women_wave2_enhanced.csv
+   - output/wave2/children_wave2_enhanced.csv
+   - output/wave2/PREPROCESSING_REPORT.txt
+
+2. External Validation (All 6 Models):
+   - output/wave2_validation/VALIDATION_REPORT_ALL_MODELS.txt
+   - output/wave2_validation/tables/validation_metrics_ALL_MODELS.csv
+   - output/wave2_validation/figures/roc_comparison_ALL_MODELS.png
+   - output/wave2_validation/figures/calibration_curves_ALL_MODELS.png
+
+3. Enhancement Analysis (All 6 Models):
+   - output/wave2_enhancement/ENHANCEMENT_REPORT_ALL_MODELS.txt
+   - output/wave2_enhancement/tables/auc_improvement_summary_ALL_MODELS.csv
+   - output/wave2_enhancement/figures/auc_comparison_ALL_MODELS.png
+   - output/wave2_enhancement/models/enhanced_models_package_ALL_6.pkl
+
+================================================================================
+MODELS ANALYZED
+================================================================================
+
+All 6 models successfully validated and trained:
+  1. ✓ Elastic_Net (Logistic Regression)
+  2. ✓ Random_Forest
+  3. ✓ XGBoost
+  4. ✓ CatBoost
+  5. ✓ SVM (Support Vector Machine)
+  6. ✓ GBM (Gradient Boosting Machine)
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. Review the comprehensive reports:
+   - PREPROCESSING_REPORT.txt
+   - VALIDATION_REPORT_ALL_MODELS.txt
+   - ENHANCEMENT_REPORT_ALL_MODELS.txt
+
+2. Examine key findings:
+   - Which models validated best on Wave 2?
+   - Which models improved most with new features?
+   - Are there population-specific patterns?
+
+3. Review visualizations:
+   - ROC curves comparing all 6 models
+   - Calibration curves for model reliability
+   - AUC improvement charts
+
+4. Prepare manuscript materials:
+   - Performance tables for all 6 models
+   - Model comparison figures
+   - Feature importance analysis
+
+================================================================================
+
+🎉 SUCCESS! Complete Wave 2 analysis with all 6 models finished.
+
+================================================================================
